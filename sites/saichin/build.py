@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parents[1]))  # repo root, so `python sites/saichin/build.py` finds `sokuhou`
 
-from sites.saichin import industry_view, ranking_notes, analysis_pages, area_story, articles, charts, content, dataset, history_old, long_history, ogimage, outlook, pref_story, rakuten_widget, trend_pages, work_pages, wage as wagelib  # noqa: E402
+from sites.saichin import industry_view, ranking_notes, analysis_pages, area_story, articles, charts, content, dataset, history_old, long_history, ogimage, outlook, pref_story, rakuten_widget, trend_pages, work_pages, year_pages, wage as wagelib  # noqa: E402
 from sokuhou.sitekit import asset_files, asset_pages, contact_body, contact_files, form_privacy  # noqa: E402
 from sokuhou.sitekit import ADS_PRIVACY_WITHOUT_ADSENSE, adsense_switched_off, adsense_tag_on, structured_data  # noqa: E402
 from sokuhou.sources import mhlw_minwage  # noqa: E402
@@ -849,7 +849,7 @@ def history_page(d: dict, cfg: dict, preview: bool) -> str:
 <h1>最低賃金の推移 全国加重平均の歴代一覧とグラフ({esc(ys[0]['label'])}〜{esc(last['label'])})</h1>
 <p class="lead">全国加重平均は、{esc(first['label'])}の{yen(round(first['avg']))}から、{esc(last['label'])}の{yen(round(last['avg']))}になりました。年度別の全国加重平均、最高額、最低額の推移をグラフと表にしました。</p>
 {trend_pages.national_trend(d, sys.modules[__name__])}
-{pref_section}<h2>もっと詳しく</h2>
+{pref_section}{year_pages.link_list(d, sys.modules[__name__])}<h2>もっと詳しく</h2>
 <p>地域差、節目を超えた年度、順位の動き、引上げ額、発効日を、<a href="/analysis/">最低賃金の分析</a>にまとめています。</p>
 <p class="notice">この表のデータは、<a href="/data/">CSV・JSONでダウンロード</a>できます(平成14年度以降)。引用するときは、<a href="/cite/">引用のしかた</a>をご覧ください。</p>
 <p class="notice">データの取得日: {jp_date(d['fetched_date'])}。公表された各年度の額を、このサイトで並べ替えました。グラフの縦軸は、折れ線では0から始まっていません。</p>"""
@@ -1274,6 +1274,8 @@ def render_site(raw: dict, cfg: dict, out: Path, release: bool = False, wage: di
             pages[f"ranking/{kind}/index.html"] = wage_ranking_page(d, kind, cfg, preview)
     pages["calendar/index.html"] = calendar_page(d, cfg, preview)
     pages["history/index.html"] = history_page(d, cfg, preview)
+    for y in year_pages.years(d):
+        pages[f"history/{y}/index.html"] = year_pages.page(d, y, cfg, preview, sys.modules[__name__])
     pages["data/index.html"] = data_page(d, cfg, preview)
     pages["cite/index.html"] = cite_page(d, cfg, preview)
     pages[f"data/{dataset.CSV_NAME}"] = dataset.csv_bytes(d)
