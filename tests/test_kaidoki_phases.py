@@ -22,13 +22,13 @@ class PhasesTest(unittest.TestCase):
 
     def test_aoki_page_says_ended_only_after_it_ended(self):
         pr = next(p for p in render.load_products(SITE) if p["slug"] == "store-black-friday")
-        before = render.apply_phases(pr, datetime(2026, 12, 7, 9, 0, tzinfo=JST))
+        # the sale ended 2026-12-07 9:59; the file itself says so now (no phase), and AOKI's card is marked like ABC-MART's
         after = render.apply_phases(pr, datetime(2026, 12, 7, 10, 0, tzinfo=JST))
-        self.assertIn("終わります", before["lead"])
-        self.assertNotIn("終わりました", before["lead"].split("ABC-MART")[0])
         self.assertIn("終わりました", after["lead"].split("ABC-MART")[0])
         self.assertNotIn("終わります", after["lead"])
-        self.assertNotEqual(before["title"], after["title"])
+        self.assertIn("終了", after["title"])
+        aoki = next(s for s in after["stores"] if s["name"].startswith("AOKI"))
+        self.assertEqual(aoki["headline"].get("text"), "終了しました")
 
 
 if __name__ == "__main__":
