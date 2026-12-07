@@ -248,7 +248,9 @@ class UpdateTest(unittest.TestCase):
         self.assertTrue(any("updated must be" in p for p in mutated(f)))
 
     def test_the_page_shows_the_update_date(self):
-        self.assertIn("2026年11月28日 更新", shogatsu._meta(DATA, self.arts()["mochu-kanchu"]))
+        page = self.arts()["mochu-kanchu"]
+        year, month, day = (int(x) for x in page["updated"].split("-"))
+        self.assertIn(f"{year}年{month}月{day}日 更新", shogatsu._meta(DATA, page))
         untouched = {k: v for k, v in self.arts()["itsumade"].items() if k != "updated"}
         self.assertNotIn("更新", shogatsu._meta(DATA, untouched))
 
