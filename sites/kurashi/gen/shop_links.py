@@ -78,7 +78,7 @@ PORTA_CODE = "<a href=\"https://h.accesstrade.net/sp/cc?rk=0100q8vc00p2xp\" rel=
 BIGLOBE_CODE = "<a href=\"https://h.accesstrade.net/sp/cc?rk=0100q7ix00p2xp\" rel=\"nofollow\" referrerpolicy=\"no-referrer-when-downgrade\">【公式】BIGLOBE光プラス by auひかりプラス<img src=\"https://h.accesstrade.net/sp/rr?rk=0100q7ix00p2xp\" width=\"1\" height=\"1\" border=\"0\" alt=\"\"></a>"
 AT_PORTA = ("引っ越し業者を手配するなら【PR】", "引っ越しの日が決まったら、業者の手配に進みます。サービスの内容と条件は、申し込み先の画面に書かれています。", PORTA_CODE)
 AT_BIGLOBE = ("引っ越し先のネット回線を申し込むなら【PR】", "光回線は申し込みから開通まで日数がかかることがあるので、引っ越し日が決まったら早めに手配します。対応する地域と料金も、申し込み先の画面に書かれています。", BIGLOBE_CODE)
-AT_SECTIONS = {path: [AT_PORTA, AT_BIGLOBE] for path in ("/moving/", "/moving/tenshutsu/", "/month/3/", "/shin-seikatsu/")}
+AT_SECTIONS = {path: [AT_PORTA, AT_BIGLOBE] for path in ("/method/", "/moving/", "/moving/tenshutsu/", "/month/3/", "/shin-seikatsu/")}
 
 
 def at_sections(path: str) -> list[dict]:

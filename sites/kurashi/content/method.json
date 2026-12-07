@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-12-07",
  "data_basis": "2026年11月3日確認",
  "sources": [
   "egov_minpo",
@@ -9,14 +9,21 @@
  "path": "/method/",
  "kind": "analysis",
  "parent": "/",
- "title": "初日不算入とは?手続きの期限の数え方(14日の違い)",
- "h1": "初日不算入とは。手続きの期限の数え方と、このサイトの確認のしかた",
- "primary_kw": "初日不算入",
+ "title": "14日以内 数え方は?日付を入れて最終日を計算(転入届・出生届)",
+ "h1": "14日以内 数え方。日付を入れると最終日と曜日が出る(転入届・出生届・死亡届)",
+ "primary_kw": "14日以内 数え方",
  "secondary_kw": [],
  "intent": 4,
- "description": "期限が同じ14日でも、戸籍の届出は初日を数え、住民票の届出は数えないという違いがあります。月と年の数え方、このサイトの日付の計算と確認のしかたを、例の表でまとめました。",
- "answer": "同じ14日以内でも、出生届は生まれた日を1日目に数え、転入届は数えません。どちらの数え方でも間に合う日を、このサイトは示します。",
+ "description": "転入届は転入した日を数えず14日後、出生届は生まれた日が1日目です。起点の日を入れると、手続きごとの最終日と曜日が出ます。初日を数えるかの違いと、月と年の数え方も表にしています。",
+ "answer": "転入届は転入した日を数えず14日後、出生届は生まれた日が1日目です。下の計算欄に起点の日を入れると、最終日と曜日が出ます。",
  "sections": [
+  {
+   "h2": "日付を入れて最終日を計算する",
+   "paras": [
+    "手続きを選んで起点の日を入れると、最終日が曜日つきで出ます。祝日と年末年始の休みは、計算に入れていません。最終日が休みに当たりそうなときは、窓口の案内で確認してください。"
+   ],
+   "html": "<div class=\"datecalc\"><p><label for=\"calc-kind\">手続き</label> <select id=\"calc-kind\"><option value=\"14,0\">転入届・転居届(14日以内)</option><option value=\"14,1\">出生届(14日以内)</option><option value=\"7,1\">死亡届(7日以内)</option><option value=\"15,0\">車検証の住所変更(15日以内)</option></select></p><p><label for=\"calc-date\">起点の日(転入した日、生まれた日、死亡を知った日など)</label> <input type=\"date\" id=\"calc-date\"></p><p id=\"calc-out\" class=\"calc-out\" aria-live=\"polite\">日付を入れると、最終日と曜日がここに出ます。</p><noscript><p>計算欄はJavaScriptを有効にすると使えます。下の表で数え方を確認できます。</p></noscript></div>"
+  },
   {
    "h2": "数え方は法律で決まっている",
    "paras": [
@@ -86,6 +93,20 @@
     "2027年3月27日(土)に起きたことを起点に14日を数えます。出生届のように起点の日を1日目に数えると、最終日は2027年4月9日(金)です。転入届のように起点の日を数えないと、2027年4月10日(土)です。",
     "このサイトの表は、早いほうの日付を『どちらの数え方でも間に合う日』として出します。窓口が閉まる土日に当たるときは、その前の開庁日に出す前提で、日付を選んでおきましょう。"
    ]
+  },
+  {
+   "h2": "引っ越し業者を手配するなら【PR】",
+   "paras": [
+    "引っ越しの日が決まったら、業者の手配に進みます。サービスの内容と条件は、申し込み先の画面に書かれています。"
+   ],
+   "html": "<p class=\"pr-note\"><strong>【PR】</strong>このリンクは広告（アフィリエイト）です。</p><p><a href=\"https://h.accesstrade.net/sp/cc?rk=0100q8vc00p2xp\" rel=\"nofollow\" referrerpolicy=\"no-referrer-when-downgrade\">引っ越しポルタ<img src=\"https://h.accesstrade.net/sp/rr?rk=0100q8vc00p2xp\" width=\"1\" height=\"1\" border=\"0\" alt=\"\"></a></p>"
+  },
+  {
+   "h2": "引っ越し先のネット回線を申し込むなら【PR】",
+   "paras": [
+    "光回線は申し込みから開通まで日数がかかることがあるので、引っ越し日が決まったら早めに手配します。対応する地域と料金も、申し込み先の画面に書かれています。"
+   ],
+   "html": "<p class=\"pr-note\"><strong>【PR】</strong>このリンクは広告（アフィリエイト）です。</p><p><a href=\"https://h.accesstrade.net/sp/cc?rk=0100q7ix00p2xp\" rel=\"nofollow\" referrerpolicy=\"no-referrer-when-downgrade\">【公式】BIGLOBE光プラス by auひかりプラス<img src=\"https://h.accesstrade.net/sp/rr?rk=0100q7ix00p2xp\" width=\"1\" height=\"1\" border=\"0\" alt=\"\"></a></p>"
   }
  ],
  "related": [

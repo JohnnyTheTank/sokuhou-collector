@@ -143,6 +143,17 @@ class Build(unittest.TestCase):
         self.assertTrue(lastmod_problems(sm, {"/b/": "2026-11-17"}))
         self.assertEqual(lastmod_problems(sm, {"/a/": "2026-11-13"}), [])
 
+    def test_the_date_calculator_and_the_situation_table_are_built(self):
+        method = (self.out / "method" / "index.html").read_text(encoding="utf-8")
+        for need in ('id="calc-kind"', 'id="calc-date"', 'id="calc-out"', "assets/tools.js", "【PR】"):
+            self.assertIn(need, method, need)
+        self.assertIn('getElementById("calc-kind")', (self.out / "assets" / "tools.js").read_text(encoding="utf-8"))
+        chosei = (self.out / "nenmatsu-chosei" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("状況別の対応", chosei)
+        self.assertIn("2031年12月31日", chosei)          # a refund return for reiwa 8 runs five years from 2027-01-01
+        self.assertNotIn("2032年12月31日", chosei)
+        self.assertIn("転出届はいつから出せるか", (self.out / "moving" / "tenshutsu" / "index.html").read_text(encoding="utf-8"))
+
     def test_a_thin_page_would_be_caught(self):
         """The bar is real: a page with a table but a few lines is reported by the same function the build uses."""
         thin = "<main><h1>x</h1><p>短い。</p><table><tr><td>1</td></tr></table></main>"

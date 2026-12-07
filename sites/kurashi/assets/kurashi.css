@@ -48,3 +48,7 @@
 }
 /* the page heading breaks only between its phrases on a phone too (a phrase longer than the line still wraps, so nothing overflows) */
 @media (max-width: 760px) { .article-hero h1 .heading-phrase { display: inline-block !important; max-width: 100%; } }
+/* the date calculator of /method/ */
+.datecalc label { display: block; margin-bottom: 4px; }
+.datecalc select, .datecalc input { max-width: 100%; min-height: 44px; font-size: 16px; }
+.datecalc .calc-out { padding: 10px 12px; border: 1px solid #b6ccda; border-radius: 10px; background: #fff; }
