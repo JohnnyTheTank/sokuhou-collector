@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-01T06:16:49+09:00",
+ "fetched_at": "2026-12-07T18:47:05+09:00",
  "rows": [
   {
    "daily": null,
@@ -1219,8 +1219,8 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-13",
-   "hourly": 1163,
+   "effective_date": "2026-12-05",
+   "hourly": 1230,
    "industry": "製鋼・製鋼圧延業、鉄素形材製造業",
    "pref": "島根",
    "regional_applies": false
