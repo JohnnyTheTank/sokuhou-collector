@@ -192,3 +192,6 @@
 .budget-amount { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .budget-note { grid-column: 1 / -1; margin-top: .25rem; font-size: .91em; font-weight: 400; }
 .year-table{overflow-x:auto;margin:14px 0}.year-table table{border-collapse:collapse;min-width:560px;width:100%;font-size:14px;line-height:1.7}.year-table th,.year-table td{border:1px solid #dfc8a4;padding:9px 11px;vertical-align:top;text-align:left}.year-table thead th{background:#f7f0e2}.year-table tbody th{background:#fffaf0;font-weight:700;min-width:8.5em}
+/* an advertisement box placed inside the card grid takes its own full row and may not widen the grid (it scrolls inside itself) */
+.case-index-grid>*{min-width:0}.case-index-grid>.rk-ad{grid-column:1/-1;width:100%;box-sizing:border-box}
+.event-layout{grid-template-columns:minmax(0,1fr)}.event-layout>*{min-width:0}.event-layout>.rk-ad{width:100%;box-sizing:border-box}

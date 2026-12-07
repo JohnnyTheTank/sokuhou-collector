@@ -184,7 +184,7 @@ def quote_form(slug):
 def consult_article(case):
     points = "".join(f"<li>{escape(p)}</li>" for p in case["points"])
     related = "".join(f'<a href="{href}">{escape(label)} ›</a>' for href, label in case["related"])
-    checked = case["checked"].replace("-", "年", 1).replace("-", "月", 1) + "日"
+    checked = "{}年{}月{}日".format(*map(int, case["checked"].split("-")))
     return f'''<main class="wrap model-article consult-article" id="main">
 <nav class="breadcrumbs" aria-label="パンくず"><a href="index.html">トップ</a><span>›</span><a href="cases.html">モデルケース</a><span>›</span><span aria-current="page">{escape(case["title"])}</span></nav>
 <article><header class="guide-article-header"><span class="entry-tag">{case["kind"]} · {escape(case["tag"])}</span>
@@ -227,6 +227,10 @@ AT_ADS = {
         # CFOne (approved 2026-11-25). Forbidden by the advertiser: anything that reads as "leave it all to us" or a promised saving.
         ("年内に買う物を絞る", "0100q8ny00p3as",
          "申告を自分で進めるときの相談先の一つに、会計事務所の無料相談があります。対象は、法人なら役員のみで年商1億円未満・国内取引が中心の場合、個人事業主なら所得が事業・給与・退職のみの場合です。"),
+    ),
+    "case-marriage-new-life": (
+        ("これから必要になるお金と時期", "0100q8vc00p3as",
+         "新居への引っ越しは、荷物の量と時期で費用が変わります。式の準備と重ならないうちに、手配の方法と料金を確認してください。"),
     ),
     "case-first-living": (
         ("これから必要になるお金と時期", "0100q8vc00p3as",
@@ -312,7 +316,7 @@ def article(case):
     if profile:
         toc = '<li><a href="#household-profile">この世帯の家計と見直せるところ</a></li>' + toc
     kind = "モデルケース" if profile else "費用の基礎"
-    checked = case["checked"].replace("-", "年", 1).replace("-", "月", 1) + "日"
+    checked = "{}年{}月{}日".format(*map(int, case["checked"].split("-")))
     related = "".join(f'<a href="{href}">{escape(label)} ›</a>'
                       for href, label in case["related"])
     return f'''<main class="wrap model-article" id="main">

@@ -135,11 +135,11 @@ class MoneyinfoBuildTest(unittest.TestCase):
         from sokuhou import adcodes
         import case_articles
         where = {"0100q8ny00p3as": "case-year-end-expenses", "4BGSTF+247PXE+4JGQ+BZ8OY": "case-year-end-expenses", "4BGSTF+201OOY+35XE+5YJRM": "case-year-end-expenses",
-                 "0100q8vc00p3as": "case-first-living", "0100q7ix00p3as": "case-first-living"}
+                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life"), "0100q7ix00p3as": "case-first-living"}
         self.assertEqual(set(case_articles.ISSUED), set(where))
         for key, slug in where.items():
             for p in self.rel.rglob("*.html"):
-                self.assertEqual(p.read_text(encoding="utf-8").count(case_articles.ISSUED[key]), 1 if p.name == slug + ".html" else 0, (key, p.name))
+                self.assertEqual(p.read_text(encoding="utf-8").count(case_articles.ISSUED[key]), 1 if p.stem in (slug if isinstance(slug, tuple) else (slug,)) else 0, (key, p.name))
         for p in self.rel.rglob("*.html"):
             self.assertEqual(adcodes.problems(p.read_text(encoding="utf-8")), [], p.name)
         page = (self.rel / "case-year-end-expenses.html").read_text(encoding="utf-8")
@@ -238,7 +238,8 @@ class MoneyinfoBuildTest(unittest.TestCase):
 
 
 FORBIDDEN = ("ファイナンシャルプランナー", "FP", "厚生労働省", "金利一覧", "試作", "サンプル", "〔アフィリ")   # 記事制作ルール 2026-11-20 and D26: no qualification, no source name, no production note
-CONSULT_SLUGS = ("case-first-living", "case-childbirth-leave", "case-parent-care", "case-deposit-types")
+DECEMBER_SLUGS = ("case-marriage-new-life",)
+CONSULT_SLUGS = ("case-marriage-new-life", "case-first-living", "case-childbirth-leave", "case-parent-care", "case-deposit-types")
 
 
 def forbidden_in(text):
@@ -291,7 +292,7 @@ class ConsultArticlesTest(unittest.TestCase):
             text = visible_text(self.page(slug))
             self.assertEqual(forbidden_in(text), [], slug)
             self.assertIsNone(re.search(r"\d+\.\d+円", text), slug)
-            self.assertIn("2026年11月20日", text, slug)       # the date the amounts were checked
+            self.assertIn("2026年12月8日" if slug in DECEMBER_SLUGS else "2026年11月20日", text, slug)       # the date the amounts were checked
         self.assertNotIn("〔アフィリ", "".join(p.read_text(encoding="utf-8") for p in self.rel.rglob("*.html")))
         self.assertEqual(external_links(self.rel), [])      # no ad before the partnership of this site is approved
 
@@ -339,7 +340,8 @@ class ConsultArticlesTest(unittest.TestCase):
         slots = consult_articles.affiliate_slots()
         self.assertGreaterEqual(len(slots), 4)
         for _, text in slots:
-            self.assertNotIn(text[:12], "".join(self.page(s) for s in CONSULT_SLUGS))
+            if text:                      # a bare mark (〔アフィリ設置箇所〕) carries no wording of its own
+                self.assertNotIn(text[:12], "".join(self.page(s) for s in CONSULT_SLUGS))
 
 
 if __name__ == "__main__":

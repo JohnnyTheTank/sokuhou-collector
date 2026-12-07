@@ -14,6 +14,15 @@ CHECKED = "2026-11-20"
 
 META = (
     {
+        "slug": "case-marriage-new-life", "hero": "hero-marriage-new-life", "hero_alt": "結婚式と新居の資料を食卓で見比べる、結婚を控えた二人", "file": "marriage-new-life.md", "timeline": "timeline-marriage-new-life",
+        "theme": "結婚・新生活", "household": "結婚を控えた二人", "tag": "共働き・結婚と新居の準備", "checked": "2026-12-08",
+        "lead": "式場への支払いと引越しの予定を一枚に並べます。このモデルケースでは、式と新生活に340万円を見込み、すでに確保した220万円と月10万円の積立で用意します。",
+        "amount": "3,400,000円（式と新生活の合計）", "condition": "用意済み220万円と月10万円の積立で準備するモデルケースの場合",
+        "alt": "結婚と新生活の支払い予定。2027年1月の申込金10万円から、2028年2月の追加精算まで",
+        "related": (("tools.html#savings", "毎月の準備額を計算する"), ("basics-savings.html", "口座を分ける前に確認すること"),
+                    ("basics-household.html", "年払いの支出を家計に入れる")),
+    },
+    {
         "slug": "case-first-living", "hero": "hero-first-living", "hero_alt": "就職を控えた大学生が実家の食卓で賃貸物件の間取りを確認する様子", "file": "first-living.md", "timeline": "timeline-first-living",
         "theme": "就職・一人暮らし", "household": "単身", "tag": "新社会人・初めての一人暮らし",
         "lead": "来春に就職して一人暮らしを始めるときの初期費用は、契約・引越し・家具家電で合計52万円。貯蓄65万円から初任給までの生活費13万円を残す分け方を、収支のリストと予定表で整理します。",
@@ -54,7 +63,9 @@ META = (
 
 LABEL = re.compile(r"^[^。]{1,20}$")
 IMAGE_LINE = re.compile(r"^（この予定は|^（この分け方は")
-AFFILIATE = re.compile(r"^〔アフィリ設置箇所：(.*)〕$")
+AFFILIATE = re.compile(r"^〔アフィリ設置箇所(?:：(.*))?〕$")
+MD_IMAGE = re.compile(r"^!\[.*\]\(.*\)$")                # the manuscripts of 2026-12 place the picture as Markdown
+DATE_LINE = re.compile(r"^(?:金額|制度|料金)(?:・金額)?の確認日")
 BUDGET_ROW = re.compile(r"^(.+?)(?:　+| {2,})([^（]+?)(（.+）)?$")
 BUDGET_SUMMARIES = {"合計", "残り", "月の残り"}
 
@@ -78,10 +89,12 @@ def _blocks(text):
             ordered = False; items.append(line[2:])
         elif re.match(r"^\d+\. ", line):
             ordered = True; items.append(re.sub(r"^\d+\. ", "", line))
-        elif IMAGE_LINE.match(line):
+        elif IMAGE_LINE.match(line) or MD_IMAGE.match(line):
             flush_list(); out.append(("image", line))
         elif AFFILIATE.match(line):
-            flush_list(); out.append(("slot", AFFILIATE.match(line)[1]))
+            flush_list(); out.append(("slot", AFFILIATE.match(line)[1] or ""))
+        elif DATE_LINE.match(line):
+            flush_list(); out.append(("footnote", line))
         elif line.startswith("（注記）"):
             flush_list(); out.append(("footnote", line[4:]))
         elif line.startswith("（") and line.endswith("）") and not any(k == "note" for k, _ in out):
@@ -175,7 +188,7 @@ def build(meta):
     note = f'<p class="consult-note">{escape(d["note"])}</p>' if d["note"] else ""
     return {
         "slug": meta["slug"], "image": f'{meta["hero"]}-card', "theme": meta["theme"], "household": meta["household"], "tag": meta["tag"],
-        "title": d["title"], "lead": meta["lead"], "amount": meta["amount"], "condition": meta.get("condition", ""), "checked": CHECKED, "alt": meta["alt"],
+        "title": d["title"], "lead": meta["lead"], "amount": meta["amount"], "condition": meta.get("condition", ""), "checked": meta.get("checked", CHECKED), "alt": meta["alt"],
         "related": meta["related"], "hero": meta["hero"], "hero_alt": meta["hero_alt"], "points": tuple(d["points"]), "sections": (),
         "consult": True, "kind": meta.get("kind", "相談型モデルケース"), "toc_html": toc,
         "body_html": note + body + foot,
