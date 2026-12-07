@@ -227,6 +227,13 @@ def home_problems(html: str, today: date) -> list[str]:
     return bad
 
 
+def with_old_check_day(html: str, count: int = 0) -> str:
+    """The page with its own check days (all, or the first `count`) turned into a day older than any the data may show: the fault is made here, whatever days the data has today."""
+    out, n = re.subn(r"確認日 \d{4}/\d{2}/\d{2}", "確認日 2026/11/03", html, count=count)
+    assert n, "the page shows no check day to age"
+    return out
+
+
 class HomeTest(unittest.TestCase):
     TODAY = date(2026, 11, 12)
 
@@ -295,7 +302,7 @@ class HomeTest(unittest.TestCase):
         h = self.pages["index.html"]
         cut = re.sub(r'<li class="hs-slide.*?</li>', "", h, count=3, flags=re.S)
         self.assertTrue(home_problems(cut, self.TODAY))
-        self.assertTrue(home_problems(h.replace("2026/11/12", "2026/11/03", 1), self.TODAY))
+        self.assertTrue([p for p in home_problems(with_old_check_day(h, 1), self.TODAY) if p.startswith("check days")])      # one old day among the right ones
 
 
     def test_kaden_pages_carry_the_affiliate_links(self):
@@ -320,7 +327,7 @@ class HomeTest(unittest.TestCase):
 
     def test_negative_a_stale_top_page_is_caught(self):
         h = self.pages["index.html"]
-        self.assertTrue(home_problems(h.replace(REVERIFIED.replace("-", "/"), "2026/11/03"), self.TODAY))      # the old check day (the report of the owner)
+        self.assertTrue([p for p in home_problems(with_old_check_day(h), self.TODAY) if p.startswith("check days")])      # the old check day (the report of the owner)
         self.assertTrue(home_problems(h.replace('href="/calendar/yahoo/"', 'href="/x/"'), self.TODAY))         # a missing entry to a mall calendar
         self.assertTrue(home_problems(h.replace("data-fortnight", "data-x"), self.TODAY))
         shown = re.search(r'<li class="cal-item[^>]*?data-id="([^"]+)">', h)      # the first entry that is shown (the entries of the two weeks change as dates are added)
