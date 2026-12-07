@@ -109,7 +109,7 @@ def build(output, contact_url, review, own_contact=False):
             raise SystemExit("確認済みのお問い合わせフォームのHTTPS URLを指定してください。")
     subprocess.run([sys.executable, str(ROOT / "generate.py")], check=True)
     source = ROOT / "site"
-    output.mkdir(exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
     shutil.copytree(source / "assets", output / "assets")
     originals = {c["slug"]: c for c in (*CASES, AVERAGE)}
     og_dir = output / "assets" / "shares"
