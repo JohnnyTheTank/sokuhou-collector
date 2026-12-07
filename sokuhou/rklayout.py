@@ -28,7 +28,7 @@ def rail_media(content_width: int) -> str:
 
 def css(content_width: int, top: int = 84) -> str:
     """The rules of the boxes; a site with its own stylesheet appends them there and calls insert(inline=False)."""
-    return (".rk-ad{margin:28px auto;max-width:100%;text-align:center;clear:both}"
+    return (".rk-ad{margin:28px auto;max-width:728px;text-align:center;clear:both}"
             ".rk-ad .rk-pr,.rk-rail .rk-pr{margin:0 0 4px;font-size:11px;font-weight:400;letter-spacing:.08em;color:#767676;text-align:right}"
             ".rk-slot{width:728px;max-width:100%;min-height:200px;margin:0 auto}.rk-slot iframe{max-width:100%}"
             f"@media (max-width:{PC_MIN - 1}px){{.rk-slot{{width:200px;min-height:600px}}}}"
