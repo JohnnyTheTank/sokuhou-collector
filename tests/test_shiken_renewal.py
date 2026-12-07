@@ -695,8 +695,18 @@ class Renewal(unittest.TestCase):
         import subprocess
         node = BUILD.find_node()
         for f in sorted((TEMPLATE / "tests").glob("*.test.mjs")):
-            r = subprocess.run([node, str(f)], cwd=str(TEMPLATE), capture_output=True, text=True, encoding="utf-8", errors="replace")
+            r = subprocess.run([node, "--test", str(f)], cwd=str(TEMPLATE), capture_output=True, text=True, encoding="utf-8", errors="replace")
             self.assertEqual(r.returncode, 0, f.name + " " + r.stdout[-1500:] + r.stderr[-1500:])
+
+    def test_a_failing_node_test_is_seen_as_a_failure(self):
+        """Deno's compatible node (this PC) exits 0 for `node file` even when a test in it fails, so the check above passed on broken data until the publishing run (2026-12-08).  The same command must fail on a failing test."""
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "fail.test.mjs"
+            f.write_text("import test from 'node:test';\nimport assert from 'node:assert';\ntest('must fail',()=>{assert.equal(1,2)});\n", encoding="utf-8")
+            r = subprocess.run([BUILD.find_node(), "--test", str(f)], cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            self.assertNotEqual(r.returncode, 0)
 
     def test_the_morning_list_reads_the_registry(self):
         ml = load(SITE / "tools" / "morning_list.py", "shiken_morning_r")
