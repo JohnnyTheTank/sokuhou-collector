@@ -345,6 +345,10 @@ class ConsultArticlesTest(unittest.TestCase):
         for name in ("index", "cases"):
             self.assertIn('href="case-saving-accounts-comparison.html"', self.page(name))
 
+    def test_the_closing_date_line_of_every_december_case_is_the_footnote_not_a_paragraph(self):
+        for slug in DECEMBER_SLUGS:
+            self.assertRegex(self.page(slug), r'<p class="consult-footnote">[^<]*確認日　2026年12月8日</p>', slug)
+
     def test_the_manuscript_check_never_leaves_a_planned_ad_place_on_the_screen(self):
         import consult_articles  # the module sits next to release_build.py (put on sys.path by load_release_build)
         slots = consult_articles.affiliate_slots()

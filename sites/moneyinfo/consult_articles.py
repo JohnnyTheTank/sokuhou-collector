@@ -83,7 +83,7 @@ LABEL = re.compile(r"^[^。]{1,20}$")
 IMAGE_LINE = re.compile(r"^（この予定は|^（この分け方は")
 AFFILIATE = re.compile(r"^〔アフィリ設置箇所(?:：(.*))?〕$")
 MD_IMAGE = re.compile(r"^!\[.*\]\(.*\)$")                # the manuscripts of 2026-12 place the picture as Markdown
-DATE_LINE = re.compile(r"^(?:金額|制度|料金)(?:・金額)?の確認日")
+DATE_LINE = re.compile(r"^(?:金額|制度|料金)(?:・(?:金額|料金))?の確認日")
 BUDGET_ROW = re.compile(r"^(.+?)(?:　+| {2,})([^（]+?)(（.+）)?$")
 BUDGET_SUMMARIES = {"合計", "残り", "月の残り"}
 
