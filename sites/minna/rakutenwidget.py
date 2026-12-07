@@ -4,7 +4,7 @@
   1. 最初の答え(h1 を含むブロック、そのあとの lead 段落・利用条件の枠)の直後
   2. 長いページだけ、残りのブロックの中ほど
   3. 最後のブロック(関連記事)の前
-1ページ最大3つ。どれも『PR』の表示つきで、部品は単独のブロック(他モールのリンクは混ぜない)。
+1ページ5か所以上(長いページは最大8。2026-12-07 オーナー指示で、旧計画の『最大3つ』を上書き)。どれも『PR』の表示つきで、部品は単独のブロック(他モールのリンクは混ぜない)。
 楽天の商品情報はウィジェットが閲覧時に出す。このリポジトリにも出力にも、商品の情報は入れない(アフィリエイトID は公開されるタグ)。
 """
 from __future__ import annotations
@@ -13,7 +13,8 @@ import re
 
 from sokuhou.rakutenwidget import slot_box
 
-MAX_PER_PAGE = 3
+MAX_LONG, MAX_MID, MAX_SHORT = 8, 6, 5       # places per page by the number of blocks in <main> (12+, 8-11, fewer)
+MAX_PER_PAGE = 8
 SKIP = {"404.html", "contact/thanks.html"}      # nothing to read there
 
 # 2026-12-01 (owner): the code is the one the tool gave, as it is (sokuhou/rakutenwidget.py); no switching by screen width or position.
@@ -24,7 +25,7 @@ def widget_block(n: int, total: int = 1) -> str:
     """n = position on the page (0 first), total = the number of places on the page."""
     label = "楽天市場のおすすめ" if n == 0 else "楽天市場でさがす"
     return (f'<aside class="rk-ad" aria-label="広告(楽天市場)"><p class="rk-pr"><b>PR</b><span>{label}</span></p>'
-            f'{slot_box(n, total)}</aside>' + chr(10))
+            f'{slot_box(n, total, ranking=n % 3 == 2)}</aside>' + chr(10))
 
 
 _TAG = re.compile(r"<!--.*?-->|<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>", re.S)
@@ -78,18 +79,56 @@ def insertion_points(inner: str) -> list[int]:
         if j + 1 < len(blocks) and (('class="lead"' in blocks[j + 1][3] and blocks[j + 1][2] == "p") or 'licence-box' in blocks[j + 1][3]):
             j += 1
     points = [blocks[j][1]]
-    rest = blocks[j + 1:]
-    body = list(rest)
+    body = list(blocks[j + 1:])
     while body and (body[-1][2] in ("script", "style") or _TAIL_CLASS & set(re.findall(r'class="([^"]*)"', body[-1][3])[0].split() if 'class=' in body[-1][3] else [])):
         body.pop()                                               # trailing structured data, page links and the share strip are not content
     if len(body) >= 2:
-        last = body[-1]
-        points.append(last[0] if last[2] in ("section", "aside") else last[1])
-    if len(body) >= 7:
-        mid = body[len(body) // 2]
-        if points[0] < mid[0] < points[-1]:
-            points.insert(1, mid[0])
+        # 2026-12-07 (owner: five or more places per page): every gap between two content blocks is a candidate; the first answer's gap and the gap before the last block
+        # (the related part) are always used, the rest are spread evenly.  Never inside a block, never two places with no block between them.
+        gaps = [b[1] for b in body]      # after every content block, the last one's end included
+        cap = MAX_LONG if len(blocks) >= 12 else (MAX_MID if len(blocks) >= 8 else MAX_SHORT)
+        want = min(cap - 1, len(gaps))
+        want = max(want, 2)
+        if want >= 1 and len(gaps) >= 2:
+            pick = {gaps[-2], gaps[-1]}                                      # right before the last block (the related part), and the end
+            inner_gaps = gaps[:-2]
+            k = min(len(inner_gaps), want - 2)
+            for t in range(k):                                               # the rest, spread evenly over the earlier gaps
+                pick.add(inner_gaps[int((t + 0.5) * len(inner_gaps) / k)])
+            points += sorted(pick)
     return sorted(set(points))[:MAX_PER_PAGE]
+
+
+SPLIT = "<!--rk-split-->"
+
+
+def split_grids(inner: str) -> str:
+    """2026-12-07: a list page is one long <ul> grid; cut a grid of 8+ items into up to five <ul>s of the same class so a place can sit between two parts (in the middle of a list).
+    The cuts that get no widget are joined again by add_widgets."""
+    out, last = [], 0
+    for start, end, tag, op in top_blocks(inner):
+        if tag != "ul" or not re.search(r'class="[^"]*(grid|readlist)', op) or inner.count("<ul", start, end) != 1:
+            continue
+        cuts = [m.end() for m in re.finditer(r"</li>\s*(?=<li\b)", inner[start:end])]
+        if len(cuts) + 1 < 8:
+            continue
+        parts = min(5, (len(cuts) + 1) // 4)
+        at = [start + cuts[round((t + 1) * (len(cuts) + 1) / parts) - 1] for t in range(parts - 1)]
+        out.append(inner[last:start])
+        prev = start
+        for a in at:
+            out.append(inner[prev:a] + "</ul>" + SPLIT + op)
+            prev = a
+        out.append(inner[prev:end])
+        last = end
+    out.append(inner[last:])
+    return "".join(out)
+
+
+def join_unused(inner: str) -> str:
+    """Join again the parts of a grid that got no widget between them, and drop the markers."""
+    inner = re.sub(r"</ul>" + re.escape(SPLIT) + r"<ul\b[^>]*>", "", inner)
+    return inner.replace(SPLIT, "")
 
 
 def add_widgets(html: str) -> str:
@@ -98,7 +137,7 @@ def add_widgets(html: str) -> str:
     m = re.search(r"(<main\b[^>]*>)(.*?)(</main>)", html, re.S)
     if not m:
         return html
-    inner = m.group(2)
+    inner = split_grids(m.group(2))
     pts = insertion_points(inner)
     if not pts:
         return html
@@ -108,7 +147,7 @@ def add_widgets(html: str) -> str:
         out.append(("\n" if inner[p - 1:p] != "\n" else "") + widget_block(n, len(pts)))
         last = p
     out.append(inner[last:])
-    return html[:m.start(2)] + "".join(out) + html[m.end(2):]
+    return html[:m.start(2)] + join_unused("".join(out)) + html[m.end(2):]
 
 
 def add_to_pages(pages: dict) -> int:
