@@ -894,6 +894,7 @@ def index_page(cfg: dict, preview: bool, items: list[dict], series: list[dict], 
                       + "".join(f'<img src="/thumbs/{i["id"]}.webp" alt="" width="120" height="{round(i["h"] * 120 / i["w"])}" loading="lazy">' for i in its[:3])
                       + f'</span><b>{esc(sp["name"])}</b><small>{len(its)}点そろっています</small></a></li>')
         season_html = f'<section style="margin-top:44px"><div class="sec-head"><h2>今使える<span class="scribble">特集</span></h2><p>季節の行事にすぐ使えるイラストです。</p></div><ul class="special-grid">{cards}</ul></section>'
+    season_html += season_set_link(series, today)
     newest = sorted(series, key=lambda s: (s["added"], s["slug"]), reverse=True)
     newest = [s for s in newest if not s["legacy"]][:8] or newest[:8]
     use_html = ""
@@ -927,6 +928,14 @@ def index_page(cfg: dict, preview: bool, items: list[dict], series: list[dict], 
 <ul class="promise"><li><b>登録なし</b><span>ログインも会員登録も不要です。</span></li><li><b>制限なし</b><span>ダウンロード回数も利用点数も自由です。</span></li><li><b>商用OK</b><span>会社のチラシやお店のポップにも使えます。</span></li><li><b>加工OK</b><span>色や大きさを変えて使えます。</span></li></ul></section>"""
     return page(cfg, preview, path="/", title=f"{cfg['site_name']} 商用OK・クレジット不要・登録不要の、かわいいイラスト素材",
                 description="動物、年賀状(2027年・未年)、季節の行事、食べ物、フレームまで。無料・商用OK・登録不要のかわいい透明PNGイラスト素材。名前入りのカードも作れます。", body=body)
+
+
+def season_set_link(series, today) -> str:
+    """The top page's way into the set most searched in December (oseibo thank-you cards); gone again outside the set's own season."""
+    found = [s for s in series if s["slug"] == "oseibo-reijo-wa" and model.in_season(s.get("season"), today)]
+    if not found:
+        return ""
+    return '<p class="meta" style="margin-top:18px">お歳暮のお礼状に添える絵は<a href="/series/oseibo-reijo-wa/">お歳暮お礼状のイラスト</a>にそろえています。</p>'
 
 
 def specials_in_season(items, series, today):
