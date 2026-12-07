@@ -10514,10 +10514,13 @@
       "date": "2026-12-14",
       "type": "deadline",
       "label": "前期・特別 志願者情報の入力 締切(本人)",
-      "note": "12月8日から入力できます。志願者本人がWeb出願システムに入力します。中学校の確認と訂正の連絡は12月21日までです。",
+      "time": "17:00",
+      "note": "12月8日9時から入力できます。志願者本人がWeb出願システムに入力します。中学校の確認と訂正の連絡は12月21日までです。",
+      "sourceUrl": "https://www.city.kyoto.lg.jp/kyoiku/cmsfiles/contents/0000353/353857/R9youkou.pdf",
+      "sourceTitle": "令和9年度 京都府公立高等学校入学者選抜要項 別表6",
       "exam": "koko-kyoto",
       "sourceId": "catalog-koko-kyoto",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-08"
     },
     {
       "id": "koko-kyoto-self-2",
