@@ -135,7 +135,7 @@ class MoneyinfoBuildTest(unittest.TestCase):
         from sokuhou import adcodes
         import case_articles
         where = {"0100q8ny00p3as": "case-year-end-expenses", "4BGSTF+247PXE+4JGQ+BZ8OY": "case-year-end-expenses", "4BGSTF+201OOY+35XE+5YJRM": "case-year-end-expenses",
-                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life"), "0100q7ix00p3as": "case-first-living"}
+                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost"), "0100q7ix00p3as": "case-first-living"}
         self.assertEqual(set(case_articles.ISSUED), set(where))
         for key, slug in where.items():
             for p in self.rel.rglob("*.html"):
@@ -238,8 +238,8 @@ class MoneyinfoBuildTest(unittest.TestCase):
 
 
 FORBIDDEN = ("ファイナンシャルプランナー", "FP", "厚生労働省", "金利一覧", "試作", "サンプル", "〔アフィリ")   # 記事制作ルール 2026-11-20 and D26: no qualification, no source name, no production note
-DECEMBER_SLUGS = ("case-marriage-new-life",)
-CONSULT_SLUGS = ("case-marriage-new-life", "case-first-living", "case-childbirth-leave", "case-parent-care", "case-deposit-types")
+DECEMBER_SLUGS = ("case-marriage-new-life", "case-university-living-cost", "case-car-household-budget")
+CONSULT_SLUGS = ("case-marriage-new-life", "case-university-living-cost", "case-car-household-budget", "case-first-living", "case-childbirth-leave", "case-parent-care", "case-deposit-types")
 
 
 def forbidden_in(text):
@@ -319,7 +319,7 @@ class ConsultArticlesTest(unittest.TestCase):
             self.assertEqual(len(re.findall(r"円", amount)), 1, amount)       # one amount, whole yen
             self.assertEqual(card.count("case-card-condition"), 1, slug)       # one condition line
         coming = cases.split("これから加えるモデルケース")[1]
-        self.assertIn("進学（制作予定）", coming)
+        self.assertNotIn("進学（制作予定）", coming)                      # published 2026-12-08
         self.assertIn("退職前後（制作予定）", coming)
         self.assertNotIn("planned-case\"", coming)                              # not cards any more
 
@@ -334,6 +334,16 @@ class ConsultArticlesTest(unittest.TestCase):
         text = visible_text(self.page("case-childbirth-leave"))
         self.assertIn("差は月12万6千円ほど", text)                       # 460,900 - 335,000 = 125,900
         self.assertNotIn("12万5千円ほど", text)
+
+    def test_the_saving_comparison_page_has_both_tables_the_dates_and_no_source_or_editing_mark(self):
+        page = self.page("case-saving-accounts-comparison")
+        self.assertEqual(page.count("<table>"), 2)
+        for needle in ("326万5,305円", "398万1,590円", "月6万2千円", "2026年12月8日", "hero-saving-accounts-comparison.webp"):
+            self.assertIn(needle, page)
+        for banned in ("〔アフィリ", "金融庁", "厚生労働省", "国税庁", "PR（広告）"):
+            self.assertNotIn(banned, visible_text(page))
+        for name in ("index", "cases"):
+            self.assertIn('href="case-saving-accounts-comparison.html"', self.page(name))
 
     def test_the_manuscript_check_never_leaves_a_planned_ad_place_on_the_screen(self):
         import consult_articles  # the module sits next to release_build.py (put on sys.path by load_release_build)

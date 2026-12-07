@@ -103,7 +103,8 @@ CASES = (
 
 from consult_articles import CONSULT  # noqa: E402  the consultation-type articles (consult/*.md), newest first
 import year_end_article  # noqa: E402
-CASES = (year_end_article.build(), *CONSULT, *CASES)
+from compare_article import COMPARE  # noqa: E402
+CASES = (*COMPARE, *CONSULT[:3], year_end_article.build(), *CONSULT[3:], *CASES)
 
 
 AVERAGE = {
@@ -185,12 +186,14 @@ def consult_article(case):
     points = "".join(f"<li>{escape(p)}</li>" for p in case["points"])
     related = "".join(f'<a href="{href}">{escape(label)} ›</a>' for href, label in case["related"])
     checked = "{}年{}月{}日".format(*map(int, case["checked"].split("-")))
+    points_box = (f'<section class="model-points"><h2>この記事の要点</h2><ul>{points}</ul><p>制度・金額の確認日 {checked}</p></section>'
+                  if points else "")      # a comparison manuscript without a summary list shows none (its date line closes the body)
     return f'''<main class="wrap model-article consult-article" id="main">
 <nav class="breadcrumbs" aria-label="パンくず"><a href="index.html">トップ</a><span>›</span><a href="cases.html">モデルケース</a><span>›</span><span aria-current="page">{escape(case["title"])}</span></nav>
 <article><header class="guide-article-header"><span class="entry-tag">{case["kind"]} · {escape(case["tag"])}</span>
 <h1>{escape(case["title"])}</h1><p>{escape(case["lead"])}</p></header>
 <figure class="consult-hero"><img src="assets/{case["hero"]}.webp" alt="{escape(case["hero_alt"], quote=True)}" width="1536" height="768" fetchpriority="high"></figure>
-<section class="model-points"><h2>この記事の要点</h2><ul>{points}</ul><p>制度・金額の確認日 {checked}</p></section>
+{points_box}
 <nav class="guide-toc" aria-label="目次"><h2>目次</h2><ol>{case["toc_html"]}</ol></nav>
 {with_ads(case["slug"], case["body_html"])}
 <footer class="model-back"><h2>次に確認すること</h2><div class="related-grid">{related}</div><a href="cases.html#readable-cases">ほかのモデルケースを読む ›</a></footer></article></main>'''
@@ -231,6 +234,10 @@ AT_ADS = {
     "case-marriage-new-life": (
         ("これから必要になるお金と時期", "0100q8vc00p3as",
          "新居への引っ越しは、荷物の量と時期で費用が変わります。式の準備と重ならないうちに、手配の方法と料金を確認してください。"),
+    ),
+    "case-university-living-cost": (
+        ("これから必要になるお金と時期", "0100q8vc00p3as",
+         "進学先が決まったら、一人暮らしの部屋への引っ越しを手配します。春は予約が重なりやすいので、日程と料金を早めに確認してください。"),
     ),
     "case-first-living": (
         ("これから必要になるお金と時期", "0100q8vc00p3as",

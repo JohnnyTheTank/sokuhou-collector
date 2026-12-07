@@ -22,7 +22,7 @@ def _table(rows):
     head, body = cells[0], cells[2:]        # the second row is the |---| rule
     thead = "".join(f'<th scope="col">{_inline(c)}</th>' for c in head)
     tbody = "".join('<tr><th scope="row">' + _inline(r[0]) + "</th>" + "".join(f"<td>{_inline(c)}</td>" for c in r[1:]) + "</tr>" for r in body)
-    return (f'<div class="table-scroll tablewrap year-table" tabindex="0" role="region" aria-label="取得価額ごとの扱いの表">'
+    return (f'<div class="table-scroll tablewrap year-table" tabindex="0" role="region" aria-label="比較の表（横に動かせます）">'
             f'<table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>')
 
 
@@ -31,6 +31,7 @@ def parse(text=None):
     lines = [line.strip() for line in text.split("\n")]
     title = next(line[2:] for line in lines if line.startswith("# "))
     lead, points, sections, foot, items, rows = [], [], [], "", [], []
+    hero_alt = ""
     cur = None
 
     def flush():
@@ -51,7 +52,7 @@ def parse(text=None):
         if line.startswith("|"):
             rows.append(line); continue
         flush()
-        if not line or line.startswith("# ") or line.startswith("〔アフィリ設置箇所："):
+        if not line or line.startswith("# ") or line.startswith("〔アフィリ設置箇所"):
             continue
         if line.startswith("## "):
             cur = {"h": line[3:], "html": []}
