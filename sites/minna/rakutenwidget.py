@@ -1,31 +1,42 @@
-"""楽天モーションウィジェットを、全ページに共通の位置で入れる(2026-11-22 オーナー指示。計画: sokuhou-sites/docs/office/RAKUTEN_WIDGET_PLAN_2026-11-22.md)。
+"""楽天モーションウィジェットを、全ページに共通の位置で入れる(2026-11-22 オーナー指示。計画: sokuhou-sites/docs/office/RAKUTEN_WIDGET_PLAN_2026-11-22.md。末尾の 2026-12-07 夕の指示が正)。
 
-置き場所は <main> の直下のブロックの切れ目だけ(ブロックの中には入れない。絵・ダウンロードボタン・埋め込みコードの邪魔をしない):
-  1. 最初の答え(h1 を含むブロック、そのあとの lead 段落・利用条件の枠)の直後
-  2. 長いページだけ、残りのブロックの中ほど
-  3. 最後のブロック(関連記事)の前
-1ページ5か所以上(長いページは最大8。2026-12-07 オーナー指示で、旧計画の『最大3つ』を上書き)。どれも『PR』の表示つきで、部品は単独のブロック(他モールのリンクは混ぜない)。
-楽天の商品情報はウィジェットが閲覧時に出す。このリポジトリにも出力にも、商品の情報は入れない(アフィリエイトID は公開されるタグ)。
+置き場所は <main> の直下のブロックの切れ目だけ(ブロックの中には入れない。長い一覧は区切って途中にも置く):
+  最初の答え(h1・lead・利用条件の枠)の直後、本文の切れ目、最後のブロック(関連)の前と終わり。
+ウィジェットは連続させない(間に必ず本文や画像などの中身をはさむ)。目標は5か所以上(長いページは最大8)で、入らない短いページは数を減らす。
+本文内は、幅780px以上=横長、それより狭い画面=縦長。出さない方は <template> の中に置くので読み込まれない。コードは発行されたまま(中身に手を加えない)。
+幅の広いPC(1530px以上・高さ720px以上)では、左の余白に追従する縦長を1つ足す。
+見出しは『PR』だけ。楽天の商品情報はウィジェットが閲覧時に出す(このリポジトリに商品の情報は入れない。アフィリエイトID は公開されるタグ)。
 """
 from __future__ import annotations
 
 import re
 
-from sokuhou.rakutenwidget import slot_box
+from sokuhou.rakutenwidget import TALL, TALL_RANKING, WIDE, WIDE_RANKING
 
 MAX_LONG, MAX_MID, MAX_SHORT = 8, 6, 5       # places per page by the number of blocks in <main> (12+, 8-11, fewer)
 MAX_PER_PAGE = 8
+CONTENT_MIN = 150                          # what must lie between two places: characters of visible text, a picture counting as 200
 SKIP = {"404.html", "contact/thanks.html"}      # nothing to read there
 
-# 2026-12-01 (owner): the code is the one the tool gave, as it is (sokuhou/rakutenwidget.py); no switching by screen width or position.
+PC_MIN = 780                               # from this width the wide code (728px fits), below it the tall one
+RAIL_MEDIA = "(min-width:1530px) and (min-height:720px)"       # a 200px column fits left of the 1080px content, under the header
 MARK = 'class="rk-ad"'
+RAIL_MARK = 'class="rk-rail"'
+# 2026-12-07 (owner): the one not shown stays inside <template> (never loaded); the code is written as it is, nothing in it is changed
+_SHOW = ("<script>(function(b){document.write(b.querySelector(matchMedia(\"(min-width:%dpx)\").matches?\"template.rk-pc\":\"template.rk-sp\").innerHTML)})"
+         "(document.currentScript.parentNode)</script>") % PC_MIN
+_RAIL_SHOW = ("<script>if(matchMedia(\"%s\").matches)document.write(document.currentScript.previousElementSibling.innerHTML)</script>") % RAIL_MEDIA
 
 
-def widget_block(n: int, total: int = 1) -> str:
-    """n = position on the page (0 first), total = the number of places on the page."""
-    label = "楽天市場のおすすめ" if n == 0 else "楽天市場でさがす"
-    return (f'<aside class="rk-ad" aria-label="広告(楽天市場)"><p class="rk-pr"><b>PR</b><span>{label}</span></p>'
-            f'{slot_box(n, total, ranking=n % 3 == 2)}</aside>' + chr(10))
+def widget_block(n: int) -> str:
+    """n = position on the page (0 first).  Every third place shows the ranking type, the others match the page."""
+    wide, tall = (WIDE_RANKING, TALL_RANKING) if n % 3 == 2 else (WIDE, TALL)
+    return (f'<aside class="rk-ad" aria-label="広告"><p class="rk-pr">PR</p>'
+            f'<div class="rk-slot"><template class="rk-pc">{wide}</template><template class="rk-sp">{tall}</template>{_SHOW}</div></aside>' + chr(10))
+
+
+def rail_block() -> str:
+    return f'<aside class="rk-rail" aria-label="広告"><p class="rk-pr">PR</p><template>{TALL}</template>{_RAIL_SHOW}</aside>' + chr(10)
 
 
 _TAG = re.compile(r"<!--.*?-->|<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>", re.S)
@@ -66,8 +77,14 @@ def top_blocks(inner: str) -> list[tuple[int, int, str, str]]:
     return out
 
 
+def content_score(chunk: str) -> int:
+    """How much a reader sees in a piece of <main>: characters of text plus 200 for each picture."""
+    text = re.sub(r"<(script|style|template)\b.*?</\1>|<[^>]+>", "", chunk, flags=re.S)
+    return len(re.sub(r"\s+", "", text)) + 200 * chunk.count("<img")
+
+
 def insertion_points(inner: str) -> list[int]:
-    """Offsets in the text of <main> where a widget goes (0 to 3 of them, ascending)."""
+    """Offsets in the text of <main> where a widget goes (ascending; never two without content between them)."""
     blocks = top_blocks(inner)
     if not blocks:
         return []
@@ -78,25 +95,20 @@ def insertion_points(inner: str) -> list[int]:
     for _ in range(2):                                           # the lead paragraph and the licence strip belong to the first answer
         if j + 1 < len(blocks) and (('class="lead"' in blocks[j + 1][3] and blocks[j + 1][2] == "p") or 'licence-box' in blocks[j + 1][3]):
             j += 1
-    points = [blocks[j][1]]
+    first = blocks[j][1]
     body = list(blocks[j + 1:])
-    while body and (body[-1][2] in ("script", "style") or _TAIL_CLASS & set(re.findall(r'class="([^"]*)"', body[-1][3])[0].split() if 'class=' in body[-1][3] else [])):
+    while body and (body[-1][2] in ("script", "style") or _TAIL_CLASS & set(" ".join(re.findall(r'class="([^"]*)"', body[-1][3])).split())):
         body.pop()                                               # trailing structured data, page links and the share strip are not content
-    if len(body) >= 2:
-        # 2026-12-07 (owner: five or more places per page): every gap between two content blocks is a candidate; the first answer's gap and the gap before the last block
-        # (the related part) are always used, the rest are spread evenly.  Never inside a block, never two places with no block between them.
-        gaps = [b[1] for b in body]      # after every content block, the last one's end included
-        cap = MAX_LONG if len(blocks) >= 12 else (MAX_MID if len(blocks) >= 8 else MAX_SHORT)
-        want = min(cap - 1, len(gaps))
-        want = max(want, 2)
-        if want >= 1 and len(gaps) >= 2:
-            pick = {gaps[-2], gaps[-1]}                                      # right before the last block (the related part), and the end
-            inner_gaps = gaps[:-2]
-            k = min(len(inner_gaps), want - 2)
-            for t in range(k):                                               # the rest, spread evenly over the earlier gaps
-                pick.add(inner_gaps[int((t + 0.5) * len(inner_gaps) / k)])
-            points += sorted(pick)
-    return sorted(set(points))[:MAX_PER_PAGE]
+    gaps, prev = [], first
+    for b in body:                                               # a gap counts only when enough has been read since the place before it
+        if content_score(inner[prev:b[1]]) >= CONTENT_MIN:
+            gaps.append(b[1])
+            prev = b[1]
+    cap = MAX_LONG if len(blocks) >= 12 else (MAX_MID if len(blocks) >= 8 else MAX_SHORT)
+    k = min(len(gaps), cap - 1)
+    if k < len(gaps):                                            # spread evenly, the last gap (the end of the content) kept
+        gaps = [gaps[int((t + 1) * len(gaps) / k) - 1] for t in range(k)]
+    return [first] + gaps
 
 
 SPLIT = "<!--rk-split-->"
@@ -144,10 +156,12 @@ def add_widgets(html: str) -> str:
     out, last = [], 0
     for n, p in enumerate(pts):
         out.append(inner[last:p])
-        out.append(("\n" if inner[p - 1:p] != "\n" else "") + widget_block(n, len(pts)))
+        out.append(("\n" if inner[p - 1:p] != "\n" else "") + widget_block(n))
         last = p
     out.append(inner[last:])
-    return html[:m.start(2)] + join_unused("".join(out)) + html[m.end(2):]
+    html = html[:m.start(2)] + join_unused("".join(out)) + html[m.end(2):]
+    end = html.rfind("</body>")
+    return html if end < 0 else html[:end] + rail_block() + html[end:]
 
 
 def add_to_pages(pages: dict) -> int:
