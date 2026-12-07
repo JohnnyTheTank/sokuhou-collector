@@ -288,6 +288,14 @@ class SharedTestsNeedTheHistory(unittest.TestCase):
         self.assertEqual(len(shallow_core_checkouts(bad)), 1)
 
 
+class DataDeployKey(unittest.TestCase):
+    def test_the_key_step_says_when_the_secret_is_missing_and_strips_carriage_returns(self):
+        for name in ("daily", "kuma-live"):
+            text = (ROOT / ".github" / "workflows" / (name + ".yml")).read_text(encoding="utf-8")
+            self.assertIn('[ -z "${DATA_DEPLOY_KEY:-}" ]', text, name)
+            self.assertIn("tr -d '" + chr(92) + "r' > ~/.ssh/id_data", text, name)
+
+
 class IndexNowAndPassword(unittest.TestCase):
     def test_the_atomou_password_file_comes_after_the_tests(self):
         self.assertGreater(index_of("Demo password file for atomou"), index_of("Unit tests result"))
