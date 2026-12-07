@@ -108,6 +108,11 @@ class TestNengajoSimCalc(unittest.TestCase):
         r3 = by_id(compute([mk(30, now="2026-12-04T09:00:00+09:00")])[0])["square"]
         self.assertEqual((r3["print"], r3["min"], r3["saleRate"]), (4126, 6676, "42%OFF"))   # the official table read on 12/4 (21-30 sheets, お買い得定番)
         self.assertEqual(by_id(compute([mk(30, now="2026-12-06T23:59:00+09:00")])[0])["square"]["onSale"], True)
+        r5 = by_id(compute([mk(30, now="2026-12-07T12:59:00+09:00")])[0])["shimauma"]; r6 = by_id(compute([mk(30, now="2026-12-07T13:00:00+09:00")])[0])["shimauma"]
+        self.assertEqual((r5["print"], r5["min"], r5["saleRate"]), (3780, 6660, "10%OFF"))
+        self.assertEqual((r6["print"], r6["min"], r6["saleRate"]), (3840, 6720, "8%OFF"))   # the official table read on 12/7 (30 sheets, 128 yen each)
+        self.assertEqual(by_id(compute([mk(30, now="2026-12-14T12:59:00+09:00")])[0])["shimauma"]["onSale"], True)
+        self.assertEqual(by_id(compute([mk(30, now="2026-12-14T13:00:00+09:00")])[0])["shimauma"]["onSale"], False)
         r4 = by_id(compute([mk(30, now="2026-12-07T09:00:00+09:00")])[0])["square"]
         self.assertEqual((r4["print"], r4["min"], r4["saleRate"]), (4411, 6961, "38%OFF"))   # the official table read on 12/7 (21-30 sheets, お買い得定番)
         self.assertEqual(by_id(compute([mk(30, now="2026-12-09T23:59:00+09:00")])[0])["square"]["onSale"], True)
@@ -119,7 +124,7 @@ class TestNengajoSimCalc(unittest.TestCase):
         self.assertEqual([x["rakpo"]["onSale"] for x in g], [T, F, F, F, F, F, F, F])
         self.assertEqual([x["square"]["onSale"] for x in g], [T, T, T, T, T, T, T, T])   # 44%OFF to 12/1 23:59, 43%OFF to 12/3, 42%OFF to 12/6 23:59, then the 38%OFF (to 12/9 23:59)
         self.assertEqual([x["aisatsu"]["onSale"] for x in g], [T, T, T, T, T, F, F, F])
-        self.assertEqual([x["shimauma"]["onSale"] for x in g], [T, T, T, T, T, T, T, F])
+        self.assertEqual([x["shimauma"]["onSale"] for x in g], [T, T, T, T, T, T, T, T])   # 10%OFF to 12/7 12:59, then the 8%OFF (12/7 13:00 - 12/14 12:59)
 
     def test_deadline_edges_in_jst(self):
         c = [mk(30, now=t) for t in ("2026-11-17T01:59:00+09:00", "2026-11-17T02:00:00+09:00", "2026-11-18T23:59:30+09:00", "2026-11-19T00:00:00+09:00",
