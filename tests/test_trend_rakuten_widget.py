@@ -72,6 +72,31 @@ class WidgetTemplate(unittest.TestCase):
         self.assertTrue(widget_problems("x", ok.replace("728x200", "468x160")))      # a resized code is caught
 
 
+class HomeRail(unittest.TestCase):
+    HOME = ('<html><body><main><div class="hero"><img src="a.png"></div><section class="block wrap">' + TEXT + '</section><section class="block wrap">'
+            + TEXT + "</section></main><footer></footer></body></html>")
+
+    def test_the_side_column_starts_under_the_top_picture(self):
+        t = rw.add("index.html", self.HOME)
+        self.assertEqual(t.count('class="rk-rail"'), 1)
+        self.assertEqual(home_rail_problems(t), [])
+        self.assertLess(t.index('class="rk-rail"'), t.index("</main>"))
+        self.assertTrue(home_rail_problems(rklayout.insert(self.HOME, rw._slots("index.html", self.HOME), rw.HOME_WIDTH)))      # fixed over the picture
+
+    def test_without_the_picture_there_is_no_side_column(self):
+        t = rw.add("index.html", self.HOME.replace('class="hero"', 'class="top"'))
+        self.assertEqual(t.count('class="rk-rail"'), 0)
+        self.assertGreaterEqual(t.count('class="rk-ad"'), 1)
+
+
+def home_rail_problems(t: str) -> list:
+    hero, rail = t.find('<div class="hero'), t.find('class="rk-rail"')
+    if rail < 0:
+        return []
+    flow = t.find('<div class="rk-flow"><div class="rk-track">')
+    return [] if 0 <= hero < flow < rail and t.find("</div>", hero) < flow else ["the side column can lie over the top picture"]
+
+
 class RealBuild(unittest.TestCase):
     def test_pages(self):
         with tempfile.TemporaryDirectory() as d:
@@ -81,6 +106,8 @@ class RealBuild(unittest.TestCase):
                 t = (out / rel).read_text(encoding="utf-8")
                 self.assertGreaterEqual(t.count('class="rk-ad"'), 1, rel)
                 self.assertEqual(widget_problems(rel, t), [], rel)
+            home = (out / "index.html").read_text(encoding="utf-8")
+            self.assertEqual((home.count('class="rk-rail"'), home_rail_problems(home)), (1, []))
             for rel in ("about/index.html", "privacy/index.html", "contact/index.html", "404.html"):
                 self.assertNotIn('class="rk-ad"', (out / rel).read_text(encoding="utf-8"), rel)
             for f in out.rglob("index.html"):

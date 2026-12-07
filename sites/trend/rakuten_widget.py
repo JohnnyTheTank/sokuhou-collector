@@ -6,11 +6,28 @@ from __future__ import annotations
 
 import re
 
-from sokuhou import rklayout
+from sokuhou import rklayout, widgetplace
 
 MARK = rklayout.MARK
 MAX_PER_PAGE = rklayout.MAX_PER_PAGE
 CONTENT_WIDTH, HOME_WIDTH = 960, 1120      # style.css, home.css
+# the home page's top picture is as wide as the screen: the side column lives only in the part below it and follows the scroll there (no script, nothing hidden)
+HOME_TRACK_STYLE = ("<style>.rk-flow{position:relative}"
+                    f".rk-flow>.rk-track{{position:absolute;top:0;bottom:0;left:calc(50% - {HOME_WIDTH // 2}px - 212px);width:200px;pointer-events:none}}"
+                    ".rk-flow>.rk-track>.rk-rail{position:sticky;top:120px;left:auto;pointer-events:auto}</style>")
+
+
+def _rail_below_hero(t: str) -> str:
+    """Move the side column from the end of the body into a track that starts where the home page's top picture ends."""
+    rail = rklayout.rail(HOME_WIDTH)
+    m = re.search(r"(<main\b[^>]*>)(.*?)(</main>)", t, re.S)
+    hero = next((b for b in widgetplace.top_blocks(m.group(2)) if re.search(r'class="hero[" ]', b[3])), None) if m else None
+    if rail not in t or not hero:
+        return t.replace(rail, "")      # no known place under the picture: no side column rather than one over the picture
+    cut, end = m.start(2) + hero[1], m.end(2)
+    page = t[:cut] + HOME_TRACK_STYLE + '<div class="rk-flow"><div class="rk-track">' + rail + "</div>" + t[cut:end] + "</div>" + t[end:]
+    last = page.rfind(rail)             # the copy rklayout put before </body>
+    return page[:last] + page[last + len(rail):]
 
 
 def _slots(rel: str, t: str) -> list[int]:
@@ -40,4 +57,5 @@ def add(rel: str, t: str) -> str:
     if MARK in t:
         return t
     home = rel == "index.html"
-    return rklayout.insert(t, _slots(rel, t), HOME_WIDTH if home else CONTENT_WIDTH, top=120 if home else 84)      # the home page header is taller
+    out = rklayout.insert(t, _slots(rel, t), HOME_WIDTH if home else CONTENT_WIDTH)
+    return _rail_below_hero(out) if home and out != t else out
