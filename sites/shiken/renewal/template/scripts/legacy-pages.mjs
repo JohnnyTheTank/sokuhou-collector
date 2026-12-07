@@ -70,6 +70,7 @@ export const config={
  'kyushu-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-fukuoka,koko-saga,koko-nagasaki,koko-kumamoto,koko-oita,koko-miyazaki,koko-kagoshima,koko-okinawa'],pr:'koko',prAfter:'今日から決めておくこと'},
  'tokyo-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-tokyo'],live:{scope:'ids:koko-tokyo',types:['deadline','exam','result'],limit:12,heading:'東京都のこれからの日程'},pr:'koko',prAfter:'いまから2月までにやること'},
  'kanagawa-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-kanagawa'],live:{scope:'ids:koko-kanagawa',types:['deadline','exam','result'],limit:12,heading:'神奈川県のこれからの日程'},pr:'koko',prAfter:'いまから2月までにやること'},
+ 'aichi-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-aichi'],live:{scope:'ids:koko-aichi',types:['deadline','exam','result'],limit:12,heading:'愛知県のこれからの日程'},pr:'koko',prAfter:'いまから3月までにやること'},
  'fukuoka-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-fukuoka'],live:{scope:'ids:koko-fukuoka',types:['deadline','exam','result'],limit:12,heading:'福岡県のこれからの日程'},pr:'koko',prAfter:'いまから3月までにやること'},
  'saitama-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-saitama'],live:{scope:'ids:koko-saitama',types:['deadline','exam','result'],limit:12,heading:'埼玉県のこれからの日程'},pr:'koko',prAfter:'いまから3月までにやること'},
  'koko-shigansaki-henko-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-saitama,koko-fukuoka,koko-fukui,koko-tokushima,koko-iwate'],pr:'koko',prAfter:'変更を考える人が、先に決めておくこと'},
