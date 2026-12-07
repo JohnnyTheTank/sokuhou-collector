@@ -817,7 +817,7 @@
       "aliases": "2027年度 茨城県 公立高校入試",
       "field": "高校入試",
       "edition": "2027年度",
-      "page": "https://kyoiku.pref.ibaraki.jp/gakko/nyushi/highschool/schedule2026/",
+      "page": "https://kyoiku.pref.ibaraki.jp/wp-content/uploads/2026/07/0ae3e713cc8908e529029ebcfe087190.pdf",
       "description": "学校・課程・選抜方法で必要な手続きが異なります。中学校への提出期限は、県の締切より早いことがあります。",
       "category": "school"
     },
@@ -1093,7 +1093,7 @@
       "aliases": "2027年度 岡山県 公立高校入試",
       "field": "高校入試",
       "edition": "2027年度",
-      "page": "https://www.pref.okayama.lg.jp/uploaded/life/1061952_10292582_misc.pdf",
+      "page": "https://www.pref.okayama.lg.jp/uploaded/life/1068940_10360482_misc.pdf",
       "description": "学校・課程・選抜方法で必要な手続きが異なります。中学校への提出期限は、県の締切より早いことがあります。",
       "category": "school"
     },
@@ -1657,7 +1657,7 @@
     },
     "catalog-koko-ibaraki": {
       "title": "令和9年度 茨城県公立高等学校入学者選抜 公式日程",
-      "url": "https://kyoiku.pref.ibaraki.jp/gakko/nyushi/highschool/schedule2026/"
+      "url": "https://kyoiku.pref.ibaraki.jp/wp-content/uploads/2026/07/0ae3e713cc8908e529029ebcfe087190.pdf"
     },
     "catalog-koko-tochigi": {
       "title": "令和9年度 栃木県公立高等学校入学者選抜 公式日程",
@@ -1777,7 +1777,7 @@
     },
     "catalog-koko-okayama": {
       "title": "令和9年度 岡山県立高等学校入学者選抜実施要項",
-      "url": "https://www.pref.okayama.lg.jp/uploaded/life/1061952_10292582_misc.pdf"
+      "url": "https://www.pref.okayama.lg.jp/uploaded/life/1068940_10360482_misc.pdf"
     },
     "catalog-koko-hiroshima": {
       "title": "令和9年度 広島県公立高等学校入学者選抜 公式日程",
@@ -4735,7 +4735,7 @@
       "field": "高校入試",
       "edition": "2027年度",
       "checkedAt": "2026-11-13",
-      "sourceUrl": "https://kyoiku.pref.ibaraki.jp/gakko/nyushi/highschool/schedule2026/",
+      "sourceUrl": "https://kyoiku.pref.ibaraki.jp/wp-content/uploads/2026/07/0ae3e713cc8908e529029ebcfe087190.pdf",
       "sourceTitle": "令和9年度 茨城県公立高等学校入学者選抜 公式日程",
       "sourceStatus": "verified",
       "application": [
@@ -5777,6 +5777,11 @@
       "sourceStatus": "verified",
       "application": [
         {
+          "start": "2026-12-14",
+          "label": "特色選抜 出願情報登録",
+          "sourceId": "catalog-koko-shimane"
+        },
+        {
           "start": "2026-12-21",
           "label": "特色選抜 インターネット出願の書類受付開始",
           "sourceId": "catalog-koko-shimane"
@@ -5825,7 +5830,7 @@
       "field": "高校入試",
       "edition": "2027年度",
       "checkedAt": "2026-11-27",
-      "sourceUrl": "https://www.pref.okayama.lg.jp/uploaded/life/1061952_10292582_misc.pdf",
+      "sourceUrl": "https://www.pref.okayama.lg.jp/uploaded/life/1068940_10360482_misc.pdf",
       "sourceTitle": "令和9年度 岡山県立高等学校入学者選抜実施要項",
       "sourceStatus": "verified",
       "application": [
