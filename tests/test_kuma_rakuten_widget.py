@@ -26,7 +26,7 @@ def widget_problems(rel: str, t: str) -> list[str]:
     if any(rklayout.content_score(t[a:b]) < rklayout.CONTENT_MIN for (_, a), (b, _) in zip(spans, spans[1:])):
         out.append(f"{rel}: ウィジェットが続けて並んでいる")
     for b in blocks:
-        if '<p class="rk-pr">PR</p>' not in b:
+        if '<div class="rk-pr">PR</div>' not in b:
             out.append(f"{rel}: ウィジェットの真上に『PR』が無い")
         if re.search(r"amazon|yahoo|a8\.net|valuecommerce|accesstrade", re.sub(r"<script.*?</script>", "", b, flags=re.S), re.I):
             out.append(f"{rel}: 楽天の部品に他モールのリンクが混ざっている")
@@ -93,8 +93,8 @@ class WidgetTemplate(unittest.TestCase):
         self.assertEqual(widget_problems("x", ok), [])
         self.assertTrue(widget_problems("x", ok + rklayout.block(0) * 9))
         self.assertTrue(widget_problems("x", ok.replace("</main>", rklayout.block(0) + rklayout.block(1) + "</main>")))   # two in a row
-        self.assertTrue(widget_problems("x", ok.replace('<p class="rk-pr">PR</p>', "")))
-        self.assertTrue(widget_problems("x", ok.replace('<p class="rk-pr">', '<a href="https://www.amazon.co.jp/">a</a><p class="rk-pr">')))
+        self.assertTrue(widget_problems("x", ok.replace('<div class="rk-pr">PR</div>', "")))
+        self.assertTrue(widget_problems("x", ok.replace('<div class="rk-pr">', '<a href="https://www.amazon.co.jp/">a</a><div class="rk-pr">')))
         self.assertTrue(widget_problems("x", ok.replace('class="rk-ad"', 'class="rk-ad" style="position:fixed;bottom:0"')))
         harm = rw.add("x/index.html", page(h1="死亡事故", h2s=["a"]))
         self.assertEqual(widget_problems("x", harm), [])

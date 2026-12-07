@@ -26,25 +26,30 @@ def rail_media(content_width: int) -> str:
     return f"(min-width:{content_width + RAIL_ROOM}px) and (min-height:{RAIL_HEIGHT}px)"
 
 
-def style(content_width: int, top: int = 84) -> str:
-    return ("<style>.rk-ad{margin:28px auto;max-width:100%;text-align:center;clear:both}"
+def css(content_width: int, top: int = 84) -> str:
+    """The rules of the boxes; a site with its own stylesheet appends them there and calls insert(inline=False)."""
+    return (".rk-ad{margin:28px auto;max-width:100%;text-align:center;clear:both}"
             ".rk-ad .rk-pr,.rk-rail .rk-pr{margin:0 0 4px;font-size:11px;font-weight:400;letter-spacing:.08em;color:#767676;text-align:right}"
             ".rk-slot{width:728px;max-width:100%;min-height:200px;margin:0 auto}.rk-slot iframe{max-width:100%}"
             f"@media (max-width:{PC_MIN - 1}px){{.rk-slot{{width:200px;min-height:600px}}}}"
             ".rk-rail{display:none}"
             f"@media {rail_media(content_width)}{{.rk-rail{{display:block;position:fixed;z-index:10;top:{top}px;left:calc(50% - {content_width // 2}px - 212px);width:200px}}}}"
-            "@media print{.rk-ad,.rk-rail{display:none}}</style>")
+            "@media print{.rk-ad,.rk-rail{display:none}}")
+
+
+def style(content_width: int, top: int = 84) -> str:
+    return f"<style>{css(content_width, top)}</style>"
 
 
 def block(n: int) -> str:
     """n = position on the page (0 first).  Every third place shows the ranking type, the others match the page."""
     wide, tall = (WIDE_RANKING, TALL_RANKING) if n % 3 == 2 else (WIDE, TALL)
-    return (f'<aside {MARK} aria-label="広告"><p class="rk-pr">PR</p>'
+    return (f'<aside {MARK} aria-label="広告"><div class="rk-pr">PR</div>'
             f'<div class="rk-slot"><template class="rk-pc">{wide}</template><template class="rk-sp">{tall}</template>{_SHOW}</div></aside>' + chr(10))
 
 
 def rail(content_width: int) -> str:
-    return (f'<aside {RAIL_MARK} aria-label="広告"><p class="rk-pr">PR</p><template>{TALL}</template>'
+    return (f'<aside {RAIL_MARK} aria-label="広告"><div class="rk-pr">PR</div><template>{TALL}</template>'
             f'<script>if(matchMedia("{rail_media(content_width)}").matches)document.write(document.currentScript.previousElementSibling.innerHTML)</script></aside>' + chr(10))
 
 
@@ -96,14 +101,14 @@ def spaced(t: str, candidates: list[int], cap: int = MAX_PER_PAGE, minimum: int 
     return kept
 
 
-def insert(t: str, positions: list[int], content_width: int, top: int = 84) -> str:
+def insert(t: str, positions: list[int], content_width: int, top: int = 84, inline: bool = True) -> str:
     """t with a widget at each position (ascending), the style before the first one and the side column at the end of the body."""
     if not positions or MARK in t:
         return t
     out, last = [], 0
     for n, p in enumerate(positions):
         out.append(t[last:p])
-        out.append((style(content_width, top) if n == 0 else "") + block(n))
+        out.append((style(content_width, top) if inline and n == 0 else "") + block(n))
         last = p
     out.append(t[last:])
     t = "".join(out)

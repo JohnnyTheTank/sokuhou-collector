@@ -33,7 +33,7 @@ class Place(unittest.TestCase):
     def test_insert_writes_pr_only_both_codes_unloaded_and_one_side_column(self):
         t = "<html><body><main><h2>a</h2><p>" + TEXT + "</p><h2>b</h2></main></body></html>"
         out = rklayout.insert(t, [at(t, "<h2>a"), at(t, "<h2>b")], 960)
-        self.assertEqual(out.count('<p class="rk-pr">PR</p>'), 3)
+        self.assertEqual(out.count('<div class="rk-pr">PR</div>'), 3)
         self.assertEqual(out.count('class="rk-ad"'), 2)
         self.assertEqual(out.count('class="rk-rail"'), 1)
         self.assertEqual(code_problems(out), [])

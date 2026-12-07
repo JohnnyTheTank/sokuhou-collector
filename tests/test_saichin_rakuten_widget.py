@@ -1,12 +1,14 @@
 """saichin: 楽天モーションウィジェットを、広告を出さないページ以外の全ページに共通テンプレートで入れる(オーナー指示 2026-11-22)。
-1ページ最大3つ・『PR』を真上に・楽天の部品に他モールのリンクを混ぜない・固定/ポップアップなし・広告を出さないページ(NO_ADS_PATHS・運営者情報・プライバシー)には入れない。
+本文内は PC=横長・スマホ=縦長、連続させない、見出しは PR だけ・楽天の部品に他モールのリンクを混ぜない・広告を出さないページ(NO_ADS_PATHS・運営者情報・プライバシー)には入れない。
 検査の関数に、決まりを破った形を渡して「検出できること」(負例)も確かめる。県別・地方別ページの求人導線(提携済みの A8)も確かめる。"""
 from __future__ import annotations
 
 import re
 import unittest
+from pathlib import Path
 
 from sites.saichin import build, content, rakuten_widget as rw, work_pages
+from sokuhou import rklayout
 from sokuhou.rakutenwidget import CODES, TALL, WIDE
 from tests.test_rakutenwidget import code_problems
 from tests.test_saichin_pages import SiteFixture
@@ -19,32 +21,42 @@ def widget_problems(rel: str, t: str) -> list[str]:
     blocks = BLOCK_RE.findall(t)
     if len(blocks) > rw.MAX_PER_PAGE:
         out.append(f"{rel}: ウィジェットが{len(blocks)}個(最大{rw.MAX_PER_PAGE})")
+    spans = [m.span() for m in BLOCK_RE.finditer(t)]
+    if any(rklayout.content_score(t[a:b]) < rklayout.CONTENT_MIN for (_, a), (b, _) in zip(spans, spans[1:])):
+        out.append(f"{rel}: ウィジェットが続けて並んでいる")
     for b in blocks:
-        if '<p class="rk-pr">PR</p>' not in b:
+        if '<div class="rk-pr">PR</div>' not in b:
             out.append(f"{rel}: ウィジェットの真上に『PR』が無い")
         if re.search(r"amazon|yahoo|a8\.net|valuecommerce|accesstrade", re.sub(r"<script.*?</script>", "", b, flags=re.S), re.I):
             out.append(f"{rel}: 楽天の部品に他モールのリンクが混ざっている")
         if re.search(r"position:\s*(fixed|sticky)|popup|modal", b, re.I):
             out.append(f"{rel}: 固定・ポップアップの表示がある")
-    if code_problems(t) or any(sum(b.count(c) for c in CODES) != 1 or b.count("<script") != 2 for b in blocks):
+    if code_problems(t) or any(sum(b.count(c) for c in CODES) != 2 or b.count("<script") != 5 for b in blocks):
         out.append(f"{rel}: 取得したコードのままでない")
     return out
 
 
 NO_WIDGET = set(build.NO_ADS_PATHS) | rw.EXTRA_SKIP
-ARTICLE = ('<h1>題</h1><p class="lead">答え</p><h2>a</h2><p>a</p>' + "".join(f"<h2>節{i}</h2><p>b</p>" for i in range(6)) + "<h2>関連ページ</h2><ul></ul>")
+TEXT = "本文の説明です。" * 40
+ARTICLE = ('<h1>題</h1><p class="lead">答え</p><h2>a</h2><p>' + TEXT + "</p>" + "".join(f"<h2>節{i}</h2><p>{TEXT}</p>" for i in range(6)) + "<h2>関連ページ</h2><ul></ul>")
 
 
 class WidgetTemplate(unittest.TestCase):
-    def test_three_in_order(self):
+    def test_many_places_in_order_never_in_a_row(self):
         t = rw.add("/x/", ARTICLE, set())
-        self.assertEqual(t.count('class="rk-ad"'), 3)
+        self.assertGreaterEqual(t.count('class="rk-ad"'), 5)
         self.assertEqual(widget_problems("x", t), [])
         self.assertLess(t.index('class="rk-ad"'), t.index("<h2>a</h2>"))                   # right after the lead
-        self.assertLess(t.rindex('class="rk-ad"'), t.index("<h2>関連ページ</h2>"))        # the last one is before the related pages
+        self.assertEqual(t.count('class="rk-rail"'), 1)
+        self.assertIn(f'<template class="rk-pc">{WIDE}</template><template class="rk-sp">{TALL}</template>', t)
 
-    def test_short_page_has_no_middle_one(self):
-        self.assertEqual(rw.add("/x/", '<h1>題</h1><p class="lead">答え</p><h2>a</h2><p>x</p>', set()).count('class="rk-ad"'), 2)
+    def test_the_rules_are_in_the_stylesheet_not_in_the_page(self):
+        sheet = (Path(__file__).resolve().parents[1] / "sites/saichin/assets/style.css").read_text(encoding="utf-8")
+        self.assertIn(rklayout.css(rw.CONTENT_WIDTH), sheet)
+        self.assertNotIn("<style", rw.add("/x/", ARTICLE, set()))
+
+    def test_short_page_gets_one(self):
+        self.assertEqual(rw.add("/x/", '<h1>題</h1><p class="lead">答え</p><h2>a</h2><p>x</p>', set()).count('class="rk-ad"'), 1)
 
     def test_no_ads_pages_get_none(self):
         for path in NO_WIDGET:
@@ -55,15 +67,14 @@ class WidgetTemplate(unittest.TestCase):
         self.assertEqual(rw.add("/x/", once, set()), once)
 
     def test_negative_cases_are_detected(self):
-        self.assertTrue(widget_problems("x", ARTICLE + rw.block() * 4))
-        self.assertTrue(widget_problems("x", rw.block().replace('<p class="rk-pr">PR</p>', "")))
-        self.assertTrue(widget_problems("x", rw.block().replace('<p class="rk-pr">', '<a href="https://www.amazon.co.jp/">a</a><p class="rk-pr">')))
-        self.assertTrue(widget_problems("x", rw.block().replace('class="rk-ad"', 'class="rk-ad" style="position:fixed"', 1)))
-
-    def test_each_block_is_the_obtained_code_and_a_change_is_detected(self):
-        t = rw.add("/x/", ARTICLE, set())
-        self.assertEqual(t.count(WIDE) + t.count(TALL), 3)
-        self.assertTrue(widget_problems("x", t.replace("728x200", "468x160")))
+        one = rklayout.block(0)
+        self.assertEqual(widget_problems("x", one), [])
+        self.assertTrue(widget_problems("x", ARTICLE + one * 9))
+        self.assertTrue(widget_problems("x", one + rklayout.block(1)))                      # two in a row
+        self.assertTrue(widget_problems("x", one.replace('<div class="rk-pr">PR</div>', "")))
+        self.assertTrue(widget_problems("x", one.replace('<div class="rk-pr">', '<a href="https://www.amazon.co.jp/">a</a><div class="rk-pr">')))
+        self.assertTrue(widget_problems("x", one.replace('class="rk-ad"', 'class="rk-ad" style="position:fixed"', 1)))
+        self.assertTrue(widget_problems("x", one.replace("728x200", "468x160")))
 
 
 class WidgetOnTheSite(SiteFixture):
@@ -82,7 +93,7 @@ class WidgetOnTheSite(SiteFixture):
             skip = self.path_of(rel) in NO_WIDGET
             if skip and n:
                 extra.append(rel)
-            if not skip and n < 2:
+            if not skip and n < 1:
                 missing.append(rel)
             problems += widget_problems(rel, t)
         self.assertEqual((missing, extra, problems), ([], [], []))
