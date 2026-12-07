@@ -18,6 +18,8 @@ jobs:
     environment: data-publish   # only main may use it (Deployment branches = main); holds the data deploy key
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # the core tests include test_adgate, which reads the history (whether the pending list grew) and fails on a shallow checkout
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"

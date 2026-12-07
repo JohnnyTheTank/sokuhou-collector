@@ -269,6 +269,25 @@ class SshAndRestart(unittest.TestCase):
         self.assertIs(steps()[-1][0].startswith("Start this site again"), True)
 
 
+def shallow_core_checkouts(text):
+    """The checkout steps without the whole history, when the workflow runs the shared tests (test_adgate reads the history)."""
+    if not re.search(r"run_tests\.py[^\n]*--site core", text):
+        return []
+    blocks = re.split(r"\n      - ", text)
+    return [b for b in blocks if b.startswith("uses: actions/checkout@") and "fetch-depth: 0" not in b]
+
+
+class SharedTestsNeedTheHistory(unittest.TestCase):
+    def test_every_workflow_that_runs_the_shared_tests_checks_out_the_whole_history(self):
+        # daily-collect failed from 2026-12-02 to 2026-12-07 (#107-#116) because its checkout was shallow
+        for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+            self.assertEqual(shallow_core_checkouts(path.read_text(encoding="utf-8")), [], path.name)
+
+    def test_a_shallow_checkout_in_front_of_the_shared_tests_is_found(self):
+        bad = chr(10).join(["    steps:", "      - uses: actions/checkout@v5", "      - run: python tests/run_tests.py --strict --site core", ""])
+        self.assertEqual(len(shallow_core_checkouts(bad)), 1)
+
+
 class IndexNowAndPassword(unittest.TestCase):
     def test_the_atomou_password_file_comes_after_the_tests(self):
         self.assertGreater(index_of("Demo password file for atomou"), index_of("Unit tests result"))
