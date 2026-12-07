@@ -62,7 +62,7 @@ def content_score(chunk: str) -> int:
 _TAG = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>")
 _VOID = {"img", "br", "hr", "input", "meta", "link", "source", "wbr", "area", "col", "embed", "param", "track"}
 _NEVER_IN = {"aside", "details", "table", "thead", "tbody", "tr", "td", "ul", "ol", "li", "dl", "form", "figure", "a", "nav", "p", "button", "label", "select", "svg", "template"}
-_NOT_IN_CLASS = re.compile(r"grid|card|box|panel|tile|tabs|carousel|slider|hero|banner|flex|cols|columns|row\b")
+_NOT_IN_CLASS = re.compile(r"grid|card|box|panel|notice|callout|alert|tile|tabs|carousel|slider|hero|banner|flex|cols|columns|row\b")
 
 
 def enclosing(t: str, pos: int) -> list[tuple[str, str]]:

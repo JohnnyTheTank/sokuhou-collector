@@ -326,9 +326,5 @@ body{background:var(--p-paper)}
 .footer .brand-name{color:var(--p-gold);text-shadow:2px 2px 0 #000}
 .footer .brand small,.footer .copyright{color:var(--p-gold-light)}
 /* Rakuten motion widget (2026-11-23): several products at once; heights reserved per size (728x200 / 468x160 / 300x250 / 200x600), no overlay, nothing fixed */
-.rk-widget{clear:both;max-width:760px;margin:28px auto;padding:12px 10px 14px;text-align:center;background:#fff8dc;border:3px solid var(--p-red,#c0141c);border-radius:12px;box-sizing:border-box}
-.rk-widget .rk-pr{margin:0 0 8px;font-weight:800;font-size:15px;color:#3b2a00}
-.rk-widget .pr-chip{display:inline-block;margin-right:8px;font-size:16px;padding:4px 14px}
-.rk-widget .rk-box{width:300px;min-height:250px;margin-left:calc(50% - 150px)}
-@media (max-width:360px){.rk-widget{padding:10px 0 12px;border-width:2px;border-radius:8px}}
+.rk-ad{margin:28px auto;max-width:728px;text-align:center;clear:both}.rk-ad .rk-pr,.rk-rail .rk-pr{margin:0 0 4px;font-size:11px;font-weight:400;letter-spacing:.08em;color:#767676;text-align:right}.rk-slot{width:728px;max-width:100%;min-height:200px;margin:0 auto}.rk-slot iframe{max-width:100%}@media (max-width:779px){.rk-slot{width:200px;min-height:600px}}.rk-rail{display:none}@media (min-width:1630px) and (min-height:720px){.rk-rail{display:block;position:fixed;z-index:10;top:84px;left:calc(50% - 590px - 212px);width:200px}}@media print{.rk-ad,.rk-rail{display:none}}
 .aff-foot{display:block;max-width:1180px;margin:24px auto;font-size:12px;line-height:1.9;color:var(--muted,#75685c)}

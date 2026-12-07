@@ -15,7 +15,7 @@ def at(t, marker):
 
 class Place(unittest.TestCase):
     def test_never_inside_a_box_list_or_table(self):
-        for opening, closing in (('<aside class="pr-box">', "</aside>"), ('<div class="card">', "</div>"), ('<div class="stats-grid">', "</div>"),
+        for opening, closing in (('<aside class="pr-box">', "</aside>"), ('<div class="card">', "</div>"), ('<div class="notice">', "</div>"), ('<div class="stats-grid">', "</div>"),
                                  ("<table><tr><td>", "</td></tr></table>"), ("<ul><li>", "</li></ul>"), ("<details>", "</details>")):
             t = f'<main><div class="wrap">{opening}<h2>x</h2>{closing}<h2>y</h2></div></main>'
             self.assertFalse(rklayout.open_ground(t, at(t, "<h2>x")), opening)
