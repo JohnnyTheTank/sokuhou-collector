@@ -1,4 +1,5 @@
-"""今日のおすすめギフト: every day a page of 10 products from Rakuten and 10 from Amazon, each with its own text.
+"""今日のおすすめギフト: every day a page of 10 products from Rakuten, each with its own text.  Since 2026-12-07 (owner, D55) a day may carry no Amazon
+products at all; when it carries any, it carries the full 10 (never a part of them).
 
 The text of a day is content/daily/YYYY-MM-DD.json.  It is written from what was read on the product page, in the makers' public information and in the buyers'
 voices (as tendencies, in the editors' own words: nothing is quoted).  `problems` is the gate that a day has to pass before it is committed, and again at every
@@ -57,7 +58,7 @@ def problems(day: dict, sources: dict[str, str] | None = None, sizes: tuple[int,
     out: list[str] = []
     d = day.get("date", "?")
     for f in ("date", "theme", "lede", "highlights", "rakuten", "amazon"):
-        if not day.get(f):
+        if not (isinstance(day.get(f), list) if f == "amazon" else day.get(f)):
             out.append(f"{d}: missing {f}")
     if out:
         return out
@@ -69,8 +70,8 @@ def problems(day: dict, sources: dict[str, str] | None = None, sizes: tuple[int,
         out.append(f"{d}: theme length {len(day['theme'])}")
     if not 90 <= len(day["lede"]) <= 260:
         out.append(f"{d}: lede length {len(day['lede'])}")
-    if len(day["rakuten"]) != sizes[0] or len(day["amazon"]) != sizes[1]:
-        out.append(f"{d}: {len(day['rakuten'])} Rakuten and {len(day['amazon'])} Amazon products (need {sizes[0]} and {sizes[1]})")
+    if len(day["rakuten"]) != sizes[0] or len(day["amazon"]) not in (0, sizes[1]):
+        out.append(f"{d}: {len(day['rakuten'])} Rakuten and {len(day['amazon'])} Amazon products (need {sizes[0]} Rakuten, and {sizes[1]} Amazon or none)")
     ids: dict[str, dict] = {}
     for store, rows, prefix in (("rakuten", day["rakuten"], "r"), ("amazon", day["amazon"], "a")):
         for i, e in enumerate(rows, 1):

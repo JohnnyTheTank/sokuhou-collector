@@ -102,6 +102,8 @@ class HeartTest(unittest.TestCase):
         for c in cards:
             box = re.search(r'<div class="imgbox[^"]*">(.*?)</button></div>', c, re.S)
             self.assertTrue(box and 'class="fav"' in box.group(1), c[:120])               # the heart is inside the picture's own box
+        both = [h for h in (p.read_text(encoding="utf-8") for p in sorted((self.root / "picks").glob("2026-*/index.html"), reverse=True)) if 'id="amazon"' in h]
+        cards = re.findall(r'<article class="pick".*?</article>', both[0], re.S)           # the newest day may be Rakuten only (D55): read the newest day that has Amazon products
         self.assertTrue(any('data-code="a:' in c for c in cards), "an Amazon product is kept as a:<ASIN>")
         self.assertFalse(any('data-code="a:' in c and "data-price" in re.search(r'<button type="button" class="fav".*?</button>', c, re.S).group(0) for c in cards), "no price for an Amazon product")
 

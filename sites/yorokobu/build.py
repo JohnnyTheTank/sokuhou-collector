@@ -2063,7 +2063,7 @@ def policy_page(d: dict, cfg: dict, preview: bool) -> str:
         ("文章の作り方", "<p>楽天市場の商品の説明は商品ページの仕様、メーカーなどの公開情報、購入者の声の傾向を読んで、自分たちの言葉でまとめています。"
          "Amazonの商品の説明は、商品ページの仕様とメーカーの公開情報を読んでまとめています。"
          "商品ページやレビューの文章をそのまま載せることはしません。確かめられないことは書かないようにしています。</p>"),
-        ("毎日のおすすめ", '<p><a href="/picks/">毎日のおすすめ</a>では楽天市場とAmazonから10点ずつを選び、渡す場面と贈る前に確かめたい点まで書いています。'
+        ("毎日のおすすめ", '<p><a href="/picks/">毎日のおすすめ</a>では楽天市場の商品を10点選び、渡す場面と贈る前に確かめたい点まで書いています。Amazonの商品も載せている日があります。'
          "公開前に数字や言い回しを別の目でも確かめています。</p>"),
         ("価格と画像", "<p>楽天市場の商品の価格・在庫・画像・評価は、楽天ウェブサービスから毎日、取得し直しています。"
          "Amazonの商品は、規約により、価格・評価・商品の写真を載せていません。写真の代わりに贈る場面を表したイメージ画像を使い、その旨を明記しています。</p>"),
@@ -2279,7 +2279,8 @@ def render_site(c: dict, items: dict | None, cfg: dict, out: Path, release: bool
             cards[f"og/read/{a['slug']}.png"] = ogimage.card(title=a["title"], tag="読みもの", site=site, photo=mood_photo(a["slug"]))
         for day in c.get("daily") or []:
             m, dd = int(day["date"][5:7]), int(day["date"][8:10])
-            cards[f"og/picks/{day['date']}.png"] = ogimage.card(title="今日のおすすめギフト", tag=f"{m}月{dd}日 {day['theme']}", site=site, photo=day["amazon"][0]["mood"])
+            cards[f"og/picks/{day['date']}.png"] = ogimage.card(title="今日のおすすめギフト", tag=f"{m}月{dd}日 {day['theme']}", site=site,
+                                                           photo=day["amazon"][0]["mood"] if day["amazon"] else f'{picksite.dp.KIND_KEY[day["rakuten"][0]["kind"]]}-1')
         for fe in c.get("features") or []:
             cards[f"og/pick/{fe['slug']}.png"] = ogimage.card(title=fe["title"], tag="注目の商品", site=site, photo=mood_photo(fe["slug"]))
         for th in c["themes"]:

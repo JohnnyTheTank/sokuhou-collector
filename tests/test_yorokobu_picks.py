@@ -25,6 +25,13 @@ def day() -> dict:
     return json.loads(DAY_FILE.read_text(encoding="utf-8"))
 
 
+def rakuten_only_day() -> dict:
+    d = day()
+    d["amazon"] = []
+    d["highlights"] = [{"ref": f"r{i}", "tag": f"注目{i}"} for i in (1, 2, 3)]
+    return d
+
+
 def live_items(d: dict, sold_out: tuple[str, ...] = ()) -> dict:
     out = {}
     for i, e in enumerate(d["rakuten"]):
@@ -77,6 +84,19 @@ class GateTest(unittest.TestCase):
         d = day()
         d["highlights"][1]["ref"] = d["highlights"][0]["ref"]
         self.assertTrue(any("highlights" in p for p in dp.problems(d)))
+
+    def test_a_day_may_have_no_amazon_products_but_never_a_part_of_them(self):
+        self.assertEqual(dp.problems(rakuten_only_day()), [])
+        for n in (1, 5, 9):                                                   # negative: a half-filled Amazon part is refused
+            d = rakuten_only_day()
+            d["amazon"] = day()["amazon"][:n]
+            self.assertTrue(any(f"{n} Amazon" in p for p in dp.problems(d)), n)
+        d = rakuten_only_day()
+        del d["amazon"]                                                       # the key itself is still required: a forgotten field is not "none"
+        self.assertTrue(any("missing amazon" in p for p in dp.problems(d)))
+        d = rakuten_only_day()
+        d["rakuten"] = d["rakuten"][:9]
+        self.assertTrue(any("9 Rakuten" in p for p in dp.problems(d)))
 
     def test_a_rakuten_entry_may_not_store_the_shops_data_only_the_item_code(self):
         for field, value in (("name", "ティラミス 詰め合わせ"), ("url", "https://item.rakuten.co.jp/shop/a/"), ("img", "https://thumbnail.image.rakuten.co.jp/@0_mall/s/a.jpg"), ("price", 1000)):
@@ -296,6 +316,60 @@ class PagesTest(unittest.TestCase):
             self.assertFalse((out / "picks").exists())
             self.assertNotIn('href="/picks/"', (out / "index.html").read_text(encoding="utf-8"))
         build.PICKS_ON = False
+
+
+class RakutenOnlyDayTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.d = rakuten_only_day()
+        older = {**day(), "date": "2026-10-10", "theme": "前の日のテーマを別の言葉で言い表したもの"}
+        cls.out = render(Path(cls.tmp.name), [cls.d, older], live_items(cls.d))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+        build.RANKING_ON = build.DATA_ON = build.PICKS_ON = False
+
+    def read(self, rel):
+        return (self.out / rel).read_text(encoding="utf-8")
+
+    def test_the_page_says_ten_and_has_no_amazon_part_or_amazon_wording_about_the_day(self):
+        html = self.read("picks/2026-10-11/index.html")
+        self.assertEqual(h1_text(html), "今日のおすすめギフト10選 10月11日")
+        self.assertEqual(html.count('<article class="pick"'), 10)
+        for wrong in ('id="amazon"', 'href="#amazon"', "20選", "Amazonで選ぶ", "Amazonの商品の文章は", "Amazonの0点"):
+            self.assertNotIn(wrong, html)
+        ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+        self.assertEqual(next(x for x in ld if x["@type"] == "ItemList")["numberOfItems"], 10)
+
+    def test_the_top_page_and_the_list_page_do_not_promise_amazon_products(self):
+        home, hub = self.read("index.html"), self.read("picks/index.html")
+        self.assertIn("楽天市場から、毎日おすすめを選んでいます。", home)
+        self.assertNotIn("楽天市場とAmazonから、毎日", home)
+        self.assertNotIn("10点ずつ", hub)
+        self.assertNotIn("Amazonの商品の文章は", hub)
+
+    def test_without_a_lookup_there_is_no_empty_highlight_list(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = render(Path(tmp), [self.d], None)
+            for rel in ("index.html", "picks/index.html", "picks/2026-10-11/index.html"):
+                html = (out / rel).read_text(encoding="utf-8")
+                self.assertNotIn('<ul class="pick-hls"></ul>', html, rel)
+                self.assertNotIn("今日の注目", html, rel)
+            self.assertEqual([p for p in sitecheck.check_dir(out, CFG["site_url"]) if "pick-hls" in p], [])
+        self.assertIn("今日の注目3点", self.read("picks/2026-10-11/index.html"))
+
+    def test_an_older_day_with_both_shops_keeps_its_amazon_part(self):
+        old = self.read("picks/2026-10-10/index.html")
+        self.assertIn('id="amazon"', old)
+        self.assertIn("Amazonの商品の文章は", old)
+
+    def test_the_day_still_has_its_own_share_card(self):
+        from sites.yorokobu import ogimage
+        if not ogimage.available():
+            self.skipTest("Pillow or a Japanese font is missing")
+        self.assertTrue((self.out / "og/picks/2026-10-11.png").exists())
 
 
 class RefreshTest(unittest.TestCase):

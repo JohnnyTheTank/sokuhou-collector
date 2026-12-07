@@ -1,4 +1,4 @@
-"""The pages of 今日のおすすめギフト: /picks/ (the recent days) and /picks/YYYY-MM-DD/ (one day: 10 Rakuten and 10 Amazon products, each with its own text).
+"""The pages of 今日のおすすめギフト: /picks/ (the recent days) and /picks/YYYY-MM-DD/ (one day: 10 Rakuten products, and 10 Amazon products on the days that have them).
 
 The text comes from content/daily/*.json (validated by dailypicks.problems at load time).  A Rakuten product's price, rating and picture are looked up again
 at every refresh (refresh.py writes them to items["daily"]); when that is missing (an old day, a failed lookup) the card shows the picture saved with the text
@@ -13,9 +13,14 @@ from sites.yorokobu import dailypicks as dp
 from sokuhou.sitekit import crumbs, esc
 
 STORE_NAME = {"rakuten": "楽天市場", "amazon": "Amazon"}
-POLICY = ("掲載する商品は贈り物として渡しやすいことと、商品ページで仕様と注意事項が確認できることを基準に毎日選んでいます。楽天市場の商品は、購入者の声に大きな不満が目立たないことも見ています。"
-          "楽天市場の商品の文章は商品ページの仕様、メーカーなどの公開情報、購入者の声の傾向がもとです。Amazonの商品の文章は商品ページの仕様とメーカーの公開情報がもとです。"
-          "どちらも自分たちの言葉でまとめたものです。")
+def policy_text(with_amazon: bool) -> str:
+    """How the day's products were chosen and written; the Amazon sentence only where Amazon products are on the page."""
+    return ("掲載する商品は贈り物として渡しやすいことと、商品ページで仕様と注意事項が確認できることを基準に毎日選んでいます。楽天市場の商品は、購入者の声に大きな不満が目立たないことも見ています。"
+            "楽天市場の商品の文章は商品ページの仕様、メーカーなどの公開情報、購入者の声の傾向がもとです。"
+            + ("Amazonの商品の文章は商品ページの仕様とメーカーの公開情報がもとです。どちらも" if with_amazon else "文章は") + "自分たちの言葉でまとめたものです。")
+
+
+POLICY = policy_text(True)   # the fullest form (a day with both shops)
 
 
 def _b():
@@ -105,7 +110,14 @@ def highlight_tiles(day: dict, d: dict, cfg: dict) -> str:
         attrs = "" if store == "rakuten" else ' width="120" height="120" loading="eager" decoding="async"'            # a shop's picture is src and alt only; the site's own picture says its size
         tiles += (f'<li><a class="pick-hl" href="{day_path(day["date"])}#{h["ref"]}"><img src="{esc(img)}" alt=""{attrs}>'
                   f'<span><b class="hl-tag">{esc(h["tag"])}</b><strong>{esc(e["headline"])}</strong>{f'<small>{esc(small)}</small>' if small else ""}</span></a></li>')
-    return f'<ul class="pick-hls">{tiles}</ul>'
+    return f'<ul class="pick-hls">{tiles}</ul>' if tiles else ""          # none of the three is on sale today: no empty list (sitecheck stops the deploy on one)
+
+
+def highlight_section(day: dict, d: dict, cfg: dict) -> str:
+    """The day page's top block; its heading says how many tiles there really are, and with none there is no block."""
+    tiles = highlight_tiles(day, d, cfg)
+    n = tiles.count("<li>")
+    return f'<section class="block pick-top"><div class="sec-head"><h2>今日の注目{n}点</h2></div>{tiles}</section>' if n else ""
 
 
 def day_page(d: dict, cfg: dict, preview: bool, day: dict, newest: bool, prev_day: str | None, next_day: str | None) -> str:
@@ -146,19 +158,19 @@ def day_page(d: dict, cfg: dict, preview: bool, day: dict, newest: bool, prev_da
                                          for i, (eid, e) in enumerate(shown, 1)]}, ensure_ascii=False)
     ld2 = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": h1, "datePublished": iso, "dateModified": iso, "inLanguage": "ja",
                       "author": {"@type": "Organization", "name": cfg["site_name"]}}, ensure_ascii=False)
-    lede = day["lede"].replace("20点", f"{total}点")   # the day's text says 20; a product the shop no longer lists is left out, so show the real count
+    lede = day["lede"].replace(f'{len(day["rakuten"]) + len(day["amazon"])}点', f"{total}点")   # the day's text says how many; a product the shop no longer lists is left out, so show the real count
     body = f"""{B.head_band("yellow", "", day_heading(iso, total, newest), lede, single=True)}
 <div class="crumbs-wrap">{crumbs([("トップ", "/"), ("毎日のおすすめ", "/picks/"), (date_label(iso), None)])}</div>
 {B.pr_quiet(cfg)}
 <p class="pick-theme"><span class="eyebrow">Today's theme</span>{esc(day["theme"])}</p>
-<section class="block pick-top"><div class="sec-head"><h2>今日の注目3点</h2></div>{highlight_tiles(day, d, cfg)}</section>
+{highlight_section(day, d, cfg)}
 {_b().feats.teaser(cfg, d, d["c"].get("features") or [], iso)}
 <nav class="chips pick-toc" aria-label="このページの内容"><a href="#rakuten">楽天市場の{len(r_cards)}点</a>{f'<a href="#amazon">Amazonの{len(a_cards)}点</a>' if a_cards else ""}<a href="#policy">選び方</a></nav>
 <section class="block" id="rakuten"><div class="sec-head"><span class="eyebrow">Rakuten</span><h2>楽天市場で選ぶ{len(r_cards)}点</h2></div><div class="pick-list">{"".join(r_cards)}</div>
 {B.freshness(d) if live_any else ""}</section>
 {f'<section class="block" id="amazon"><div class="sec-head"><span class="eyebrow">Amazon</span><h2>Amazonで選ぶ{len(a_cards)}点</h2>{az_note}</div><div class="pick-list">{"".join(a_cards)}</div></section>' if a_cards else ""}
 {B.next_steps(d)}
-<section class="block" id="policy"><div class="sec-head"><h2>このページの選び方</h2></div><p class="notice">{esc(POLICY)}</p></section>
+<section class="block" id="policy"><div class="sec-head"><h2>このページの選び方</h2></div><p class="notice">{esc(policy_text(bool(a_cards)))}</p></section>
 {B.share_bar(cfg, day_path(iso), f"{h1}: {day['theme']}", "このページをだれかに・自分に送る", hint=True)}
 {f"<!-- left out of this page: {' '.join(left_out)} (not-found: the API did not return the item today; unavailable: it reports it as not for sale) -->" if left_out else ""}
 {nav}
@@ -170,7 +182,7 @@ def hub_page(d: dict, cfg: dict, preview: bool, days: list[dict]) -> str:
     B = _b()
     latest = days[0]
     rows = "".join(f'<li><a class="tile wide" href="{day_path(x["date"])}"><span><b>{esc(date_label(x["date"], True))}</b><small>{esc(x["theme"])}</small></span></a></li>' for x in days[:60])
-    lead = "楽天市場とAmazonから毎日10点ずつ。商品ページの仕様やメーカーの公開情報を読んで、渡す場面と確かめたい点まで自分たちの言葉でまとめています。"
+    lead = "毎日、贈り物に向く品を選んでいます。商品ページの仕様やメーカーの公開情報を読んで、渡す場面と確かめたい点まで自分たちの言葉でまとめています。"
     body = f"""{B.head_band("yellow", "", "毎日のおすすめギフト", lead, single=True)}
 <div class="crumbs-wrap">{crumbs([("トップ", "/"), ("毎日のおすすめ", None)])}</div>
 {B.pr_quiet(cfg)}
@@ -179,7 +191,7 @@ def hub_page(d: dict, cfg: dict, preview: bool, days: list[dict]) -> str:
 {_b().feats.teaser(cfg, d, d["c"].get("features") or [], None, 60)}
 {_b().minepage.section(d, cfg)}
 <section class="block"><div class="sec-head"><h2>これまでのおすすめ</h2></div><ul class="tiles wide">{rows}</ul></section>
-<section class="block"><div class="sec-head"><h2>選び方</h2></div><p class="notice">{esc(POLICY)}</p></section>"""
+<section class="block"><div class="sec-head"><h2>選び方</h2></div><p class="notice">{esc(policy_text(bool(latest["amazon"]) and bool(cfg.get("amazon_tracking_id"))))}</p></section>"""
     return B.page(cfg, preview, path="/picks/", title=f"毎日のおすすめギフト | {cfg['site_name']}", description=lead, body=body)
 
 
@@ -202,7 +214,7 @@ def home_block(d: dict, cfg: dict) -> str:
         return ""
     day = days[0]
     return (f'<section class="block"><div class="sec-head"><span class="eyebrow">Today\'s picks</span><h2>今日のおすすめ: {esc(day["theme"])}</h2>'
-            f'<p>{"楽天市場とAmazonから、毎日おすすめを選んでいます。" if cfg.get("amazon_tracking_id") else "楽天市場から、毎日おすすめを選んでいます。"}{esc(date_label(day["date"]))}の商品を1点ずつ調べてまとめました。</p></div>'
+            f'<p>{"楽天市場とAmazonから、毎日おすすめを選んでいます。" if day["amazon"] and cfg.get("amazon_tracking_id") else "楽天市場から、毎日おすすめを選んでいます。"}{esc(date_label(day["date"]))}の商品を1点ずつ調べてまとめました。</p></div>'
             f'{highlight_tiles(day, d, cfg)}<p class="more"><a class="btn" href="{day_path(day["date"])}">すべて見る</a><a class="btn btn-sub" href="/picks/">過去のおすすめ</a></p></section>')
 
 
