@@ -19,6 +19,10 @@ from tests.test_kuma_official import LINKS
 
 TODAY = date(2026, 10, 7)
 SOURCE_WORDS = re.compile(r"出典|情報元|情報源|参考資料|参考文献|参照元")
+# a named publisher as the subject of a sentence (owner 2026-11-17). 「県は…県が公表している」(the withheld note) has no name before 県.
+PUBLISHER_SUBJECT = re.compile(r"(?:[一-龠]{1,4}[県府市]|北海道[一-龠の]{0,10})が(?:公表|発表)し")
+# a named publisher as the subject of a sentence (owner 2026-11-17). 「県は…県が公表している」(the withheld note) has no name before 県.
+PUBLISHER_SUBJECT = re.compile(r"(?:[一-龠]{1,4}[県府市]|北海道[一-龠の]{0,10})が(?:公表|発表)し")
 ALLOWED_HOSTS = ("forms.example.com", "bsky.app", "x.com", "adssettings.google.com", "www.aboutads.info", "policies.google.com")
 LICENCE_PAGES = ("cite/index.html", "data/index.html")        # the licence record: the words are the page's subject
 
@@ -58,6 +62,9 @@ def problems(files: dict[str, str]) -> list[str]:
         for u in outbound_links(html):
             bad.append(f"{path}: outbound link {u}")
         if path not in LICENCE_PAGES:
+            named = PUBLISHER_SUBJECT.search(visible_text(html))
+            if named:
+                bad.append(f"{path}: publisher as the subject {named.group(0)!r}")
             m = SOURCE_WORDS.search(visible_text(html))
             if m:
                 text = visible_text(html)
@@ -73,6 +80,11 @@ class DetectorTest(unittest.TestCase):
 
     def test_an_outbound_source_link_is_caught(self):
         self.assertTrue(problems({"a/index.html": '<main><a href="https://www.env.go.jp/x.html" rel="noopener" target="_blank">環境省</a></main>'}))
+
+    def test_a_named_publisher_as_the_subject_is_caught(self):
+        for text in ("いつ・どこで出たかの記録は、山形県が公表しています。", "北海道空知総合振興局が公表している最新の目撃情報", "宮城県が公表した件数"):
+            self.assertTrue(problems({"a/index.html": f"<main><p>{text}</p></main>"}), text)
+        self.assertEqual(problems({"a/index.html": "<main><p>福島県は、県の許可が得られていないため、県が公表している目撃情報を載せていません。自治体が公表している記録です。</p></main>"}), [])
 
     def test_an_info_source_heading_is_caught(self):
         self.assertTrue(problems({"a/index.html": "<main><h2>情報源</h2></main>"}))

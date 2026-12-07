@@ -671,7 +671,7 @@ def pref_page(d: dict, r: dict, cfg: dict, preview: bool, links: dict) -> str:
     for src in d["live_prefs"]:
         if live_mod.LIVE_SOURCES[src["key"]]["pref"] == r["short"]:
             recent = "".join(f'<li>{day_text(x["observed_at"])} {esc(place_text(x))}</li>' for x in src["sights"][:5])
-            live_block += (f'<h2>{src["name"]}が公表している最新の目撃情報</h2>\n'
+            live_block += (f'<h2>{src["name"]}の最新の目撃情報</h2>\n'
                           f'<p>{src["as_of_text"].format(d=jp_date(src["as_of"]))}。</p>\n<ul class="mini-list">{recent}</ul>\n'
                           f'<p><a href="/live/{r["slug"]}/">{src["name"]}の目撃情報の一覧(市町村別・地図)</a></p>\n')
     cap_html = captures_mod.pref_block(d["captures"], r["short"], r["name"])
@@ -683,7 +683,7 @@ def pref_page(d: dict, r: dict, cfg: dict, preview: bool, links: dict) -> str:
                 live_block += (f'<h2>{c["name"]}の、複数の公開情報で一致を確認できた目撃</h2>\n<p>{fy_label(c["fy"])}は{n(c["total"])}件で、最新は{md(c["latest"])}の分です。'
                               f'福島県内の目撃の全体の件数ではありません。</p>\n<p><a href="/live/{r["slug"]}/">市町村別・月別の件数と場所</a></p>\n')
                 continue
-            live_block += (f'<h2>{c["name"]}が公表している件数</h2>\n<p>{fy_label(c["fy"])}は{n(c["total"])}件で、最新は{md(c["latest"])}の分です。件数だけを載せています。</p>\n'
+            live_block += (f'<h2>{c["name"]}の目撃件数</h2>\n<p>{fy_label(c["fy"])}は{n(c["total"])}件で、最新は{md(c["latest"])}の分です。件数だけを載せています。</p>\n'
                           f'<p><a href="/live/{r["slug"]}/">市町村別・月別の件数</a></p>\n')
     held = live_mod.WITHHELD.get(r["short"])
     if held and (has_confirmed_only or not live_block):

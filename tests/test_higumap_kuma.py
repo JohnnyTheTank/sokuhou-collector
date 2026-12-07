@@ -149,7 +149,7 @@ class HokkaidoPageTest(unittest.TestCase):
 
     def test_there_is_no_second_page_for_the_same_address_and_the_ministrys_page_links_to_it(self):
         self.assertEqual([f for f in self.files if f.startswith("live/hokkaido/") and f.endswith("index.html") and f.count("/") == 2], ["live/hokkaido/index.html"])
-        self.assertIn("北海道の市町村が公表している件数", self.text("hokkaido/index.html"))
+        self.assertIn("北海道の市町村の目撃件数", self.text("hokkaido/index.html"))
 
     def test_the_site_checker_passes(self):
         self.assertEqual(sitecheck.check_dir(self.out, CFG["site_url"]), [])

@@ -314,7 +314,7 @@ class PrefLiveTest(unittest.TestCase):
             self.assertNotIn("駒場字上五仏", self.read(rel))
         html = self.read("live/miyagi/index.html")
         self.assertIn("日付が公表時点より後になっている記録が1件あります", html)
-        self.assertIn("宮城県が公表している令和8年度の記録は、2件です", html)
+        self.assertIn("宮城県の令和8年度の目撃記録は、2件です", html)
         self.assertLess(html.index("松坂字銅山"), html.index("石積字森"))
 
     def test_credits_as_of_and_links(self):
@@ -328,7 +328,7 @@ class PrefLiveTest(unittest.TestCase):
 
     def test_akita_address_is_not_doubled_and_no_coordinates_are_printed(self):
         html = self.read("live/akita/index.html")
-        self.assertIn("秋田県が公表している令和8年度の記録は、2件です", html)
+        self.assertIn("秋田県の令和8年度の目撃記録は、2件です", html)
         self.assertNotIn("秋田市秋田県秋田市", html)
         self.assertNotIn("lat", html.lower().split("<main")[1].split("</main>")[0])
 
@@ -339,9 +339,9 @@ class PrefLiveTest(unittest.TestCase):
         self.assertNotIn("寺内児桜", home)  # Akita's newest row is a trace
 
     def test_prefecture_pages_carry_their_block(self):
-        self.assertIn("宮城県が公表している最新の目撃情報", self.read("miyagi/index.html"))
+        self.assertIn("宮城県の最新の目撃情報", self.read("miyagi/index.html"))
         self.assertIn('href="/live/akita/"', self.read("akita/index.html"))
-        self.assertNotIn("が公表している最新の目撃情報", self.read("iwate/index.html"))
+        self.assertNotIn("の最新の目撃情報</h2>", self.read("iwate/index.html"))
 
 
 @unittest.skipUnless(HAVE_PYPDF, "pypdf is not installed")
@@ -365,7 +365,7 @@ class DateOnlyTest(unittest.TestCase):
             build.render_site(raw, CFG, Path(tmp) / "s", release=True, prefs={"okayama": okayama}, today=date(2026, 10, 6))
             html = (Path(tmp) / "s" / "live" / "okayama" / "index.html").read_text(encoding="utf-8")
             self.assertIn("<td>2026年9月6日</td><td>新見市哲西町大野部</td><td>目撃</td>", html)
-            self.assertIn("岡山県が公表している令和8年度の記録は、1件です", html)
+            self.assertIn("岡山県の令和8年度の目撃記録は、1件です", html)
             home = (Path(tmp) / "s" / "index.html").read_text(encoding="utf-8")
             self.assertIn("<li>9月6日 岡山県新見市哲西町大野部<b>目撃</b></li>", home)
 
@@ -648,7 +648,7 @@ class SourceKeyIsNotThePrefectureTest(unittest.TestCase):
     def test_the_prefecture_page_of_the_ministry_links_to_it(self):
         html = self.read("hokkaido/index.html")
         self.assertIn('href="/live/hokkaido/"', html)
-        self.assertIn("北海道空知総合振興局が公表している最新の目撃情報", html)
+        self.assertIn("北海道空知総合振興局の最新の目撃情報", html)
 
     def test_the_municipality_pages_exist_and_the_site_checker_passes(self):
         self.assertIn(f"live/hokkaido/{live_mod.city_slug('hokkaido', '砂川市')}/index.html", self.files)
@@ -799,7 +799,7 @@ class CountsOnlyTest(unittest.TestCase):
     def test_the_hub_and_the_prefecture_page_mention_it(self):
         self.assertIn("件数だけを載せている取得元", self.read("live/index.html"))
         self.assertIn('<a href="/live/fukushima/">福島県</a>', self.read("live/index.html"))
-        self.assertIn("福島県が公表している件数", self.read("fukushima/index.html"))
+        self.assertIn("福島県の目撃件数", self.read("fukushima/index.html"))
 
     def test_a_stopped_source_is_neither_collected_nor_shown(self):
         from sokuhou.sources import kumalib

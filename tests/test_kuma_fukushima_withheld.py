@@ -46,7 +46,7 @@ class FukushimaWithheldTest(unittest.TestCase):
                 self.assertNotIn("県の許可が得られていないため", (out / f).read_text(encoding="utf-8"), f)
         text = text_of(html)
         self.assertIn("福島県は、県の許可が得られていないため、県が公表しているクマの目撃情報(市町村別の件数など)を載せていません", text)
-        self.assertNotIn("福島県が公表している件数", text)
+        self.assertNotIn("福島県の目撃件数", text)
         self.assertNotIn('href="/live/fukushima/"', html)
 
 

@@ -272,7 +272,7 @@ def hub_page(page, d: dict, lv: dict) -> str:
 {table(["取得元", f"{fy_label(cur)}の記録", "最新", "更新について"], src_rows)}
 {counts_section(lv)}<p class="notice">再利用の許可が明示されている取得元は、詳しい記録を載せています。明示されていない取得元は、件数と最新の日付だけです{'(複数の公開情報で一致を確認できた目撃は、場所も載せています)' if any(c.get('records') for c in lv.get('counts') or []) else '(場所などの詳しい記録は載せていません)'}。載っていない地域は、<a href="/ranking/sightings/">各道府県のページ</a>で件数を確認し、いまの情報は都道府県・市町村の発表をご覧ください。取得は、週1回です。取得元は<a href="/cite/">データの数え方・利用条件・引用のしかた</a>にまとめています。都道府県ごとの状況は<a href="/official/">都道府県別の最新の情報と環境省の件数</a>にまとめています。<a href="/search/">市町村名から探す</a>こともできます。</p>"""
     return page(path="/live/", title=f"クマの最新の目撃情報(自治体の公式・{len(infos)}か所・{fy_label(cur)})",
-                description=f"{'・'.join(i['name'] for i in infos.values())}が公表しているクマの目撃情報を新しい順に一覧にしています。{fy_label(cur)}の記録は{n(len(recs))}件です。",
+                description=f"{'・'.join(i['name'] for i in infos.values())}のクマの目撃情報を新しい順に一覧にしています。{fy_label(cur)}の記録は{n(len(recs))}件です。",
                 body=body, alternates=(("最新の目撃", "/live/feed.xml"),))
 
 
@@ -329,11 +329,11 @@ def pref_live_page(page, d: dict, lv: dict, slug: str, links: dict) -> str:
         i = infos[k]
         mine = [r for r in rows if r["src"] == k]
         mc = month_counts(mine)
-        chart = charts.bars([f"{m}月" for m in mc], list(mc.values()), title=f"{i['name']}の月別の記録", desc=f"{i['name']}が公表した{fy_label(cur)}の記録の月別の件数", uid=f"m{k}") if len(mc) >= 2 else ""
+        chart = charts.bars([f"{m}月" for m in mc], list(mc.values()), title=f"{i['name']}の月別の記録", desc=f"{i['name']}の{fy_label(cur)}の記録の月別の件数", uid=f"m{k}") if len(mc) >= 2 else ""
         month_blocks += f"<h3>{esc(i['name'])}</h3>\n{chart}{month_table(mine)}\n"
     body = f"""{crumbs([("全国", "/"), ("最新の目撃情報", "/live/"), (pname, None)])}
 <h1>{esc(pname_s)}の熊(クマ)出没・目撃情報({fy_label(cur)}・{esc(names)}の公式)</h1>
-<p class="lead">{esc(names)}が公表している{fy_label(cur)}の記録は、{n(len(rows))}件です{('(' + esc(note) + ')') if note else ''}。市町村ごとの件数と新しい順の記録を載せています。</p>
+<p class="lead">{esc(names)}の{fy_label(cur)}の目撃記録は、{n(len(rows))}件です{('(' + esc(note) + ')') if note else ''}。市町村ごとの件数と新しい順の記録を載せています。</p>
 {stats_html(len(rows), last30(rows, today), rows[0], today, cur)}
 {published}{after}<h2>市町村別の記録({fy_label(cur)})</h2>
 {table(["市町村", "記録", "直近30日", "最新"], city_rows)}
@@ -782,7 +782,7 @@ def counts_page(page, d: dict, c: dict, today: date, links: dict) -> str:
     cur, slug, pname = c["fy"], c["slug"], pref_name(c["slug"])
     head_text = counts_headings(c, pname, today)
     mc = {m: c["monthly"][str(m)] for m in FY_MONTHS if c["monthly"].get(str(m))}
-    chart = charts.bars([f"{m}月" for m in mc], list(mc.values()), title=f"{c['name']}の月別の件数", desc=f"{c['name']}が公表した{fy_label(cur)}の件数の月別",
+    chart = charts.bars([f"{m}月" for m in mc], list(mc.values()), title=f"{c['name']}の月別の件数", desc=f"{c['name']}の{fy_label(cur)}の件数の月別",
                         uid="cc") if len(mc) >= 2 else ""
     rows = [[esc(city), n(k), md(latest)] for city, k, latest in c["munis"]]
     short = next(k for k, v in pf.SLUG.items() if v == slug)
@@ -801,8 +801,8 @@ def counts_page(page, d: dict, c: dict, today: date, links: dict) -> str:
 {record_rows(shown)}
 <p class="notice">直近{n(len(shown))}件です。確認できなかった目撃は、ここに載せていません(件数には含まれます)。</p>
 """
-    where_html = (f"<p>ここに載せていない目撃の、いつ・どこで出たかの記録は、{esc(c['name'])}が公表しています。</p>" if recs else
-                  f"<p>いつ・どこで出たかの記録は、{esc(c['name'])}が公表しています。</p>")
+    where_html = ("<p>ここに挙げた目撃のほかは、日時と場所を載せていません。</p>" if recs else
+                  "<p>このページに載せているのは件数だけで、目撃の日時と場所は載せていません。</p>")
     note_text = (CONFIRMED_NOTE if recs else COUNTS_NOTE).format(name=esc(c['name']))
     credit_text = "".join(v for k, v in CITY_CREDITS.items() if any(x["city"] == k for x in recs))
     body = f"""{crumbs([("全国", "/"), ("最新の目撃情報", "/live/"), (pname, None)])}

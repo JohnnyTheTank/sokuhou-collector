@@ -170,8 +170,8 @@ class PageTest(unittest.TestCase):
         self.assertIn("県の許可が得られていない", t)
         self.assertIn("別々の2つの公開情報が一致した目撃だけ", t)
         self.assertIn("松川町字B地内", t)
-        self.assertNotIn("福島県が公表している件数", t)
-        self.assertNotIn("福島県が公表している最新の目撃情報", t)
+        self.assertNotIn("福島県の目撃件数", t)
+        self.assertNotIn("<h2>福島県の最新の目撃情報</h2>", t)
 
     def test_no_source_or_link_is_named_for_the_confirmed_sightings(self):
         html = (self.out / "live/fukushima/index.html").read_text(encoding="utf-8")
@@ -183,7 +183,7 @@ class PageTest(unittest.TestCase):
         t = self.text("fukushima/index.html")
         self.assertIn("福島県は、県の許可が得られていないため、県が公表しているクマの目撃情報(市町村別の件数など)を載せていません", t)
         self.assertIn("複数の公開情報で一致を確認できた目撃", t)
-        self.assertNotIn("福島県が公表している件数", t)
+        self.assertNotIn("福島県の目撃件数", t)
         self.assertIn('href="/live/fukushima/"', (self.out / "fukushima/index.html").read_text(encoding="utf-8"))
 
     def test_the_site_checker_passes(self):
