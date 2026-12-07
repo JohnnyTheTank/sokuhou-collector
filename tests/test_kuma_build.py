@@ -330,7 +330,7 @@ class PrefLiveTest(unittest.TestCase):
         html = self.read("live/akita/index.html")
         self.assertIn("秋田県の令和8年度の目撃記録は、2件です", html)
         self.assertNotIn("秋田市秋田県秋田市", html)
-        self.assertNotIn("lat", html.lower().split("<main")[1].split("</main>")[0])
+        self.assertNotIn("lat", re.sub(r'<style>.rk-ad.*?</style>|<aside class="rk-ad".*?</aside>', '', html, flags=re.S).lower().split("<main")[1].split("</main>")[0])      # without the ad boxes
 
     def test_home_alert_uses_the_latest_sighting_not_a_trace(self):
         home = self.read("index.html")

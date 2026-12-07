@@ -318,7 +318,7 @@ class PageTest(unittest.TestCase):
 
     def section(self):
         html = self.read("live/fukushima/index.html")
-        return html.split("場所まで確認できた最新の目撃", 1)[1].split("<h2>", 1)[0]
+        return re.sub(r'<style>.rk-ad.*?</style>|<aside class="rk-ad".*?</aside>', '', html.split("場所まで確認できた最新の目撃", 1)[1].split("<h2>", 1)[0], flags=re.S)      # the ad boxes are not part of the section's text
 
     def test_the_confirmed_sightings_are_listed_with_their_place_and_kind(self):
         s = re.sub(r"<[^>]+>", " ", self.section())
