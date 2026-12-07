@@ -18,6 +18,8 @@ jobs:
     environment: data-publish   # only main may use it (Deployment branches = main); holds the data deploy key
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # the core tests include test_adgate, which reads the history (whether the pending list grew) and fails on a shallow checkout
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
@@ -46,7 +48,8 @@ jobs:
             exit 0
           fi
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "$DATA_DEPLOY_KEY" > ~/.ssh/id_data
+          if [ -z "${DATA_DEPLOY_KEY:-}" ]; then echo "::error::the secret DATA_DEPLOY_KEY of the environment data-publish is empty or missing"; exit 1; fi
+          printf '%s\n' "$DATA_DEPLOY_KEY" | tr -d '\r' > ~/.ssh/id_data   # a key pasted on Windows can carry CR, which ssh refuses (error in libcrypto)
           chmod 600 ~/.ssh/id_data
           # GitHub's published ed25519 host key (pinned; not fetched)
           echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > ~/.ssh/known_hosts
