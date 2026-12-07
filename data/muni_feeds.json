@@ -228,7 +228,7 @@
    "items": [
     {
      "date": "2026-12-03",
-     "link": "https://www.city.hanno.lg.jp/soshikikarasagasu/tosikensetubu/kukakuseirika/8296.html",
+     "link": "https://www.city.hanno.lg.jp/kurashi_seikatsukankyo/doro_suiro_kukakuseiri/kukakuseiri/8602.html",
      "summary": "",
      "title": "保留地を先着順で販売します"
     },
@@ -240,7 +240,7 @@
     },
     {
      "date": "2026-12-03",
-     "link": "https://www.city.hanno.lg.jp/kurashi_seikatsukankyo/doro_suiro_kukakuseiri/kukakuseiri/8602.html",
+     "link": "https://www.city.hanno.lg.jp/soshikikarasagasu/tosikensetubu/kukakuseirika/8296.html",
      "summary": "",
      "title": "保留地を先着順で販売します"
     },
@@ -252,7 +252,7 @@
     },
     {
      "date": "2026-12-01",
-     "link": "https://www.city.hanno.lg.jp/shiseijoho/koho_johohasshin_hodohappyo/johohasshin/14695.html",
+     "link": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/hishokohoka/joho/14693.html",
      "summary": "",
      "title": "令和9年度「広報はんのう」及び「飯能市ホームページ」有料広告受託事業者を募集"
     }
@@ -275,6 +275,12 @@
    "feed": "https://www.city.joetsu.niigata.jp/rss/10/list1.xml",
    "id": "7a6f5696ac",
    "items": [
+    {
+     "date": "2026-12-08",
+     "link": "https://www.city.joetsu.niigata.jp/soshiki/jonogyo/suisiniin-bosyu-kouhyou-saigo.html",
+     "summary": "上越市農業委員会農地利用最適化推進委員に係る推薦及び応募の結果について公表します。",
+     "title": "農地利用最適化推進委員の推薦及び応募結果"
+    },
     {
      "date": "2026-12-04",
      "link": "https://www.city.joetsu.niigata.jp/site/gikai/teireikairinnzika-shintyaku20261203.html",
@@ -316,12 +322,6 @@
      "link": "https://www.city.joetsu.niigata.jp/soshiki/jinji/syokuinsaiyou2026-4-2.html",
      "summary": "令和8年11月9日(月曜日)から11月29日(日曜日)にかけて実施した上越市職員採用試験にかかる第一次試験の試験結果です。",
      "title": "令和9年度採用 上越市職員採用試験情報 第一次試験結果(令和8年11月9日~11月29日実施)"
-    },
-    {
-     "date": "2026-12-03",
-     "link": "https://www.city.joetsu.niigata.jp/soshiki/sports/taiikusisetu-nennkannyoyakujoukyou-r9.html",
-     "summary": "令和9年度分の体育施設等の年間予約における内定状況です。",
-     "title": "令和9年度 体育施設等の年間定期利用予約状況"
     },
     {
      "date": "2026-12-03",
@@ -543,6 +543,12 @@
    "items": [
     {
      "date": "2026-12-07",
+     "link": "https://www.city.sakata.lg.jp/kurashi/danjyo/r8with_event.html",
+     "summary": "",
+     "title": "令和8年度ウィズイベントレポート(株式会社プレステージ・インターナショナル 山形BPOパークで、職場向け出前講座「無意識の思い込みに気づく~働きやすい職場をつくるための男女共同参画の視点~」を開催しました)"
+    },
+    {
+     "date": "2026-12-07",
      "link": "https://www.city.sakata.lg.jp/kenko/kenko/kenkozoushin/kenkonakamati.html",
      "summary": "",
      "title": "酒田市中町にぎわい健康プラザ 臨時休館のお知らせ"
@@ -624,12 +630,6 @@
      "link": "https://www.city.sakata.lg.jp/sangyo/kotsu/runrunbas/R081201daigakusen.html",
      "summary": "",
      "title": "令和8年12月1日から酒田駅大学線の運行経路が一部変わります"
-    },
-    {
-     "date": "2026-12-02",
-     "link": "https://www.city.sakata.lg.jp/jyutaku/jyutaku/jyutakushikin/reform.html",
-     "summary": "",
-     "title": "酒田市住宅リフォーム総合支援事業"
     }
    ],
    "name": "酒田市",
@@ -761,6 +761,12 @@
    "items": [
     {
      "date": "2026-12-07",
+     "link": "http://www.city.tsuruoka.lg.jp/shisei/gikai/chukei/rokuga/gikaityuukei20261207.html",
+     "summary": "",
+     "title": "録画中継(令和8年12月定例会 令和8年12月7日)"
+    },
+    {
+     "date": "2026-12-07",
      "link": "http://www.city.tsuruoka.lg.jp/bunka/bunka/koukousei20.html",
      "summary": "",
      "title": "高校生アートフォーラム展20(12月12日~12月20日)開催について"
@@ -842,12 +848,6 @@
      "link": "http://www.city.tsuruoka.lg.jp/shisei/koutyou/shingikai/kikaku/sogoks/gyouzaiseisenmon.html",
      "summary": "",
      "title": "鶴岡市総合計画審議会_行財政専門委員会"
-    },
-    {
-     "date": "2026-12-01",
-     "link": "http://www.city.tsuruoka.lg.jp/shisei/gikai/chukei/rokuga/gikaityuukei20261201.html",
-     "summary": "",
-     "title": "録画中継(令和8年12月定例会 令和8年12月1日)"
     }
    ],
    "name": "鶴岡市",
@@ -1294,10 +1294,10 @@
      "title": "愛のくに愛顔あふれる「愛媛県物産展」 の開催について"
     },
     {
-     "date": "2026-11-25",
-     "link": "https://www.pref.ehime.jp/page/126696.html",
-     "summary": "県産材製品を加工・販売する木材産業が集積している八幡浜支局管内においては、若い林業就業者の減少が進み、将来の担い手不足が危惧される状況にあります。このため、県では、地元高校生に対し、森林・木材産業が身近で魅力ある職業であることをPRし、就職に繋げてもらうことを目的に、下記のとおり、県立野村高校において林業体験学習を開催",
-     "title": "野村高校における林業体験学習の開催について"
+     "date": "2026-11-20",
+     "link": "https://www.pref.ehime.jp/page/164549.html",
+     "summary": "",
+     "title": "「ひめボスユースアワード2026」の開催について"
     }
    ],
    "name": "愛媛県庁",
@@ -1333,9 +1333,33 @@
    "items": [
     {
      "date": "2026-12-07",
+     "link": "https://www.pref.fukushima.lg.jp/sec/36021a/nogyo-nousin-gijyutu03.html",
+     "summary": "農作物等の生育情報、農業技術情報(気象災害対策)、果樹情報、鳥獣被害対策情報、特別情報",
+     "title": "農業技術情報(生育情報、気象災害対策、果樹情報、鳥獣被害対策情報、特別情報)"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.fukushima.lg.jp/sec/21910a/geppou.html",
+     "summary": "",
+     "title": "感染症情報センター(月報)"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.fukushima.lg.jp/sec/21910a/byogentaijoho.html",
+     "summary": "",
+     "title": "病原体検出情報"
+    },
+    {
+     "date": "2026-12-07",
      "link": "https://www.pref.fukushima.lg.jp/sec/55015c/shimeiteishi.html",
      "summary": "",
      "title": "参加資格制限情報(物品購入)"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.fukushima.lg.jp/sec/70110a/chiikitogaxtukouwouinuinnokannkeini.html",
+     "summary": "",
+     "title": "地域と学校を Win Win の関係に!「地域学校協働本部事業」"
     },
     {
      "date": "2026-12-07",
@@ -1396,30 +1420,6 @@
      "link": "https://www.pref.fukushima.lg.jp/sec/01410a/event-report.html",
      "summary": "福島県東京事務所が主催または参加するイベント(食・農産物、関係人口、復興支援など)の結果を紹介しています。",
      "title": "イベントレポート"
-    },
-    {
-     "date": "2026-12-07",
-     "link": "https://www.pref.fukushima.lg.jp/sec/36005b/r8semina.html",
-     "summary": "",
-     "title": "令和8年度「もうかる」「誇れる」共に創る農林水産業セミナーを開催します!"
-    },
-    {
-     "date": "2026-12-07",
-     "link": "https://www.pref.fukushima.lg.jp/site/hightech/hightech-nf.html",
-     "summary": "福島県ハイテクプラザが発行するメールマガジン、「ニュースフラッシュ」のご案内です。",
-     "title": "メールマガジン「ハイテクプラザ・ニュースフラッシュ」"
-    },
-    {
-     "date": "2026-12-07",
-     "link": "https://www.pref.fukushima.lg.jp/sec/32031b/kuukoudeta.html",
-     "summary": "利用状況",
-     "title": "福島空港データ"
-    },
-    {
-     "date": "2026-12-07",
-     "link": "https://www.pref.fukushima.lg.jp/site/edu/",
-     "summary": "",
-     "title": "福島県教育委員会トップページ"
     }
    ],
    "name": "福島県庁",
@@ -1469,6 +1469,18 @@
     },
     {
      "date": "2026-12-07",
+     "link": "https://www.pref.fukushima.lg.jp/sec/36260a/soumubu01.html",
+     "summary": "福島県のホームページ",
+     "title": "総務部トップページ(相双農林事務所)"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.fukushima.lg.jp/sec/36260a/8keiyakukekka-shimohannki.html",
+     "summary": "",
+     "title": "令和8年度公共工事等契約結果情報(相双農林事務所)下半期"
+    },
+    {
+     "date": "2026-12-07",
      "link": "https://www.pref.fukushima.lg.jp/sec/55015c/kouzi.html",
      "summary": "農林水産部・土木部の本庁発注分、県北農林事務所、県北建設事務所発注分(所管区域:福島市、二本松市、伊達市、本宮市、伊達郡、安達郡)、県北流域下水道建設事務所発注分",
      "title": "公共工事条件付一般競争入札公告(出納局)"
@@ -1508,18 +1520,6 @@
      "link": "https://www.pref.fukushima.lg.jp/sec/70013a/zaimu30.html",
      "summary": "",
      "title": "指名競争入札等の結果について"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.fukushima.lg.jp/sec/70013a/zaimu01.html",
-     "summary": "",
-     "title": "建設工事、その他一般競争入札等の公告・結果について"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.fukushima.lg.jp/sec/21160a/nyuusatsujyouhou1.html",
-     "summary": "",
-     "title": "入札情報を更新しました。(条件付一般競争入札等の公告)"
     }
    ],
    "name": "福島県庁",
@@ -1540,6 +1540,12 @@
    "feed": "https://www.pref.gunma.jp/rss/10/list1.xml",
    "id": "447406bf4b",
    "items": [
+    {
+     "date": "2026-12-08",
+     "link": "https://www.pref.gunma.jp/page/647427.html",
+     "summary": "",
+     "title": "令和8年度介護保険新規指定サービス事業者等集団指導"
+    },
     {
      "date": "2026-12-07",
      "link": "https://www.pref.gunma.jp/site/nyuusatsu/784844.html",
@@ -1623,12 +1629,6 @@
      "link": "https://www.pref.gunma.jp/site/houdou/779398.html",
      "summary": "土屋文明記念文学講座",
      "title": "第10回土屋文明記念文学講座のご案内(土屋文明記念文学館)"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.gunma.jp/page/769959.html",
-     "summary": "",
-     "title": "令和8年度群馬県低所得者世帯(住民税非課税世帯)への物価高騰支援事業のご案内"
     }
    ],
    "name": "群馬県庁",
@@ -1642,6 +1642,24 @@
    "items": [
     {
      "date": "2026-12-07",
+     "link": "https://www.pref.hokkaido.lg.jp/kz/ssg/272100.html",
+     "summary": "",
+     "title": "GX戦略地域(データセンター集積型)における電力申込内容の承継に係る公募の実施について"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.hokkaido.lg.jp/ss/tkk/hodo/gcomment/r8/276796.html",
+     "summary": "",
+     "title": "政務活動費住民訴訟に係る最高裁判所の決定に対する知事コメントを掲載しました。"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.hokkaido.lg.jp/kz/gxs/276782.html",
+     "summary": "",
+     "title": "水素サプライチェーン構築に向けた「ビジネス検討会」を開催します"
+    },
+    {
+     "date": "2026-12-07",
      "link": "https://www.pref.hokkaido.lg.jp/ss/tsk/193932.html",
      "summary": "",
      "title": "外国人材受入・定着促進事業"
@@ -1711,24 +1729,6 @@
      "link": "https://www.pref.hokkaido.lg.jp/ss/sks/SDGs/274366.html",
      "summary": "",
      "title": "12/16開催!「北海道SDGs実践・交流セミナー2026」参加者募集中!~申込み受付中・当日参加も歓迎します~"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.hokkaido.lg.jp/kz/kkd/265689.html",
-     "summary": "",
-     "title": "北海道宿泊税の活用事業について"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.hokkaido.lg.jp/kz/kkd/261068.html",
-     "summary": "",
-     "title": "【受付終了】「観光地づくり加速化補助金」のご案内"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.hokkaido.lg.jp/kn/sbs/217811.html",
-     "summary": "",
-     "title": "北海道建設部ダム管理用発電事業に係る公募型プロポーザル実施のお知らせ"
     }
    ],
    "name": "北海道庁",
@@ -1742,6 +1742,24 @@
    "items": [
     {
      "date": "2026-12-07",
+     "link": "https://www.pref.hokkaido.lg.jp/kz/ssg/272100.html",
+     "summary": "",
+     "title": "GX戦略地域(データセンター集積型)における電力申込内容の承継に係る公募の実施について"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.hokkaido.lg.jp/ss/tkk/hodo/gcomment/r8/276796.html",
+     "summary": "",
+     "title": "政務活動費住民訴訟に係る最高裁判所の決定に対する知事コメントを掲載しました。"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.hokkaido.lg.jp/kz/gxs/276782.html",
+     "summary": "",
+     "title": "水素サプライチェーン構築に向けた「ビジネス検討会」を開催します"
+    },
+    {
+     "date": "2026-12-07",
      "link": "https://www.pref.hokkaido.lg.jp/ss/tsk/193932.html",
      "summary": "",
      "title": "外国人材受入・定着促進事業"
@@ -1811,24 +1829,6 @@
      "link": "https://www.pref.hokkaido.lg.jp/ss/sks/SDGs/274366.html",
      "summary": "",
      "title": "12/16開催!「北海道SDGs実践・交流セミナー2026」参加者募集中!~申込み受付中・当日参加も歓迎します~"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.hokkaido.lg.jp/kz/kkd/265689.html",
-     "summary": "",
-     "title": "北海道宿泊税の活用事業について"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.hokkaido.lg.jp/kn/sbs/217811.html",
-     "summary": "",
-     "title": "北海道建設部ダム管理用発電事業に係る公募型プロポーザル実施のお知らせ"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.hokkaido.lg.jp/kz/rkr/rsf/yutori/ryouritu/R1ryouritsushienHB.html",
-     "summary": "",
-     "title": "【令和8年度版】仕事と家庭の両立支援ハンドブックを作成しました"
     }
    ],
    "name": "北海道庁",
@@ -1869,18 +1869,6 @@
      "link": "https://www.pref.hokkaido.lg.jp/hf/khf/261998.html",
      "summary": "",
      "title": "令和8年度(2026年度)訪問介護等サービス提供体制確保支援事業の実施について"
-    },
-    {
-     "date": "2026-11-16",
-     "link": "https://www.pref.hokkaido.lg.jp/hf/iyk/kanngo/274932.html",
-     "summary": "",
-     "title": "令和8年度特定行為研修受講支援事業費補助金"
-    },
-    {
-     "date": "2026-11-16",
-     "link": "https://www.pref.hokkaido.lg.jp/hf/iyk/kanngo/274946.html",
-     "summary": "",
-     "title": "令和8年度専門分野研修事業"
     }
    ],
    "name": "北海道庁",
@@ -2072,40 +2060,52 @@
    "id": "69c49f27b9",
    "items": [
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0013700513.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/SINGI/m0145800020.htm",
      "summary": "",
-     "title": "「未年」にちなんだ特集展示とイベントを開催します"
+     "title": "令和8年度第1回三重県いじめ対策審議会を開催します"
     },
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0324000275.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/TOPICS/m0038300095.htm",
      "summary": "",
-     "title": "令和8年度三重県障がい者芸術文化祭(作品展)を開催します"
+     "title": "主要地方道南濃北勢線(二之瀬峠)の冬期通行止めを行います"
     },
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0007100062.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/TOPICS/m0024500405.htm",
      "summary": "",
-     "title": "「ジェンダーギャップ解消チーム」および「『明日の県庁』創造チーム」の報告会を開催します"
+     "title": "みえジビエフェア2026を実施します"
     },
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0045300186.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/SINGI/m0359300150.htm",
      "summary": "",
-     "title": "幼稚園教諭・保育士等魅力発信イベント「知ろう!動こう!楽しもう!!」を開催します"
+     "title": "三重県情報公開・個人情報保護審査会 令和8年度第9回第1部会を開催します"
     },
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0014100376.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/TOPICS/m0012700168.htm",
      "summary": "",
-     "title": "冬季企画展示「ヒツジ・羊・未~干支によせて~」を開催します"
+     "title": "伊勢内宮前おかげ横丁内でプラスチック資源循環に向けた分別回収の実証を行います"
     },
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0014901191.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/TOPICS/m0006700104.htm",
      "summary": "",
-     "title": "集団かぜ・インフルエンザ発生予防のための情報提供(第52報)"
+     "title": "大規模災害時における宿泊施設の利用について紀南管内のホテルと協定を締結しました"
+    },
+    {
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/TOPICS/m0007100061.htm",
+     "summary": "",
+     "title": "2026年度みえ公民連携共創プラットフォームセミナーを開催します"
+    },
+    {
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/SINGI/m0135000036.htm",
+     "summary": "",
+     "title": "令和8年度第3回三重県入札等監視委員会を開催します"
     }
    ],
    "name": "三重県庁",
@@ -2118,40 +2118,52 @@
    "id": "b46d6a0d93",
    "items": [
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0014901191.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/SINGI/m0145800020.htm",
      "summary": "",
-     "title": "集団かぜ・インフルエンザ発生予防のための情報提供(第52報)"
+     "title": "令和8年度第1回三重県いじめ対策審議会を開催します"
     },
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0013700513.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/TOPICS/m0038300095.htm",
      "summary": "",
-     "title": "「未年」にちなんだ特集展示とイベントを開催します"
+     "title": "主要地方道南濃北勢線(二之瀬峠)の冬期通行止めを行います"
     },
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0324000275.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/TOPICS/m0024500405.htm",
      "summary": "",
-     "title": "令和8年度三重県障がい者芸術文化祭(作品展)を開催します"
+     "title": "みえジビエフェア2026を実施します"
     },
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0007100062.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/SINGI/m0359300150.htm",
      "summary": "",
-     "title": "「ジェンダーギャップ解消チーム」および「『明日の県庁』創造チーム」の報告会を開催します"
+     "title": "三重県情報公開・個人情報保護審査会 令和8年度第9回第1部会を開催します"
     },
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0045300186.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/TOPICS/m0012700168.htm",
      "summary": "",
-     "title": "幼稚園教諭・保育士等魅力発信イベント「知ろう!動こう!楽しもう!!」を開催します"
+     "title": "伊勢内宮前おかげ横丁内でプラスチック資源循環に向けた分別回収の実証を行います"
     },
     {
-     "date": "2026-12-05",
-     "link": "https://www.pref.mie.lg.jp/TOPICS/m0014100376.htm",
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/TOPICS/m0006700104.htm",
      "summary": "",
-     "title": "冬季企画展示「ヒツジ・羊・未~干支によせて~」を開催します"
+     "title": "大規模災害時における宿泊施設の利用について紀南管内のホテルと協定を締結しました"
+    },
+    {
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/TOPICS/m0007100061.htm",
+     "summary": "",
+     "title": "2026年度みえ公民連携共創プラットフォームセミナーを開催します"
+    },
+    {
+     "date": "2026-12-08",
+     "link": "https://www.pref.mie.lg.jp/SINGI/m0135000036.htm",
+     "summary": "",
+     "title": "令和8年度第3回三重県入札等監視委員会を開催します"
     }
    ],
    "name": "三重県庁",
@@ -2180,12 +2192,6 @@
      "link": "https://www.pref.miyagi.jp/site/covid-19/index.html",
      "summary": "新型コロナウイルス感染症",
      "title": "新型コロナウイルス感染症について"
-    },
-    {
-     "date": "2026-11-16",
-     "link": "https://www.pref.miyagi.jp/soshiki/kikisom/kumamoto-tokusethu.html",
-     "summary": "",
-     "title": "令和8年熊本地震に係る特設ページ"
     }
    ],
    "name": "宮城県庁",
@@ -2706,6 +2712,18 @@
    "items": [
     {
      "date": "2026-12-07",
+     "link": "https://www.pref.niigata.lg.jp/site/sangyoseisaku/kensanhin2026-bosyuu.html",
+     "summary": "県産品魅力発掘展示会の出展者を募集します。",
+     "title": "「県産品魅力発掘展示会」の出展者を募集します"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.niigata.lg.jp/site/chikusan/20261207hpai.html",
+     "summary": "高病原性鳥インフルエンザの患畜の確定について",
+     "title": "高病原性鳥インフルエンザの疑似患畜に係る遺伝子解析及びNA亜型の検査結果について(令和8年1例目)"
+    },
+    {
+     "date": "2026-12-07",
      "link": "https://www.pref.niigata.lg.jp/site/gikai/202612mimaikin.html",
      "summary": "令和8年台風第25号に対する見舞金を贈呈しました",
      "title": "令和8年台風第25号に対する見舞金を贈呈しました"
@@ -2781,18 +2799,6 @@
      "link": "https://www.pref.niigata.lg.jp/sec/suitoushinsa/ip20261207c.html",
      "summary": "",
      "title": "防護手袋(綿・ゴム)の購入(一般競争入札、開札日1月13日)出納局会計検査課"
-    },
-    {
-     "date": "2026-12-07",
-     "link": "https://www.pref.niigata.lg.jp/sec/suitoushinsa/ip20261207b.html",
-     "summary": "",
-     "title": "防護半面マスク・防護半面マスク用吸収缶の購入(一般競争入札、開札日1月13日)出納局会計検査課"
-    },
-    {
-     "date": "2026-12-07",
-     "link": "https://www.pref.niigata.lg.jp/sec/suitoushinsa/ip20261207a.html",
-     "summary": "",
-     "title": "庁舎及び車載用衛星携帯電話の購入(一般競争入札、開札日12月24日)出納局会計検査課"
     }
    ],
    "name": "新潟県庁",
@@ -2804,6 +2810,12 @@
    "feed": "https://www.pref.niigata.lg.jp/rss/10/list2.xml",
    "id": "3e98598ed8",
    "items": [
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.niigata.lg.jp/site/chikusan/20261207hpai.html",
+     "summary": "高病原性鳥インフルエンザの患畜の確定について",
+     "title": "高病原性鳥インフルエンザの疑似患畜に係る遺伝子解析及びNA亜型の検査結果について(令和8年1例目)"
+    },
     {
      "date": "2026-12-07",
      "link": "https://www.pref.niigata.lg.jp/sec/ishikango/ikan-261207.html",
@@ -2887,12 +2899,6 @@
      "link": "https://www.pref.niigata.lg.jp/sec/kenminseikatsu/torakku.html",
      "summary": "交通遺児基金への寄付",
      "title": "新潟県トラック協会様から新潟県交通遺児基金へ寄附金が贈呈されます"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.niigata.lg.jp/site/tokei/1356785342638.html",
-     "summary": "県統計課・統計協会は、県内のの小学校、中学校、高等学校、中等教育校、特別支援学校を対象に統計出前授業を実施しています。",
-     "title": "統計出前授業を実施しています(児童・生徒向け)"
     }
    ],
    "name": "新潟県庁",
@@ -2906,9 +2912,9 @@
    "items": [
     {
      "date": "2026-12-07",
-     "link": "https://www.pref.niigata.lg.jp/site/byoin/kaikeinendo-tyourishi-bosyuu.html",
-     "summary": "県立病院で勤務する調理師の採用ページです。",
-     "title": "【会計年度任用職員】調理師募集"
+     "link": "https://www.pref.niigata.lg.jp/site/sangyoseisaku/kensanhin2026-bosyuu.html",
+     "summary": "県産品魅力発掘展示会の出展者を募集します。",
+     "title": "「県産品魅力発掘展示会」の出展者を募集します"
     },
     {
      "date": "2026-12-07",
@@ -3233,6 +3239,24 @@
    "items": [
     {
      "date": "2026-12-07",
+     "link": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kateikyoiku/1040796/index.html",
+     "summary": "",
+     "title": "つながるネット"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.shizuoka.jp/machizukuri/1049254/1028660.html",
+     "summary": "静岡県インフラビジョンを策定しました!",
+     "title": "静岡県インフラビジョン 概要"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.shizuoka.jp/kurashikankyo/recycle/recycle/1064783/1064782.html",
+     "summary": "",
+     "title": "!参加者募集!静岡県の取組(海洋プラスチックごみ防止6R県民運動)"
+    },
+    {
+     "date": "2026-12-07",
      "link": "https://www.pref.shizuoka.jp/machizukuri/kotsunetwork/1086872.html",
      "summary": "ジオラマ・県内地方鉄道のポスター展示しています",
      "title": "県内地方鉄道"
@@ -3302,24 +3326,6 @@
      "link": "https://www.pref.shizuoka.jp/machizukuri/kokyokoji/kensetsu/1086204.html",
      "summary": "R8静岡どぼくらぶ 秋の若手交流会を開催します",
      "title": "R8 第2回静岡どぼくらぶ若手交流会(秋の2DAYS開催)"
-    },
-    {
-     "date": "2026-12-03",
-     "link": "https://www.pref.shizuoka.jp/kurashikankyo/shizenkankyo/1055317/1086564.html",
-     "summary": "",
-     "title": "「ふじのくに生物多様性地域戦略推進パートナーシップ協定」に基づく生物多様性に関する環境保全活動(8)"
-    },
-    {
-     "date": "2026-12-03",
-     "link": "https://www.pref.shizuoka.jp/kenkofukushi/fukushicenter/fujikenkofukushi/1004119/1086642.html",
-     "summary": "",
-     "title": "今冬の急性呼吸器感染症(ARI)等への総合対策の推進について"
-    },
-    {
-     "date": "2026-12-03",
-     "link": "https://www.pref.shizuoka.jp/kensei/introduction/soshiki/1003618/1030263.html",
-     "summary": "",
-     "title": "消防保安課"
     }
    ],
    "name": "静岡県庁",
@@ -3354,6 +3360,12 @@
      "link": "https://www.pref.tochigi.lg.jp/g55/keieihukyubu/r8/nouchiku/r8kandentyokuha_3.html",
      "summary": "",
      "title": "【12月21日開催 参加者募集】「水稲・麦・大豆の所得向上セミナー(はじめての乾直栽培vol.3~まとめ編~)」の開催について"
+    },
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.tochigi.lg.jp/g52/05_fukyu/keiei-gijutu/20261120satoimo.html",
+     "summary": "",
+     "title": "【上都賀地域】さといも省力化検討会を開催しました"
     },
     {
      "date": "2026-12-07",
@@ -3414,12 +3426,6 @@
      "link": "https://www.pref.tochigi.lg.jp/c04/pref/toukei/toukei/maijin-nenpou-r5.html",
      "summary": "",
      "title": "栃木県の人口(栃木県毎月人口調査報告書)を公表しました"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.tochigi.lg.jp/c04/pref/toukei/toukei/popu2.html",
-     "summary": "",
-     "title": "年齢別人口調査結果を公表しました"
     }
    ],
    "name": "栃木県庁",
@@ -3797,6 +3803,30 @@
    "id": "d30ebc39d1",
    "items": [
     {
+     "date": "2026-12-08",
+     "link": "https://www.pref.yamagata.jp/020060/pressrelease/r8positivecaravan20261215.html",
+     "summary": "",
+     "title": "やまがたLifeポジティブキャラバンの実施について(12月15日開催)"
+    },
+    {
+     "date": "2026-12-08",
+     "link": "https://www.pref.yamagata.jp/020070/20261215press.html",
+     "summary": "",
+     "title": "「やまがた社会貢献基金」寄附者への知事感謝状贈呈について(株式会社ワイム)"
+    },
+    {
+     "date": "2026-12-08",
+     "link": "https://www.pref.yamagata.jp/301001/renkei/r8murayamamiraikennkyuukai5.html",
+     "summary": "",
+     "title": "「人口減少時代の地域政策の転換」を考えるセミナーを開催~村山地域みらい共創推進研究会 第5回~"
+    },
+    {
+     "date": "2026-12-08",
+     "link": "https://www.pref.yamagata.jp/940011/press-demaekouza081215.html",
+     "summary": "山形県労働委員会委員による出前講座において、ワークルールや職場におけるハラスメントをわかりやすく説明します。",
+     "title": "労使間トラブルを未然に防ごう!~東北文教大学短期大学部で「出前講座」を開催~"
+    },
+    {
      "date": "2026-12-07",
      "link": "https://www.pref.yamagata.jp/110009/kensei/joho/koho/houdouhappyou/2026/12gatu/ginoabillin2026.html",
      "summary": "",
@@ -3861,30 +3891,6 @@
      "link": "https://www.pref.yamagata.jp/737003/20261207.html",
      "summary": "",
      "title": "【鶴岡工業高等学校】庄内小中学生対象第三回ミニ四駆教室開催のお知らせ INイオンモール三川"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.yamagata.jp/700013/koko/2026kenritutyuushigan.html",
-     "summary": "",
-     "title": "令和9年度山形県立中学校入学者選抜に係る志願者数について"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.yamagata.jp/050011/midori/r081202.html",
-     "summary": "",
-     "title": "死亡野鳥の高病原性鳥インフルエンザウイルスの遺伝子検査結果について"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.yamagata.jp/110010/pressrelease20261207.html",
-     "summary": "",
-     "title": "ドイツにて県産工芸品・デザイン雑貨の展示販売を実施します"
-    },
-    {
-     "date": "2026-12-04",
-     "link": "https://www.pref.yamagata.jp/050011/midori/r8aicho_zenkoku_pressrelease.html",
-     "summary": "",
-     "title": "令和9年度愛鳥週間用ポスター原画コンクール(全国)における本県高校生の受賞について"
     }
    ],
    "name": "山形県庁",
@@ -4016,6 +4022,12 @@
    "items": [
     {
      "date": "2026-12-07",
+     "link": "https://www.pref.yamanashi.jp/release/toukei/2607/keikidoukou_202604.html",
+     "summary": "統計調査課で実施している各種調査の公表のお知らせです。調査結果は、ホームページ「やまなしの統計」からどうぞ。",
+     "title": "山梨県景気動向指数(令和8年9月分)を公表しました"
+    },
+    {
+     "date": "2026-12-07",
      "link": "https://www.pref.yamanashi.jp/release/gijutsukanri/0812/shimeiteishi_showa.html",
      "summary": "",
      "title": "指名停止措置について"
@@ -4067,12 +4079,6 @@
      "link": "https://www.pref.yamanashi.jp/shinchaku/sui-kanri/0804/2611122.html",
      "summary": "",
      "title": "EWS実習装置の調達"
-    },
-    {
-     "date": "2026-11-30",
-     "link": "https://www.pref.yamanashi.jp/event/hokensom/0812/junbisoudankai.html",
-     "summary": "",
-     "title": "就労準備支援「個別相談会」を開催します"
     }
    ],
    "name": "山梨県庁",
@@ -4084,6 +4090,12 @@
    "feed": "https://www.pref.yamanashi.jp/release/release.xml",
    "id": "269e7f230c",
    "items": [
+    {
+     "date": "2026-12-07",
+     "link": "https://www.pref.yamanashi.jp/release/toukei/2607/keikidoukou_202604.html",
+     "summary": "統計調査課で実施している各種調査の公表のお知らせです。調査結果は、ホームページ「やまなしの統計」からどうぞ。",
+     "title": "山梨県景気動向指数(令和8年9月分)を公表しました"
+    },
     {
      "date": "2026-12-07",
      "link": "https://www.pref.yamanashi.jp/release/gijutsukanri/0812/shimeiteishi_showa.html",
@@ -4113,12 +4125,6 @@
      "link": "https://www.pref.yamanashi.jp/release/kokuho/0811/kokuhojigyoujyoukyou6.html",
      "summary": "",
      "title": "令和6年度国民健康保険事業状況および決算状況について"
-    },
-    {
-     "date": "2026-11-30",
-     "link": "https://www.pref.yamanashi.jp/release/toukei/0809/koukougyou09.html",
-     "summary": "",
-     "title": "山梨県鉱工業指数「令和8年(2026年)9月分」を公表しました"
     },
     {
      "date": "2026-11-27",
@@ -4172,5 +4178,5 @@
    "title": ""
   }
  ],
- "fetched_at": "2026-12-07T17:30:07.573010+09:00"
+ "fetched_at": "2026-12-08T06:25:23.628093+09:00"
 }
