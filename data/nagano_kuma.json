@@ -1,6 +1,55 @@
 {
- "as_of": "2026-10-27",
+ "as_of": "2026-11-25",
  "corroborated": [
+  {
+   "city": "長野市",
+   "count": null,
+   "kind": "目撃",
+   "observed_at": "2026-11-25",
+   "place": "戸隠 戸隠中社北東付近"
+  },
+  {
+   "city": "長野市",
+   "count": null,
+   "kind": "痕跡",
+   "observed_at": "2026-11-21",
+   "place": "大岡 中部区地籍付近"
+  },
+  {
+   "city": "長野市",
+   "count": null,
+   "kind": "目撃",
+   "observed_at": "2026-11-13",
+   "place": "若槻 若槻小学校南側"
+  },
+  {
+   "city": "長野市",
+   "count": null,
+   "kind": "目撃",
+   "observed_at": "2026-11-11",
+   "place": "若穂 古城山入り口付近"
+  },
+  {
+   "city": "長野市",
+   "count": null,
+   "kind": "目撃",
+   "observed_at": "2026-11-11",
+   "place": "戸隠 和沢公会堂付近"
+  },
+  {
+   "city": "長野市",
+   "count": null,
+   "kind": "目撃",
+   "observed_at": "2026-11-04",
+   "place": "信州新町 薬師如来西付近"
+  },
+  {
+   "city": "長野市",
+   "count": null,
+   "kind": "目撃",
+   "observed_at": "2026-11-01",
+   "place": "更北 広田神社付近"
+  },
   {
    "city": "長野市",
    "count": null,
@@ -801,15 +850,16 @@
   }
  ],
  "corroborated_on": {
-  "長野市": "2026-12-06"
+  "長野市": "2026-12-07"
  },
  "credit": "出典: 長野市「野生獣(クマなど)の出没」(https://www.city.nagano.nagano.jp/n162000/contents/p001080.html)の公開データから、月別の件数を、当サイトが集計して作成(長野市が作成したものではありません)",
- "fetched_at": "2026-12-06T06:20:17.911116+09:00",
+ "fetched_at": "2026-12-07T17:27:38.391476+09:00",
  "fy_current": "R08",
  "mode": "counts",
  "monthly": {
   "R08": {
    "10": 6,
+   "11": 7,
    "4": 11,
    "5": 20,
    "6": 32,
@@ -820,10 +870,11 @@
  },
  "municipalities": {
   "長野市": {
-   "latest": "2026-10-27",
+   "latest": "2026-11-25",
    "monthly": {
     "R08": {
      "10": 6,
+     "11": 7,
      "4": 11,
      "5": 20,
      "6": 32,
@@ -835,9 +886,9 @@
   }
  },
  "source": "nagano",
- "source_file": "https://www.city.nagano.nagano.jp/documents/3071/kuma_20261031.pdf",
+ "source_file": "https://www.city.nagano.nagano.jp/documents/3071/kuma_20261130.pdf",
  "source_page": "https://www.city.nagano.nagano.jp/n162000/contents/p001080.html",
- "total_fy": 114,
+ "total_fy": 121,
  "unparsed": 0,
  "update_note": "長野市が、月1回(締め日の1週間ほど後)に更新します。最新の記録は、更新時点から1か月ほど遅れます。件数は、市役所・支所に寄せられた目撃と、足跡や被害などの痕跡(出没)の報告です"
 }

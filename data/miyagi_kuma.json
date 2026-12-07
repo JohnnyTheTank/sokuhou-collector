@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-04",
+ "as_of": "2026-12-07",
  "credit": "出典:宮城県「令和8年度クマ目撃等情報」を加工して作成",
  "dates_after_as_of": 0,
  "dates_after_as_of_by_month": {},
- "fetched_at": "2026-12-05T06:18:19.914557+09:00",
+ "fetched_at": "2026-12-07T17:24:47.827732+09:00",
  "fy_current": "R08",
  "monthly": {
   "R08": {
    "1": 0,
    "10": 107,
    "11": 60,
-   "12": 9,
+   "12": 11,
    "2": 0,
    "3": 0,
    "4": 141,
@@ -23,6 +23,22 @@
  },
  "monthly_note": "月別計は公表表の全行で検算し、as_of後の日付も含みます",
  "sightings": [
+  {
+   "city": "仙台市泉区",
+   "count": 1,
+   "kind": "目撃",
+   "observed_at": "2026-12-04T00:33:00+09:00",
+   "place": "旭丘堤２丁目（真美沢公園内）",
+   "species": "クマ"
+  },
+  {
+   "city": "仙台市青葉区",
+   "count": 1,
+   "kind": "目撃",
+   "observed_at": "2026-12-03T18:40:00+09:00",
+   "place": "宮城県仙台市青葉区新川石橋6-33",
+   "species": "クマ"
+  },
   {
    "city": "富谷市",
    "count": 1,
@@ -11833,7 +11849,7 @@
   }
  ],
  "source": "miyagi",
- "source_file": "https://www.pref.miyagi.jp/documents/64667/koukaiyou_20261204.xlsx",
+ "source_file": "https://www.pref.miyagi.jp/documents/64667/koukaiyou_20261207.xlsx",
  "source_page": "https://www.pref.miyagi.jp/soshiki/sizenhogo/r8kumamokugeki.html",
  "update_note": "宮城県が、市町村からの報告を取りまとめて、更新します(ほぼ毎日)"
 }
