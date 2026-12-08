@@ -86,9 +86,14 @@ export function mountExam(id,params,c){
  // the Kyoto University page (2026-12-01): its searches ask for the announcement day ('京大 合格発表 2027'), so the title leads with it
  const kyodaiTitle=()=>{if(id!=='kyodai-2027')return '';const exams2=ownEvents.filter(e=>e.type==='exam'&&!e.label.includes('医学科のみ')),last=[...ownEvents].reverse().find(e=>e.type==='result');if(!exams2.length||!last)return '';
   return exam.short+' '+exam.edition.split(' ')[0]+'の合格発表は'+md(last.date)+'｜前期日程の第2次試験は'+mdList(exams2)+'｜資格・試験への道';};
- document.title=(sid===id?meta.seoTitle:meta.seoTitle?.replace(word(base),word(exam)))||kokoTitle()||kankenTitle()||kyodaiTitle()||exam.name+'｜'+exam.edition+'の日程・受験準備｜資格・試験への道';
+ // the TOEIC round pages (2026-12-08): people search 'toeic 12/6' and '12月6日 toeic', and after the day they wait for the result, so the title gives the day and the certificate day (dates from the registry)
+ const toeicTitle=()=>{if(!/^toeic-\d{8}$/.test(id))return '';const day=ownEvents.find(e=>e.type==='exam'),cert=ownEvents.find(e=>e.type==='result'),dl=ownEvents.find(e=>e.type==='deadline');if(!day||!cert)return '';
+  const issue='認定証の発行は'+md(cert.date)+(cert.planned?'（予定）':'');
+  const rest=todayJ>=day.date?'結果はいつ？'+issue:dl&&dl.date>=todayJ?'申込は'+md(dl.date)+'まで・'+issue:issue;
+  return 'TOEIC '+day.date.slice(0,4)+'年'+md(day.date)+'の公開テスト｜'+rest+'｜資格・試験への道';};
+ document.title=(sid===id?meta.seoTitle:meta.seoTitle?.replace(word(base),word(exam)))||kokoTitle()||kankenTitle()||kyodaiTitle()||toeicTitle()||exam.name+'｜'+exam.edition+'の日程・受験準備｜資格・試験への道';
  const upcoming=t=>ownEvents.filter(e=>e.type===t&&e.date>=todayJ).sort((x,y)=>x.date.localeCompare(y.date))[0];
- const dlE=upcoming('deadline'),exE=upcoming('exam'),reE=upcoming('result'),rolling=scheduleMeta[sid]?.fields?.deadline==='rolling',bits=[dlE?'申込の締切は'+formatDate(dlE.date,true)+(dlE.time?' '+dlE.time+'まで':''):'',exE?'試験日は'+formatDate(exE.date,true):'',reE?'合格発表は'+formatDate(reE.date,true):''].filter(Boolean);
+ const dlE=upcoming('deadline'),exE=upcoming('exam'),reE=upcoming('result'),rolling=scheduleMeta[sid]?.fields?.deadline==='rolling',bits=[dlE?'申込の締切は'+formatDate(dlE.date,true)+(dlE.time?' '+dlE.time+'まで':''):'',exE?'試験日は'+formatDate(exE.date,true):'',reE?(/認定証|成績/.test(reE.label)?reE.label+(reE.planned?'（予定）':'')+'は':'合格発表は')+formatDate(reE.date,true):''].filter(Boolean);
  // Kyoto University has two result days (first screening, final): the generic sentence would call the first one the announcement
  const kyodaiDesc=()=>{if(!kyodaiTitle())return '';const results=ownEvents.filter(e=>e.type==='result'),exams2=ownEvents.filter(e=>e.type==='exam'&&!e.label.includes('医学科のみ')),dl=ownEvents.find(e=>e.type==='deadline');
   return exam.short+'の'+exam.edition.split(' ')[0]+'一般選抜（前期日程）は、'+(dl?'出願の最終日が'+md(dl.date)+'、':'')+'第2次学力試験が'+mdList(exams2)+'、合格者の発表が'+md(results.at(-1).date)+'です。'+(results.length>1?'第1段階選抜の合格者発表は'+md(results[0].date)+'です。':'')+'出願から当日までの流れと持ち物もまとめています。';};

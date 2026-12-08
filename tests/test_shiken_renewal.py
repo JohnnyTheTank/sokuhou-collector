@@ -473,6 +473,24 @@ class Renewal(unittest.TestCase):
         # negative case: the title as it was is recognised
         self.assertIn(generic, "日本漢字能力検定（漢検）｜2026年度 第3回の日程・受験準備｜資格・試験への道")
 
+    def test_toeic_round_titles_carry_the_day_and_never_promise_a_pass_announcement(self):
+        # Search Console (11/30-12/6): the 12/6 page had 774 impressions under a generic title, and its description said 合格発表 although TOEIC has no pass or fail
+        rows = json.loads((TEMPLATE / "schedule" / "registry.json").read_text(encoding="utf-8"))["rows"]
+        md = lambda d: f"{int(d[5:7])}月{int(d[8:10])}日"
+        rounds = sorted({r["exam"] for r in rows if re.fullmatch(r"toeic-\d{8}", r["exam"])})
+        self.assertTrue(rounds)
+        for ex in rounds:
+            page = self.pages[f"exams/{ex}/index.html"]
+            title = re.search(r"<title>(.*?)</title>", page, re.S).group(1)
+            desc = re.search(r'name="description" content="([^"]*)"', page).group(1)
+            day = next(r["date"] for r in rows if r["exam"] == ex and r["type"] == "exam")
+            cert = next(r["date"] for r in rows if r["exam"] == ex and r["type"] == "result")
+            self.assertTrue(title.startswith(f"TOEIC {day[:4]}年{md(day)}の公開テスト"), title)
+            self.assertIn("認定証の発行は" + md(cert), title)
+            self.assertNotIn("合格発表", title + desc)
+        # negative case: the description as it was is recognised
+        self.assertIn("合格発表", "TOEIC L&R 公開テスト（2026年12月6日実施回）の合格発表は2026年12月23日(水)。")
+
     def test_round_pages_are_noindex_unless_they_already_show_in_google_and_the_parent_lists_them(self):
         # Search Console (2026-11-20): 80 pages crawled-not-indexed; the round pages share the parent's copy (build rule ROUND_RE, kept ones from schedule/search-keep.json)
         sm = re.findall(r"<loc>(.*?)</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))

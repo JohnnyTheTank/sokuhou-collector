@@ -54,3 +54,12 @@
 - Codex 校閲(読み取り専用)1回: 5件を反映。
 - check_text.py: ハードNG 0件(ルール 2026-12-08.1、書き直し0回)。テスト 1163件 OK。
 - 判定: 公開する。
+
+## 追加: 集客の直し(TOEIC の回別ページと簿記の記事)
+
+- 公開日: 2026-12-08 / 作業者: Claude Code(daily-acquisition)
+- 対象: /exams/toeic-YYYYMMDD/ の題と説明文、/boki-nittei-2027/ の題・説明・冒頭の答え
+- 読んだルール: ng_rules.json version 2026-12-08.1、STYLE_WRITER_BASICS_JA、STYLE_LEARNINGS(末尾)、Notion 運用ルール台帳(1回照会)。指摘パターン集の個別ファイルはこの回は読み直していない。
+- 数字の照合: TOEIC の日付は日程の正本(registry.json、確認日 2026-11-13)からビルドで出す。簿記の日付は公開中の本文にある値(2027-02-28 は registry.json にもある)。新しい数字は足していない。
+- check_text.py: ハードNG 0件(書き直し0回)。ソフト対象は既存の文で、この回で足した文には「あります」が1か所(「1級があるのは6月と11月」は事実の存在)。
+- naturaljp: この回で足した文への警告は0件。
