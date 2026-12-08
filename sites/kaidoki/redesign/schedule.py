@@ -47,7 +47,7 @@ ENT = {"rakuten": ("楽天市場", "楽", "mall"), "amazon": ("Amazon", "A", "ma
        "omsystem": ("OM SYSTEM", "O", "brand"), "jins": ("JINS", "J", "brand"), "owndays": ("OWNDAYS", "眼", "brand"), "mistore": ("三越伊勢丹オンラインストア", "三", "ec"), "takashimaya": ("高島屋オンラインストア", "高", "ec"), "akachan": ("アカチャンホンポ", "赤", "ec"),
        "mitsuioutlet": ("三井アウトレットパーク", "井", "store"), "lalaport": ("ららぽーと", "ら", "store"), "premiumoutlets": ("プレミアム・アウトレット", "プ", "store"), "muumuu": ("ムームードメイン", "ム", "web"),
        "dospara": ("ドスパラ", "ス", "ec"), "mouse": ("マウスコンピューター", "マ", "brand"), "hp": ("日本HP", "H", "brand"), "anker": ("Anker", "ア", "brand"), "ksdenki": ("ケーズデンキオンラインショップ", "ケ", "ec"),
-       "au": ("au", "a", "ec"), "newyorker": ("NEWYORKER", "N", "brand"), "squareenix": ("スクウェア・エニックス", "ス", "brand"), "capcom": ("カプコン", "カ", "brand"), "sega": ("セガ・アトラス", "セ", "brand"), "bandainamco": ("バンダイナムコエンターテインメント", "バ", "brand"), "lowya": ("LOWYA", "ロ", "brand"), "atcosme": ("@cosme", "コ", "ec"), "dji": ("DJI", "D", "brand"), "kayanoya": ("茅乃舎", "茅", "brand"), "balmuda": ("バルミューダ", "バ", "brand"), "apita": ("アピタ・ピアゴ", "ア", "store"), "seven": ("セブン-イレブン", "7", "store"), "famima": ("ファミリーマート", "フ", "store"), "dennys": ("デニーズ", "デ", "store"), "abcmart": ("ABC-MART", "A", "brand"), "microsoft": ("Microsoft Store", "M", "brand"), "samsung": ("Samsung", "サ", "brand"), "fmv": ("FMV Store", "F", "brand"), "nintendo": ("Nintendo Store", "任", "brand"), "yoshinoya": ("吉野家", "吉", "store"), "gindako": ("築地銀だこ", "銀", "store"), "decencia": ("ディセンシア", "デ", "brand"), "iittala": ("イッタラ・アラビア公式オンライン", "イ", "brand"), "levis": ("リーバイス", "L", "brand"), "jbl": ("JBL", "J", "brand"), "minisforum": ("MINISFORUM", "M", "brand"), "tfal": ("ティファール", "テ", "brand")}
+       "au": ("au", "a", "ec"), "newyorker": ("NEWYORKER", "N", "brand"), "squareenix": ("スクウェア・エニックス", "ス", "brand"), "capcom": ("カプコン", "カ", "brand"), "sega": ("セガ・アトラス", "セ", "brand"), "bandainamco": ("バンダイナムコエンターテインメント", "バ", "brand"), "lowya": ("LOWYA", "ロ", "brand"), "atcosme": ("@cosme", "コ", "ec"), "dji": ("DJI", "D", "brand"), "kayanoya": ("茅乃舎", "茅", "brand"), "balmuda": ("バルミューダ", "バ", "brand"), "apita": ("アピタ・ピアゴ", "ア", "store"), "seven": ("セブン-イレブン", "7", "store"), "famima": ("ファミリーマート", "フ", "store"), "dennys": ("デニーズ", "デ", "store"), "abcmart": ("ABC-MART", "A", "brand"), "microsoft": ("Microsoft Store", "M", "brand"), "samsung": ("Samsung", "サ", "brand"), "fmv": ("FMV Store", "F", "brand"), "nintendo": ("Nintendo Store", "任", "brand"), "yoshinoya": ("吉野家", "吉", "store"), "gindako": ("築地銀だこ", "銀", "store"), "decencia": ("ディセンシア", "デ", "brand"), "iittala": ("イッタラ・アラビア公式オンライン", "イ", "brand"), "levis": ("リーバイス", "L", "brand"), "jbl": ("JBL", "J", "brand"), "minisforum": ("MINISFORUM", "M", "brand"), "tfal": ("ティファール", "テ", "brand"), "wacoal": ("ワコールウェブストア", "ワ", "brand"), "xprice": ("XPRICE", "X", "ec"), "global": ("GLOBAL(吉田金属工業)", "包", "brand"), "kinokuniya": ("紀伊國屋書店", "紀", "ec")}
 AFF.ENT_NAME.update({k: v[0] for k, v in ENT.items()})
 MALL_OF = {"楽天": "rakuten", "Amazon": "amazon", "Yahoo!ショッピング": "yahoo"}
 MALL_PAGE = {"rakuten": "/rakuten/", "amazon": "/amazon/sale-calendar/", "yahoo": "/yahoo/"}
@@ -273,8 +273,8 @@ EXTRA_CONFIRMED += [
     # DHC ブラックフライデー(11/21〜11/26)のクーポンは、広告主の事情で実施を見直し・中止(バリューコマースの通知 2026-11-17 11:06)。再開の連絡があれば足し直す。
     C("c-stardomain-jp", "stardomain", "スタードメイン .jp 割引", "2026-11-06", "2027-01-29", _span("2026-11-06", "2027-01-29", "12:00", "17:00"), "", src=SRC_PAGE,
       note="割引の対象は、1年目の登録です。価格は載せていません。", checked="2026-12-08"),
-    C("c-xs-wp", "xserver", "エックスサーバー for WordPress キャンペーン(終了日)", "2026-12-15", "2026-12-15", f"{jpd('2026-12-15')}まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-04"),
-    C("c-xs-init", "xserver", "エックスサーバー Business 初期費用無料", "2026-10-13", "2026-12-09", _span("2026-10-13", "2026-12-09", "17:00", "17:00"), "", src=SRC_PAGE, checked="2026-12-04", note="12か月以上の契約が対象です。条件は、エックスサーバーの表示にあります。"),
+    C("c-xs-wp", "xserver", "エックスサーバー for WordPress キャンペーン(終了日)", "2026-12-15", "2026-12-15", f"{jpd('2026-12-15')}まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-09"),
+    C("c-xs-init", "xserver", "エックスサーバー Business 初期費用無料", "2026-10-13", "2026-12-09", _span("2026-10-13", "2026-12-09", "17:00", "17:00"), "", src=SRC_PAGE, checked="2026-12-09", note="12か月以上の契約が対象です。条件は、エックスサーバーの表示にあります。"),
     C("c-xd-jp", "xdomain", "XServerドメイン .jp キャンペーン", "2026-11-06", "2027-01-29", _span("2026-11-06", "2027-01-29", "12:00", "17:00"), "", src=SRC_PAGE,
       note="価格の表記が情報源で食い違うため、日付だけを載せています。", checked="2026-12-08"),
 ]
@@ -436,33 +436,33 @@ EXTRA_CONFIRMED += [
       note="予約の期間で、時刻は宿泊施設の現地時間です。旅行の期間は2027年12月30日までです。"),
     C("c-minisforum-cm", "minisforum", "MINISFORUM サイバーマンデー", "2026-11-30", "2026-12-07", _span("2026-11-30", "2026-12-07"), "", src=SRC_PAGE, checked="2026-12-01",
       note="公式通販の企画です。対象と条件は、MINISFORUMの表示にあります。"),
-    C("c-pana-nenmatsu", "panasonic", "パナソニックストア 年末感謝祭", "2026-11-27", "2026-12-24", _span("2026-11-27", "2026-12-24"), "", src=SRC_PAGE, checked="2026-12-01",
-      note="クーポンの企画です。終わる日は商品の分類で違い、12月13日、20日、24日があります。"),
-    C("c-canon-nenmatsu", "canon", "キヤノンオンラインショップ 2026年 年末感謝祭", "2026-11-09", "2026-12-28", _span("2026-11-09", "2026-12-28"), "", src=SRC_PAGE, checked="2026-12-01",
+    C("c-pana-nenmatsu", "panasonic", "パナソニックストア 年末感謝祭", "2026-11-27", "2026-12-27", _span("2026-11-27", "2026-12-27"), "", src=SRC_PAGE, checked="2026-12-09",
+      note="クーポンの企画です。終わる日は商品の分類で違い、12月13日、20日、24日、27日などがあります。"),
+    C("c-canon-nenmatsu", "canon", "キヤノンオンラインショップ 2026年 年末感謝祭", "2026-11-09", "2026-12-28", _span("2026-11-09", "2026-12-28"), "", src=SRC_PAGE, checked="2026-12-09",
       note="対象と条件は、キヤノンの表示にあります。"),
-    C("c-nintendo-holiday", "nintendo", "Nintendo Store ホリデーキャンペーン", "2026-11-18", "2026-12-17", _span("2026-11-18", "2026-12-17", "08:00", "23:59"), "", src=PRESS2, checked="2026-12-01",
+    C("c-nintendo-holiday", "nintendo", "Nintendo Store ホリデーキャンペーン", "2026-11-18", "2026-12-17", _span("2026-11-18", "2026-12-17", "08:00", "23:59"), "", src=PRESS2, checked="2026-12-09",
       note="Nintendo Switch 2の本体を買うと、購入特典が付きます。"),
-    C("c-ps-saimatsu", "playstation", "PlayStation Store 歳末感謝セール(終了日)", "2026-12-21", "2026-12-21", f"{jpd('2026-12-21')}まで(開始日は確認していません)", "", src=PRESS2, checked="2026-12-01",
+    C("c-ps-saimatsu", "playstation", "PlayStation Store 歳末感謝セール(終了日)", "2026-12-21", "2026-12-21", f"{jpd('2026-12-21')}まで(開始日は確認していません)", "", src=PRESS2, checked="2026-12-09",
       note="作品によって、終了日が違う場合があります。"),
-    C("c-sqex-dec", "squareenix", "スクエニ DECEMBER SALE(終了日)", "2026-12-21", "2026-12-21", f"{jpd('2026-12-21')}の23時59分まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-01",
+    C("c-sqex-dec", "squareenix", "スクエニ DECEMBER SALE(終了日)", "2026-12-21", "2026-12-21", f"{jpd('2026-12-21')}の23時59分まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-09",
       note="ニンテンドーのストアに出ているセールです。作品によって、終了日が違う場合があります。"),
-    C("c-levis-holiday", "levis", "リーバイス Holiday Special Week 2026", "2026-12-01", "2026-12-14", _span("2026-12-01", "2026-12-14"), "", src=SRC_PAGE, checked="2026-12-01",
+    C("c-levis-holiday", "levis", "リーバイス Holiday Special Week 2026", "2026-12-01", "2026-12-14", _span("2026-12-01", "2026-12-14"), "", src=SRC_PAGE, checked="2026-12-09",
       note="公式オンラインストアの企画です。対象と条件は、リーバイスの表示にあります。"),
-    C("c-jbl-winter", "jbl", "JBL・AKG ウィンター・セール 2026", "2026-11-27", "2026-12-09", _span("2026-11-27", "2026-12-09"), "", src=PRESS2, checked="2026-12-01",
+    C("c-jbl-winter", "jbl", "JBL・AKG ウィンター・セール 2026", "2026-11-27", "2026-12-09", _span("2026-11-27", "2026-12-09"), "", src=PRESS2, checked="2026-12-09",
       note="対象の製品と売り場は、メーカーの案内にあります。"),
 ]
 
 # 2026-12-01 の朝の更新(2回目)
 EXTRA_CONFIRMED += [
-    C("c-yogibo-xmas", "yogibo", "Yogibo クリスマスセール", "2026-12-01", "2026-12-26", f"実店舗は{jpd('2026-12-01', True)}から{jpd('2026-12-25')}まで、公式オンラインストアは{jpd('2026-12-26')}の8時59分まで", "", src=SRC_PAGE, checked="2026-12-01",
+    C("c-yogibo-xmas", "yogibo", "Yogibo クリスマスセール", "2026-12-01", "2026-12-26", f"実店舗は{jpd('2026-12-01', True)}から{jpd('2026-12-25')}まで、公式オンラインストアは{jpd('2026-12-26')}の8時59分まで", "", src=SRC_PAGE, checked="2026-12-09",
       note="売り場によって、終わる日が違います。"),
-    C("c-yoshinoya-nenmatsu", "yoshinoya", "吉野家 年末感謝祭(アプリのクーポン)", "2026-12-01", "2026-12-28", _span("2026-12-01", "2026-12-28", "", "24:00"), "", src=SRC_PAGE, checked="2026-12-01",
+    C("c-yoshinoya-nenmatsu", "yoshinoya", "吉野家 年末感謝祭(アプリのクーポン)", "2026-12-01", "2026-12-28", _span("2026-12-01", "2026-12-28", "", "24:00"), "", src=SRC_PAGE, checked="2026-12-09",
       note="週ごとに内容が替わるアプリ限定のクーポンです。一部の店は対象外です。"),
     C("c-gindako-nenmatsu", "gindako", "築地銀だこ 年末大感謝祭", "2026-12-02", "2026-12-06", _span("2026-12-02", "2026-12-06"), "", src=SRC_PAGE, checked="2026-12-01",
       note="日によって内容が違います。一部の店は対象外です。"),
-    C("c-decencia-holiday", "decencia", "ディセンシア ホリデースペシャルキャンペーン 2026", "2026-11-10", "2026-12-25", _span("2026-11-10", "2026-12-25"), "", src=SRC_PAGE, checked="2026-12-01",
+    C("c-decencia-holiday", "decencia", "ディセンシア ホリデースペシャルキャンペーン 2026", "2026-11-10", "2026-12-25", _span("2026-11-10", "2026-12-25"), "", src=SRC_PAGE, checked="2026-12-09",
       note="公式通販と一部の店舗の企画です。対象のセットがあります。"),
-    C("c-iittala-xmas", "iittala", "イッタラ・アラビア公式オンライン クリスマスキャンペーン(購入特典)", "2026-10-30", "2026-12-25", _span("2026-10-30", "2026-12-25"), "", src=SRC_PAGE, checked="2026-12-01",
+    C("c-iittala-xmas", "iittala", "イッタラ・アラビア公式オンライン クリスマスキャンペーン(購入特典)", "2026-10-30", "2026-12-25", _span("2026-10-30", "2026-12-25"), "", src=SRC_PAGE, checked="2026-12-09",
       note="購入額の条件を満たすと特典が付きます。なくなり次第終了します。"),
     C("c-jalan-couponfes", "jalan", "じゃらんクーポンフェス(クーポンの配布)", "2026-11-05", "2026-12-04", _span("2026-11-05", "2026-12-04"), "", src=SRC_PAGE, checked="2026-12-01",
       note="配布の期間は予定です。最後の回は11月26日からです。"),
@@ -492,6 +492,30 @@ EXTRA_CONFIRMED += [
       note="直販サイトの企画です。限定のカメラとレンズのセットがあります。"),
     C("c-sharp-happybag", "sharp", "COCORO STORE 2027年の福袋とクーポン", "2026-12-01", "2027-01-11", _span("2026-12-01", "2027-01-11"), "", src=SRC_PAGE, checked="2026-12-08",
       note="シャープの直販サイトの企画です。福袋に使えるクーポンがあります。"),
+]
+
+# 2026-12-09 の朝の更新
+EXTRA_CONFIRMED += [
+    C("c-sony-wf1000xm6", "sonystore", "ソニーストア WF-1000XM6 タイムセール", "2026-11-27", "2026-12-23", _span("2026-11-27", "2026-12-23", "", "23:59"), "", src=PRESS2, checked="2026-12-09",
+      note="完全ワイヤレスイヤホンの1機種が対象です。"),
+    C("c-owndays-xmas", "owndays", "OWNDAYS Happy Christmas Campaign 2026", "2026-12-04", "2026-12-25", _span("2026-12-04", "2026-12-25", "10:00", "23:59"), "", src=SRC_PAGE, checked="2026-12-09",
+      note="通販だけの企画です。第2弾のセールは、12月10日(木)10時からです。"),
+    C("c-wacoal-xmas", "wacoal", "ワコールウェブストア クリスマスキャンペーン 2026", "2026-11-25", "2026-12-27", _span("2026-11-25", "2026-12-27", "15:00", "23:59"), "", src=SRC_PAGE, checked="2026-12-09",
+      note="プレゼントの第1弾は12月13日(日)まで、第2弾は12月17日(木)15時からです。"),
+    C("c-xprice-saimatsu", "xprice", "XPRICE 歳末大感謝祭", "2026-12-03", "2026-12-24", _span("2026-12-03", "2026-12-24", "12:00", "12:00"), "", src=SRC_PAGE, checked="2026-12-09",
+      note="家電の通販の企画です。対象と条件は、XPRICEの表示にあります。"),
+    C("c-global-xmas", "global", "GLOBAL(吉田金属工業) クリスマスキャンペーン", "2026-11-10", "2026-12-24", _span("2026-11-10", "2026-12-24", "10:00", "15:00"), "", src=SRC_PAGE, checked="2026-12-09",
+      note="包丁の企画です。終わる時刻までの注文が対象です。"),
+    C("c-kinokuniya-xmas", "kinokuniya", "紀伊國屋書店 クリスマス ポイント2倍", "2026-12-14", "2026-12-25", _span("2026-12-14", "2026-12-25"), "", src=SRC_PAGE, checked="2026-12-09",
+      note="本のポイントの企画です。対象と条件は、紀伊國屋書店の表示にあります。"),
+    C("y-lion-1207", "yahoo", "Yahoo!ショッピング ライオン商品の割引クーポン", "2026-12-07", "2026-12-20", _span("2026-12-07", "2026-12-20", "12:00", "23:59"), "/yahoo/", src=SRC_PAGE, checked="2026-12-09",
+      note="注文金額の条件があります。"),
+    C("y-cocacola-1207", "yahoo", "Yahoo!ショッピング コカ・コーラ対象商品のPayPayポイント企画", "2026-12-07", "2026-12-21", _span("2026-12-07", "2026-12-21", "12:00", "01:59"), "/yahoo/", src=SRC_PAGE, checked="2026-12-09",
+      note="最大+15%です。エントリーと、注文金額の条件があります。"),
+    C("y-week-cosme-1209", "yahoo", "Yahoo!ショッピング 週替わりクーポン(コスメ・美容・ヘアケア)", "2026-12-09", "2026-12-15", _span("2026-12-09", "2026-12-15", "00:00", "23:59"), "/yahoo/", src=SRC_PAGE, checked="2026-12-09",
+      note="対象の店と条件は、クーポンの表示にあります。"),
+    C("y-week-food-1216", "yahoo", "Yahoo!ショッピング 週替わりクーポン(食品)", "2026-12-16", "2026-12-22", _span("2026-12-16", "2026-12-22", "00:00", "23:59"), "/yahoo/", src=SRC_PAGE, checked="2026-12-09",
+      note="対象の店と条件は、クーポンの表示にあります。"),
 ]
 
 EXPECTED = [

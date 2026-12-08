@@ -70,6 +70,8 @@ STORES = {
     "nintendo": [("amazon_s", "Nintendo Switch 2")],
     "levis": [("amazon_s", "リーバイス")],
     "jbl": [("amazon_s", "JBL")],
+    "wacoal": [("amazon_s", "ワコール")],
+    "global": [("amazon_s", "GLOBAL 包丁")],
 }
 # The shops of an ASP programme that is already ours (the programme's own landing page).
 ASP = {"minisforum": ("vctext", "minisforum", ""), "muumuu": ("a8", "muumuu", ""), "dhc": ("vc", "dhc", "https://www.dhc.co.jp/goods/campaign.jsp"), "xdomain": ("a8", "xdomain", ""), "xserver": ("a8", "xserver", ""), "stardomain": ("a8", "stardomain", ""), "nta": ("vc", "nta", "https://www.nta.co.jp/cpn/campaign/black-friday/"),
@@ -84,6 +86,8 @@ PAUSED = {"daimaru": "広告主(VC 2304640)の依頼で2026-11-27から掲載停
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
+    "xprice": "2026-12-09にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。楽天市場店(rakuten.co.jp/a-price/)は開くことを確認したが、楽天の画面で発行したリンクコードがまだない",
+    "kinokuniya": "2026-12-09にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "yoshinoya": "2026-12-01にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、アクセストレードはログインの時間切れで、管理画面の検索は未確認。バリューコマースの検索も未確認",
     "gindako": "2026-12-01にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、アクセストレードはログインの時間切れで、管理画面の検索は未確認。バリューコマースの検索も未確認",
     "decencia": "2026-12-01にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、アクセストレードはログインの時間切れで、管理画面の検索は未確認。バリューコマースの検索も未確認",
