@@ -289,13 +289,30 @@ def check_claims(site: str, pairs: list[tuple[str, str]], runner, context: str =
     return out
 
 
+# Edits the keeper kept taking out of the dictionary by hand, day after day (STYLE_LEARNINGS D 2026-11-27 .. 12-07): refused here instead.
+POLITE_END = re.compile(r"(?:です|ます|ません|ました|ください|ましょう|でしょう)[。]?$")
+TEMPLATE_PARTS = ("種類の違う4点", "みんなはいくらで何を贈る", "LINEの自分だけのトーク")      # built by the templates around a name, so template_origin() does not find them
+
+
+def repeated_refusals(site: str, unit: PageUnit, after: str) -> list[str]:
+    old, new = sl.norm(unit.text), sl.norm(after)
+    out = []
+    if unit.kind in ("heading", "title") and "：" in new and "：" not in old:
+        out.append("a heading with a full-width colon (owner rule: no colon headings)")
+    if unit.kind == "item" and not POLITE_END.search(old) and POLITE_END.search(new):
+        out.append("one list item turned polite while its neighbours are not")
+    if site == "yorokobu" and any(t in old for t in TEMPLATE_PARTS):
+        out.append("a sentence the page template builds on many pages: fix the template, not one page")
+    return out
+
+
 def check_edit(site: str, unit: PageUnit, after: str) -> list[str]:
     """The invariants for an editor's rewrite of one unit.  A page edit may change a paragraph a lot, so the 'small edit' limit of the sentence mode is not applied."""
     kind = {"title": "heading", "heading": "heading", "button": "heading", "label": "heading"}.get(unit.kind, "para")
     problems = sl.check_rewrite(unit.text, sl.norm(after), site, kind, small_edit=False)
     if unit.kind in CLAIM_KINDS:
         problems += lost_wording(unit.text, after)
-    return problems
+    return problems + repeated_refusals(site, unit, after)
 
 
 def edit_page(site: str, rel: str, raw: str, runner=None, today: str | None = None, accept: bool = True, dry: bool = False, verifier=None) -> dict:

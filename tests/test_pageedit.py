@@ -444,5 +444,23 @@ class RewriterWithManyLongLines(unittest.TestCase):
         self.assertNotIn("長い原文", out)
 
 
+class RepeatedRefusalsTest(unittest.TestCase):
+    """The kinds of edits that were removed by hand again and again (STYLE_LEARNINGS D, 2026-11-27 .. 12-07)."""
+
+    def refused(self, kind, old, new):
+        return pe.repeated_refusals("yorokobu", pe.PageUnit("u1", kind, old, True), new)
+
+    def test_a_colon_heading_a_polite_list_item_and_a_template_sentence_are_refused(self):
+        self.assertTrue(self.refused("heading", "日持ち 食べるのはいつか分からない", "日持ち：賞味期限に余裕のある品"))
+        self.assertTrue(self.refused("item", "美容を評価して見える品は避ける。", "美容を評価して見える品は選びません。"))
+        self.assertTrue(self.refused("heading", "出産祝いにみんなはいくらで何を贈る？", "出産祝い、いくらで何を贈る？"))
+
+    def test_other_edits_pass(self):
+        self.assertEqual(self.refused("item", "強い香りの品は合わないことがあります", "強い香りの品は家に合わないことがあります"), [])
+        self.assertEqual(self.refused("item", "金額を先に共有しておく。", "金額を先に決めて伝えておく。"), [])
+        self.assertEqual(self.refused("para", "先に確認する。", "先に確認します。"), [])
+        self.assertEqual(self.refused("heading", "日持ちを見る", "日持ちの長い品"), [])
+
+
 if __name__ == "__main__":
     unittest.main()
