@@ -63,7 +63,7 @@ BAR = {"s1": (229, 154, 126), "s2": (127, 179, 198), "s3": (155, 194, 131)}
 RANGE_BAND, TRACK = (240, 195, 179), (244, 238, 228)
 
 
-@functools.lru_cache(maxsize=256)
+@functools.lru_cache(maxsize=None)
 def chart_card(*, title: str, finding: str, rows: tuple, source: str, site: str, tall: bool = False, series: str = "s1", ranges: bool = False) -> bytes:
     """A chart as a picture to send or keep: the title, the one sentence the chart shows, up to eight bars, the source and the site name.
 
@@ -149,7 +149,7 @@ def chart_card(*, title: str, finding: str, rows: tuple, source: str, site: str,
     return buf.getvalue()
 
 
-@functools.lru_cache(maxsize=64)
+@functools.lru_cache(maxsize=None)
 def persona_card(*, name: str, tagline: str, likes: tuple, avoid: tuple, line: str, site: str, photo: str = "") -> bytes:
     """The result of the 診断 as a picture to keep or send (1080x1350): the type's name, what pleases that person, what to be careful with, the line to say when handing it over."""
     from PIL import Image, ImageDraw, ImageFont
@@ -224,7 +224,9 @@ def _fit(draw, text: str, font, max_w: int) -> str:
     return text
 
 
-@functools.lru_cache(maxsize=1024)
+# No size limit on these three caches: a build draws every card in the same order, so a limit smaller than the number of pages gives NO hit at all (each card is dropped just
+# before it is wanted again).  With 1,037 cards and a limit of 1,024 every render drew everything again, and the tests, which render the site many times, passed 50 minutes (2026-12-08).
+@functools.lru_cache(maxsize=None)
 def card(*, title: str, tag: str, site: str, photo: str = "") -> bytes:
     """One card: `tag` is the small label, `title` the headline, `photo` the name of a mood photograph in assets/mood (without .webp; none = text only)."""
     from PIL import Image, ImageDraw, ImageFont
