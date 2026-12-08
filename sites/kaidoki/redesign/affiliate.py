@@ -23,7 +23,7 @@ CFG = json.loads((Path(__file__).resolve().parents[1] / "config.json").read_text
 SITE_NAME = json.loads((Path(__file__).resolve().parent / "site.json").read_text(encoding="utf-8"))["name"]       # the redesign's name (config.json still has the old one)
 REL = "nofollow sponsored noopener"
 VC_SID = "3787704"
-VC_PID = {"his": "892757627", "yahoo": "892746613", "nta": "892749530", "dhc": "892746566", "yamada": "892746569", "lenovo": "892748202", "minisforum": "892748204", "orbis": "892748240", "daimaru": "892748241", "belluna": "892748242", "ablenet": "892748243", "expedia": "892749934", "jalan": "892753320"}               # ValueCommerce MyLink ad of each programme (Yahoo!ショッピング / DHCオンラインショップ)
+VC_PID = {"his": "892757627", "yahoo": "892746613", "nta": "892749530", "dhc": "892746566", "yamada": "892746569", "lenovo": "892748202", "minisforum": "892748204", "orbis": "892748240", "daimaru": "892748241", "belluna": "892748242", "ablenet": "892748243", "expedia": "892749934", "expedia_nenmatsu": "892770277", "jalan": "892753320"}               # ValueCommerce MyLink ad of each programme (Yahoo!ショッピング / DHCオンラインショップ)
 A8_MAT = {"xdomain": ("4BGJFW+4W8GGY+CO4+15ORS2", "www15"), "xserver": ("4BEHX9+1F7FFM+CO4+6AZAQ", "www16"), "xbiz": ("4BEHX9+1GEAN6+CO4+3SZMKY", "www14"),
           # approved 2026-11-13, link codes read from the A8 tool (media 007 = this calendar).
           "alpen": ("4BGJFW+4V1L9E+3OSK+5YJRM", "www15"), "oisix": ("4BGJFW+6PQ50I+3RK+2T8BZM", "www13"),
@@ -77,8 +77,8 @@ STORES = {
 ASP = {"minisforum": ("vctext", "minisforum", ""), "muumuu": ("a8", "muumuu", ""), "dhc": ("vc", "dhc", "https://www.dhc.co.jp/goods/campaign.jsp"), "xdomain": ("a8", "xdomain", ""), "xserver": ("a8", "xserver", ""), "stardomain": ("a8", "stardomain", ""), "nta": ("vc", "nta", "https://www.nta.co.jp/cpn/campaign/black-friday/"),
        "jalan": ("vc", "jalan", "https://www.jalan.net/theme/jalancouponfes/"),      # じゃらんnet (VC programme 2021810, approved for this site 2026-11-20); MyLink code read from the VC tool 2026-11-20; only the programme's own domain
        "expedia": ("vctext", "expedia", ""), "his": ("vc", "his", "https://www.his-j.com/"), "colorfulbox": ("a8", "colorfulbox", ""), "lenovo": ("vctext", "lenovo", ""), "orbis": ("vctext", "orbis", "")}      # expedia: a VC free-text ad (material 2927839, its landing page is the Black Friday page), code read from the VC tool 2026-11-17      # stardomain: approved at A8 (code read from the A8 tool 2026-11-15)
-ASP_BY_ID = {"c-xs-init": "xbiz"}                                  # エックスサーバー Business = the XServerビジネス programme
-ASP_NAME = {"minisforum": "MINISFORUM", "his": "HIS", "colorfulbox": "ColorfulBox", "orbis": "オルビス", "happy": "家電レンタルみんなのHappy", "lenovo": "Lenovo公式オンラインストア", "expedia": "エクスペディア", "jalan": "じゃらんnet", "nta": "日本旅行", "dhc": "DHC", "xdomain": "XServerドメイン", "xserver": "エックスサーバー", "xbiz": "XServerビジネス", "alpen": "スポーツデポ・アルペン", "oisix": "Oisix", "muumuu": "ムームードメイン", "mixhost": "mixhost", "lolipop": "ロリポップ！", "sakura": "さくらのレンタルサーバ", "stardomain": "スタードメイン", "onamae": "お名前.com", "nenga": "年賀状スクエア"}
+ASP_BY_ID = {"c-xs-init": "xbiz", "c-expedia-nenmatsu": "expedia_nenmatsu"}                                  # エックスサーバー Business = the XServerビジネス programme
+ASP_NAME = {"minisforum": "MINISFORUM", "expedia_nenmatsu": "エクスペディア", "his": "HIS", "colorfulbox": "ColorfulBox", "orbis": "オルビス", "happy": "家電レンタルみんなのHappy", "lenovo": "Lenovo公式オンラインストア", "expedia": "エクスペディア", "jalan": "じゃらんnet", "nta": "日本旅行", "dhc": "DHC", "xdomain": "XServerドメイン", "xserver": "エックスサーバー", "xbiz": "XServerビジネス", "alpen": "スポーツデポ・アルペン", "oisix": "Oisix", "muumuu": "ムームードメイン", "mixhost": "mixhost", "lolipop": "ロリポップ！", "sakura": "さくらのレンタルサーバ", "stardomain": "スタードメイン", "onamae": "お名前.com", "nenga": "年賀状スクエア"}
 MALLS = ("rakuten", "amazon", "yahoo")
 # An advertiser who asked us to stop showing its ads: no link, banner or counter of it is written anywhere.  The programme's ids stay where they are;
 # deleting the line here brings the links back once the advertiser says so.
@@ -224,6 +224,8 @@ def a8_pixel(key: str) -> str:
 # 変えるときは画面で取り直して data/ad_code_hashes.json にも登録する(sokuhou/adcodes.py)。
 # 原本の無いバリューコマースの掲載は、窓口の返事があるまでそのまま(2026-12-01)。楽天・Amazon は返事待ち。
 ISSUED: dict[str, str] = {
+    # ValueCommerce free-text ad (material 2928523, 国内年末特大セール): obtained from the VC tool on 2026-12-09; only the free text is ours
+    'expedia_nenmatsu': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892770277" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892770277" height="1" width="1" border="0">エクスペディアの国内年末特大セールのページを見る</a>',
     'his': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892757627&vc_url=https%3A%2F%2Fwww.his-j.com%2F" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892757627" height="1" width="0" border="0">H.I.S.で旅行を探す</a>',
     'ablenet': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892748243" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892748243" height="1" width="1" border="0">ABLENET VPS 選べるOS WindowsServerオプション</a>',
     'belluna': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892748242" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892748242" height="1" width="1" border="0">ベルーナグルメ</a>',
