@@ -39,10 +39,10 @@ def section(d: dict, r: dict, k) -> str:
     marked = [x for x in rows if x["regional_applies"]]
     if applies:
         top = applies[0]
-        names = "、".join(f"{k.esc(x['industry'])}({_amount(x, k)})" for x in applies)
+        names = "".join(f"<li>{k.esc(x['industry'])}({_amount(x, k)})</li>" for x in applies)
         lead = (f"<p>{name}には、特定(産業別)最低賃金が{len(rows)}産業分あります。このうち{len(applies)}産業は、特定の額が適用されます。"
                 f"最も高いのは、{k.esc(top['industry'])}の{_amount(top, k)}で、{k.jp_date(top['effective_date'])}に発効しました。</p>"
-                f"<p>特定の額が適用されるのは、{names}です。</p>")
+                f"<p>特定の額が適用されるのは、次の産業です。</p><ul>{names}</ul>")
     else:
         lead = (f"<p>{name}には、特定(産業別)最低賃金が{len(rows)}産業分あります。いずれも、厚生労働省の表で「※」が付いていて、地域別最低賃金が適用される額です。</p>")
     if applies and marked:
