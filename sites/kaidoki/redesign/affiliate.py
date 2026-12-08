@@ -82,7 +82,8 @@ ASP_NAME = {"minisforum": "MINISFORUM", "expedia_nenmatsu": "エクスペディ�
 MALLS = ("rakuten", "amazon", "yahoo")
 # An advertiser who asked us to stop showing its ads: no link, banner or counter of it is written anywhere.  The programme's ids stay where they are;
 # deleting the line here brings the links back once the advertiser says so.
-PAUSED = {"daimaru": "広告主(VC 2304640)の依頼で2026-11-27から掲載停止。11/30の再開の連絡は誤りと、同日の訂正メールで通知(店のサービスは再開、広告掲載は停止を継続)。再開日は未定"}
+# 大丸松坂屋(VC 2304640): 2026-11-27から停止、広告主の再開依頼(2026-12-08 0:00から全プログラム)で2026-12-09に再開。
+PAUSED: dict[str, str] = {}
 
 # Shops with no link, and why (reported to the owner; the test pins that every shop of the calendar is here or has a link).
 NO_LINK = {
@@ -98,7 +99,7 @@ NO_LINK = {
     "puma": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "xiaomi": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "buyma": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
-    "depaco": "大丸松坂屋の広告は、広告主の依頼で2026-11-27から掲載停止(再開日未定)。DEPACOのプログラムはSALEカレンダーでは提携していない(11/30にバリューコマースで確認)。2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
+    "depaco": "大丸松坂屋の広告は2026-12-09に再開(DEPACOは別のプログラム)。DEPACOのプログラムはSALEカレンダーでは提携していない(11/30にバリューコマースで確認)。2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "loft": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "anamall": "2026-11-30にA8の提携中98件を読んで該当なし。アクセストレード(SALEカレンダー)の提携中は11/29の確認で募集の案内1件だけ。バリューコマースのSALEカレンダーの提携済み14件にもない(11/30確認)",
     "sonystore": "3つのASPに案件がない(アクセストレードでも「ソニーストア」「SONY」「ソニー」を検索して該当なし、2026-11-23確認)。楽天市場・Yahoo!・Amazonの公式ストアは、開いて確かめられなかった",
@@ -224,6 +225,8 @@ def a8_pixel(key: str) -> str:
 # 変えるときは画面で取り直して data/ad_code_hashes.json にも登録する(sokuhou/adcodes.py)。
 # 原本の無いバリューコマースの掲載は、窓口の返事があるまでそのまま(2026-12-01)。楽天・Amazon は返事待ち。
 ISSUED: dict[str, str] = {
+    # ValueCommerce free-text ad of 大丸松坂屋オンラインストア (ad space 892748241): read from the VC tool again on 2026-12-09; only the free text is ours
+    'daimaru': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892748241" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892748241" height="1" width="1" border="0">大丸松坂屋オンラインストアを見る</a>',
     # ValueCommerce free-text ad (material 2928523, 国内年末特大セール): obtained from the VC tool on 2026-12-09; only the free text is ours
     'expedia_nenmatsu': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892770277" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892770277" height="1" width="1" border="0">エクスペディアの国内年末特大セールのページを見る</a>',
     'his': '<a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3787704&pid=892757627&vc_url=https%3A%2F%2Fwww.his-j.com%2F" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3787704&pid=892757627" height="1" width="0" border="0">H.I.S.で旅行を探す</a>',
