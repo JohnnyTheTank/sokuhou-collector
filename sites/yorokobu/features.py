@@ -272,7 +272,7 @@ def _list(items: list[str], cls: str = "") -> str:
     return f'<ul class="{cls}">' + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>"
 
 
-def _chart_price(d: dict, f: dict, pl: list[dict], how: str, st: dict) -> str:
+def _chart_price(d: dict, f: dict, pl: list[dict], how: str, st: dict, title: str = "同じ種類の商品の価格の位置") -> str:
     from sites.yorokobu import dataroom
     price = st["me"]["price"] if st.get("me") else None
     rows = bands(pl, price)
@@ -282,7 +282,7 @@ def _chart_price(d: dict, f: dict, pl: list[dict], how: str, st: dict) -> str:
     where = f"、この商品は{dataroom.yen(price)}で安いほうから数えて約{round(st['below'])}%の位置です" if price else ""
     cap = (f"{how}({st['n']}点、{d['fetched_label']}時点)の価格の分布。中央値は{dataroom.yen(st['median'])}、真ん中の半分は{dataroom.yen(st['q1'])}〜{dataroom.yen(st['q3'])}です{where}。"
            f"当サイトが取り上げた商品の数字で楽天市場の全体ではありません。")
-    return dataroom.figure(d, "同じ種類の商品の価格の位置", f'<div class="hb">{body}</div>', esc(cap),
+    return dataroom.figure(d, title, f'<div class="hb">{body}</div>', esc(cap),
                            dataroom.table(["価格帯", "商品数"], [[lab, str(n)] for lab, n, _ in rows]))
 
 
@@ -324,8 +324,18 @@ def feature_page(d: dict, cfg: dict, preview: bool, f: dict, day: dict, entry: d
     B = _b()
     live = d.get("daily_items", {}).get(entry.get("code", "")) if f["ref"].startswith("r") else None
     unavailable = bool(live is not None and not live.get("available", True))
-    if f["ref"].startswith("r"):
-        url = live["url"]                                                                  # the shop's data is today's API answer only (a feature whose product the API does not find is not built: see build.py)
+    unanswered = f["ref"].startswith("r") and live is None
+    if unanswered:
+        # no API answer today: nothing of the shop's is shown (no name, price, picture, review or product link) and nothing older is reused.  A search link is shown only when
+        # the affiliate screen's code for the site's own word is on record (rk_btn returns "" otherwise).
+        buy = B.rk_btn(cfg, f["compare"]["words"][0], "楽天市場で探す", "btn big")
+        other_btn = ""
+        price = '<p class="pick-price"><small>今日はこの商品の情報が楽天市場から届いていないため価格と写真は載せていません。</small></p>'
+        pl, how = pool(d, f, entry["kind"])
+        st = stats(pl, None)
+        photo = ""
+    elif f["ref"].startswith("r"):
+        url = live["url"]                                                                  # the shop's data is today's API answer only
         href = B.item_href(cfg, live)
         img = live["image"]                                                                # the picture as the API gave it; its size on the page is the CSS's
         line = B.blurb_line(live)
@@ -350,7 +360,8 @@ def feature_page(d: dict, cfg: dict, preview: bool, f: dict, day: dict, entry: d
                  f'<span class="img-note">{B.AMAZON_IMG_NOTE}</span></a></div>{B.fav_button("a:" + entry["asin"], B.short(entry["name"], 40), None, href)}</div>')
     charts = ""
     if st:
-        charts = f'<section class="block" id="position"><div class="sec-head"><h2>同じ種類の中での位置</h2></div>{_chart_price(d, f, pl, how, st)}{_chart_facts(d, f, st)}</section>'
+        heading, title = ("同じ種類の商品の様子", "同じ種類の商品の価格") if unanswered else ("同じ種類の中での位置", "同じ種類の商品の価格の位置")
+        charts = f'<section class="block" id="position"><div class="sec-head"><h2>{heading}</h2></div>{_chart_price(d, f, pl, how, st, title)}{_chart_facts(d, f, st)}</section>'
     alts = _alts(cfg, d, day, f["alts"])                                              # none of the alternatives found by the API today: no heading either
     notice = '<p class="notice">この商品はいま販売ページで取り扱いがないと表示されています。下の「代わりの候補」をご覧ください。</p>' if unavailable else ""
     specs = "".join(f"<tr><th>{esc(r['k'])}</th><td>{esc(r['v'])}</td></tr>" for r in f["specs"])
@@ -365,7 +376,7 @@ def feature_page(d: dict, cfg: dict, preview: bool, f: dict, day: dict, entry: d
 <div class="crumbs-wrap">{crumbs([("トップ", "/"), ("毎日のおすすめ", "/picks/"), (dp_label(f["date"]), f"/picks/{f['date']}/"), ("注目の商品", None)])}</div>
 {B.pr_quiet(cfg)}
 {notice}
-<section class="feat-top"><div class="feat-hero">{photo}<div class="feat-sum"><p class="eyebrow">30秒でわかる結論</p>{_list(f["verdict"], "feat-verdict")}{price}<div class="item-btns">{buy}{other_btn}</div></div></div></section>
+<section class="feat-top"><div class="feat-hero{"" if photo else " solo"}">{photo}<div class="feat-sum"><p class="eyebrow">30秒でわかる結論</p>{_list(f["verdict"], "feat-verdict")}{price}<div class="item-btns">{buy}{other_btn}</div></div></div></section>
 <section class="block"><div class="sec-head"><h2>合う相手と避けたい相手</h2></div><div class="cols feat-who"><div><h3>合う相手</h3>{_list(f["who"]["yes"], "feat-yes")}</div><div><h3>避けたい相手・場面</h3>{_list(f["who"]["no"], "feat-no")}</div></div></section>
 <section class="block"><div class="sec-head"><h2>仕様を一つずつ読む</h2></div><div class="tablewrap"><table class="feat-specs"><tbody>{specs}</tbody></table></div>
 <p class="sec-lead">仕様は商品ページとメーカーの公開情報で、{esc(f["verified"].replace("-", "年", 1).replace("-", "月", 1) + "日")}に確かめました。</p>{reading}</section>

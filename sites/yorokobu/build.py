@@ -2185,10 +2185,7 @@ def prepare(c: dict, items: dict | None, cfg: dict) -> dict:
         spec = (rec_by.get(slug) or {}).get("like_rows") or []
         likes[slug] = [[i for i in lst if usable(i, c["filters"], slug, relaxed=True) and relevance.fits_idea(i["name"], spec[n]["must"] if n < len(spec) else None)]
                        for n, lst in enumerate(rows)]
-    live_daily = items.get("daily", {})                        # the shop's data of the daily picks and the features is today's API answer only (the content files keep the item code): no answer, no feature
-    days_by = {x["date"]: x for x in c.get("daily") or []}
-    if c.get("features"):
-        c = {**c, "features": [f for f in c["features"] if not f["ref"].startswith("r") or (feats.entry_of(days_by.get(f["date"]), f["ref"]) or {}).get("code") in live_daily]}
+    # a published article is never dropped: without today's API answer its page is built from the site's own text only (features.feature_page; 2026-12-07, 13 articles had become 404)
     d = {"c": c, "pairs": pairs, "likes": likes, "portrait": items.get("portrait", []), "fetched_label": label, "site_name": cfg["site_name"],
          "fetched_date": (f or date.today().isoformat())[:10], "daily_items": items.get("daily", {}), "site_url": cfg["site_url"]}
     if items.get("pairs"):

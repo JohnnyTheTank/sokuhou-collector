@@ -300,6 +300,44 @@ class PageTest(unittest.TestCase):
         self.assertIn("いま販売ページで取り扱いがないと表示されています", html)
         self.assertIn("代わりの候補", html)
 
+    def build_with(self, daily):
+        items = with_musts(json.loads((FIX / "items.json").read_text(encoding="utf-8")), self.c)
+        items["daily"] = daily
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        build.render_site(self.c, items, CFG, Path(tmp.name) / "s", release=True, today=date(2026, 10, 13))
+        return Path(tmp.name) / "s"
+
+    def shop_marks(self, html, entry):
+        """What of the shop's own product data is on a page."""
+        marks = [m for m in ("item.rakuten.co.jp", "thumbnail.image.rakuten.co.jp", "楽天市場のレビュー", "feat-photo") if m in html]
+        return marks + ([entry["code"]] if entry["code"] in html else [])
+
+    def test_without_an_api_answer_the_article_is_still_built_and_shows_nothing_of_the_shops(self):      # 2026-12-07: 13 published articles answered 404
+        root = self.build_with({})
+        sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
+        n = 0
+        for f in self.c["features"]:
+            if not f["ref"].startswith("r"):
+                continue
+            n += 1
+            page = root / "pick" / f["slug"] / "index.html"
+            self.assertTrue(page.exists(), f["slug"])
+            html = page.read_text(encoding="utf-8")
+            self.assertIn(f"/pick/{f['slug']}/", sitemap)
+            self.assertIn("価格と写真は載せていません", html, f["slug"])
+            self.assertIn("30秒でわかる結論", html)
+            entry = features.entry_of(self.days[f["date"]], f["ref"])
+            self.assertEqual(self.shop_marks(html, entry), [], f["slug"])
+        self.assertGreater(n, 0)
+        from sokuhou import sitecheck
+        self.assertEqual([p for p in sitecheck.check_dir(root, CFG["site_url"]) if "pick/" in p or "picks/" in p], [])
+
+    def test_the_shop_data_check_catches_a_page_that_has_it(self):                     # negative example: the same check on a build with the answer
+        f = next(x for x in self.c["features"] if x["ref"].startswith("r"))
+        entry = features.entry_of(self.days[f["date"]], f["ref"])
+        self.assertTrue(self.shop_marks(self.read(f"pick/{f['slug']}/index.html"), entry), f["slug"])
+
     def test_the_built_site_passes_the_site_checker(self):
         from sokuhou import sitecheck
         problems = [p for p in sitecheck.check_dir(self.root, CFG["site_url"]) if "pick/" in p or "picks/" in p]
