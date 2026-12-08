@@ -1,8 +1,8 @@
 {
- "as_of": "2026-12-06",
+ "as_of": "2026-12-08",
  "bad_coords": 0,
  "credit": "出典: 新潟県鳥獣被害対策支援センター「にいがたクマ出没マップ」(https://www.pref.niigata.lg.jp/site/tyoujyutaisakusienn/241009kumamap.html)の公開データを、新潟県環境対策課の許可を得て、加工して作成(新潟県が作成したものではありません)",
- "fetched_at": "2026-12-07T17:26:34.914588+09:00",
+ "fetched_at": "2026-12-09T06:21:47.761017+09:00",
  "fy_current": "R08",
  "monthly": {
   "R07": {
@@ -21,8 +21,8 @@
   },
   "R08": {
    "10": 33,
-   "11": 15,
-   "12": 2,
+   "11": 16,
+   "12": 3,
    "4": 67,
    "5": 161,
    "6": 218,
@@ -32,6 +32,16 @@
   }
  },
  "sightings": [
+  {
+   "city": "新発田市",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 37.9989,
+   "lon": 139.3776,
+   "observed_at": "2026-12-08",
+   "place": "加治川地区下西山地内",
+   "species": "ツキノワグマ"
+  },
   {
    "city": "新発田市",
    "count": 1,
@@ -50,6 +60,16 @@
    "lon": 138.8522,
    "observed_at": "2026-12-05",
    "place": "中条菅沼",
+   "species": "ツキノワグマ"
+  },
+  {
+   "city": "村上市",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 38.2505,
+   "lon": 139.5391,
+   "observed_at": "2026-11-30",
+   "place": "石住",
    "species": "ツキノワグマ"
   },
   {
@@ -7863,7 +7883,7 @@
    "species": "ツキノワグマ"
   }
  ],
- "sightings_in_window": 4245,
+ "sightings_in_window": 4247,
  "source": "niigata",
  "source_file": "https://services6.arcgis.com/SKz58fvdFlaEB35q/arcgis/rest/services/survey123_08d14b98657b47309b868f49602375c8_results/FeatureServer/0",
  "source_page": "https://www.pref.niigata.lg.jp/site/tyoujyutaisakusienn/241009kumamap.html",
