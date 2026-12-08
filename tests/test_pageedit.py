@@ -455,6 +455,9 @@ class RepeatedRefusalsTest(unittest.TestCase):
         self.assertTrue(self.refused("item", "美容を評価して見える品は避ける。", "美容を評価して見える品は選びません。"))
         self.assertTrue(self.refused("heading", "出産祝いにみんなはいくらで何を贈る？", "出産祝い、いくらで何を贈る？"))
 
+    def test_a_title_that_drops_the_search_word_is_refused(self):
+        self.assertTrue(self.refused("title", "義父母への出産祝いプレゼント | よろこぶプレゼント", "義父母へ贈る出産祝いのお礼の品 | よろこぶプレゼント"))
+
     def test_other_edits_pass(self):
         self.assertEqual(self.refused("item", "強い香りの品は合わないことがあります", "強い香りの品は家に合わないことがあります"), [])
         self.assertEqual(self.refused("item", "金額を先に共有しておく。", "金額を先に決めて伝えておく。"), [])

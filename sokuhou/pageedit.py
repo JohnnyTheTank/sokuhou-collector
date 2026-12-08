@@ -291,6 +291,7 @@ def check_claims(site: str, pairs: list[tuple[str, str]], runner, context: str =
 
 # Edits the keeper kept taking out of the dictionary by hand, day after day (STYLE_LEARNINGS D 2026-11-27 .. 12-07): refused here instead.
 POLITE_END = re.compile(r"(?:です|ます|ません|ました|ください|ましょう|でしょう)[。]?$")
+SEARCH_WORDS = ("プレゼント", "ランキング", "相場", "選び方")
 TEMPLATE_PARTS = ("種類の違う4点", "みんなはいくらで何を贈る", "LINEの自分だけのトーク")      # built by the templates around a name, so template_origin() does not find them
 
 
@@ -301,6 +302,11 @@ def repeated_refusals(site: str, unit: PageUnit, after: str) -> list[str]:
         out.append("a heading with a full-width colon (owner rule: no colon headings)")
     if unit.kind == "item" and not POLITE_END.search(old) and POLITE_END.search(new):
         out.append("one list item turned polite while its neighbours are not")
+    if unit.kind in ("heading", "title"):
+        body = (old.removesuffix(" | よろこぶプレゼント"), new.removesuffix(" | よろこぶプレゼント"))
+        lost = [w for w in SEARCH_WORDS if w in body[0] and w not in body[1]]
+        if lost:
+            out.append(f"a title or heading loses a search word: {lost}")
     if site == "yorokobu" and any(t in old for t in TEMPLATE_PARTS):
         out.append("a sentence the page template builds on many pages: fix the template, not one page")
     return out
