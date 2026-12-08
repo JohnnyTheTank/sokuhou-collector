@@ -313,6 +313,8 @@ def _alts(cfg: dict, d: dict, day: dict, refs: list[str]) -> str:
         e = entry_of(day, ref)
         if not e:
             continue
+        if not ref.startswith("r") and not cfg.get("amazon_tracking_id"):
+            continue                                       # no Associates ID, no Amazon link: such a product is not shown (the same rule as picksite.highlight_tiles)
         c = picksite.rakuten_card(cfg, d, e, ref, 1) if ref.startswith("r") else picksite.amazon_card(cfg, d, e, ref, 1)
         if c:
             cards += c

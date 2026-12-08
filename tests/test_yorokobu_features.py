@@ -344,5 +344,16 @@ class PageTest(unittest.TestCase):
         self.assertEqual(problems, [])
 
 
+class AlternativesWithoutAmazonIdTest(unittest.TestCase):
+    """2026-12-08: once every published article was always built, the alternatives were drawn in tests whose config has no Associates ID, and the build died in
+    quote(None).  The rule elsewhere is: no ID, no Amazon link, and such a product is not shown."""
+
+    def test_an_amazon_alternative_is_left_out_when_there_is_no_associates_id(self):
+        c, days = real()
+        day, ref = next((day, f"a{i}") for day in days.values() for i, _ in enumerate(day["amazon"], 1))
+        for cfg in ({"amazon_tracking_id": None}, {}):
+            self.assertEqual(features._alts(cfg, {}, day, [ref]), "")
+
+
 if __name__ == "__main__":
     unittest.main()
