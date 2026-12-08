@@ -142,6 +142,17 @@ class SheetKitTest(unittest.TestCase):
         c = pieces[0].image
         self.assertEqual(c.getpixel((c.width // 2, c.height // 2))[3], 255)
 
+    def test_a_list_of_holes_punches_only_those_pictures(self):
+        spec = {"grid": [3, 2], "key": "#FFFFFF", "holes": ["wreath"]}
+        sheet = {"items": [["wreath"], ["cake"], ["a"], ["b"], ["c"], ["d"]]}
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "s.png"
+            make_frame_sheet(False).save(p)
+            pieces, _ = factory.cut_sheet(spec, sheet, p)
+        middle = lambda im: im.getpixel((im.width // 2, im.height // 2))[3]
+        self.assertEqual(middle(pieces[0].image), 0, "the listed picture gets its hole")
+        self.assertEqual([middle(x.image) for x in pieces[1:]], [255] * 5, "the other pictures keep their middle")
+
     def test_an_illustration_on_the_sheet_edge_is_flagged(self):
         pieces, _ = self.cut(make_sheet(touch_edge=True))
         self.assertTrue(any("edge" in q for p in pieces for q in p.problems))

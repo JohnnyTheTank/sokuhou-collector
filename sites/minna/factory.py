@@ -235,6 +235,21 @@ def write_series_json(spec: dict) -> int:
     return len(items)
 
 
+def cut_sheet(spec: dict, sheet: dict, png: Path) -> tuple[list, dict]:
+    """Cut one sheet.  "holes" is true (every picture is a frame), false, or a list of item suffixes: only those get their middle punched out
+    (a wreath in a mixed set), because punching the middle of every picture eats the body of an animal or a cake."""
+    cols, rows = spec["grid"]
+    holes = spec["holes"]
+    cut = lambda flag: sheetkit.slice_sheet(png, cols, rows, spec["key"], max_side=1024, holes=flag)
+    if not isinstance(holes, list):
+        return cut(bool(holes))
+    pieces, info = cut(False)
+    if any(it[0] in holes for it in sheet["items"]) and not info.get("count_problem"):
+        punched, _ = cut(True)
+        pieces = [q if it[0] in holes else p for p, q, it in zip(pieces, punched, sheet["items"])]
+    return pieces, info
+
+
 def cmd_ingest(a) -> None:
     sheets_dir = Path(a.sheets_dir)
     specs = load_specs(a.series.split(",") if a.series else None)
@@ -248,7 +263,7 @@ def cmd_ingest(a) -> None:
             if not png.exists() or (all((lib / f"{i}.webp").exists() for i in ids) and not a.force):
                 continue
             cols, rows = s["grid"]
-            pieces, info = sheetkit.slice_sheet(png, cols, rows, s["key"], max_side=1024, holes=bool(s["holes"]))
+            pieces, info = cut_sheet(s, sh, png)
             bad = [f"#{p.index + 1}: {'; '.join(p.problems)}" for p in pieces if any("edge" in q or "key colour" in q or "very little" in q for q in p.problems)]
             if info.get("count_problem") or bad:
                 retry.append({"sheet": sh["file"], "problem": info.get("count_problem") or "; ".join(bad)})

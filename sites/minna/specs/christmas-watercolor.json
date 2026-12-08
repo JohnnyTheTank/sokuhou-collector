@@ -1,0 +1,29 @@
+{
+ "slug": "christmas-watercolor",
+ "title": "水彩のクリスマス素材",
+ "subject": "",
+ "genre": "season",
+ "touch": "watercolor",
+ "search_title": "クリスマス イラスト 水彩 無料12点 サンタ・ツリー・リース",
+ "subject_en": "original Christmas motifs in a soft, elegant watercolour touch for adult designers (deep red, fir green, warm gold, cream). Every shape has a clear, closed, darker outline all around so it can be cut out from white; white things (beard, fur trim, snow, icing) are warm cream, never pure white; leaves and needles are drawn as solid connected shapes, not as loose faded washes",
+ "lead": "サンタ、ツリー、リース、プレゼントなどを水彩のタッチで描いたクリスマス素材です。案内状やカード、店頭の掲示に使えます。",
+ "tags": ["クリスマス", "冬", "水彩", "おしゃれ", "サンタ", "ツリー", "リース", "トナカイ", "雪だるま", "プレゼント", "ケーキ", "キャンドル", "靴下", "ベル", "飾り罫"],
+ "season": {"from": "11-01", "to": "12-25"},
+ "title_fmt": "{ja}",
+ "holes": ["wreath"],
+ "items": [
+  ["santa-sack", "大きな袋を背負うサンタ", "Santa Claus standing and walking, a large brown gift sack over one shoulder, full body"],
+  ["santa-wave", "手を振るサンタ", "Santa Claus facing front, waving one mitten hand, full body"],
+  ["tree", "飾りつけたクリスマスツリー", "a decorated fir Christmas tree with red and gold baubles and a gold star, in a wooden pot"],
+  ["wreath", "赤い実のクリスマスリース", "a round fir wreath with red berries, pine cones and a red ribbon bow at the bottom, empty open centre"],
+  ["reindeer", "赤いマフラーのトナカイ", "a young reindeer standing in side view, head turned to the viewer, wearing a red scarf"],
+  ["snowman", "帽子をかぶった雪だるま", "a cream-coloured snowman with a dark green knitted hat, red scarf and twig arms"],
+  ["gifts", "積み重ねたプレゼント", "a stack of three wrapped gift boxes in red, green and cream paper with ribbons"],
+  ["cake", "いちごのクリスマスケーキ", "a round Christmas cake with cream icing, strawberries and a small holly sprig, on a plate"],
+  ["candle", "ヒイラギとキャンドル", "a red candle with a small flame, surrounded by holly leaves and red berries at its base"],
+  ["stocking", "贈り物入りの靴下", "a red Christmas stocking with a cream fur cuff, filled with a wrapped gift and a candy cane"],
+  ["bells", "リボンを結んだベル", "two golden bells tied together with a red ribbon bow and a few fir sprigs"],
+  ["garland", "ヒイラギの飾り罫", "a long thin horizontal garland of holly leaves, fir sprigs and red berries, much wider than tall, one single connected piece, usable as a divider line"]
+ ],
+ "exclude": []
+}
