@@ -65,6 +65,8 @@ const AMAZON_LINKS={
  'マークシート 鉛筆 HB 試験用':'https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%B7%E3%83%BC%E3%83%88%20%E9%89%9B%E7%AD%86%20HB%20%E8%A9%A6%E9%A8%93%E7%94%A8&tag=amazonmacs-22',
  'アナログ 腕時計 試験用':'https://www.amazon.co.jp/s?k=%E3%82%A2%E3%83%8A%E3%83%AD%E3%82%B0%20%E8%85%95%E6%99%82%E8%A8%88%20%E8%A9%A6%E9%A8%93%E7%94%A8&tag=amazonmacs-22',
  '角形2号 封筒':'https://www.amazon.co.jp/s?k=%E8%A7%92%E5%BD%A22%E5%8F%B7%20%E5%B0%81%E7%AD%92&tag=amazonmacs-22',
+ '秘書検定 テキスト':'https://www.amazon.co.jp/s?k=%E7%A7%98%E6%9B%B8%E6%A4%9C%E5%AE%9A%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '衛生管理者 テキスト':'https://www.amazon.co.jp/s?k=%E8%A1%9B%E7%94%9F%E7%AE%A1%E7%90%86%E8%80%85%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  '資格試験 テキスト':'https://www.amazon.co.jp/s?k=%E8%B3%87%E6%A0%BC%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22'
 };
 export const amazonUrl=word=>{const a=AMAZON_LINKS[word];if(!a)throw new Error('no Amazon address for: '+word);return a;};
@@ -101,6 +103,11 @@ export const GROUPS={
  denken:{name:'電験三種',word:'電験三種 参考書'},
  denko:{name:'第二種電気工事士',word:'第二種電気工事士 テキスト',also:'第二種電気工事士 技能試験 工具セット'},
  hoikushi:{name:'保育士試験',word:'保育士試験 テキスト'},
+ // no code of the Rakuten screen for these words yet: Rakuten shows the general study-book search, Amazon (`amazon`) searches the exam itself
+ hisho:{name:'秘書検定',word:'資格試験 テキスト',amazon:'秘書検定 テキスト'},
+ eisei:{name:'衛生管理者',word:'資格試験 テキスト',amazon:'衛生管理者 テキスト'},
+ // supplies for the day of the welfare national exams (the admission-ticket page)
+ shakaigoods:{name:'社会福祉士国家試験',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はHBを選びます。時計は、通信や辞書などの機能がないものにしましょう。'},
  // supplies for the day of the common test (2026-11-28)
  kyotsugoods:{name:'共通テスト',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はH・F・HBで、和歌や格言の印刷がないものを選びます。時計は、時刻表示だけのものを選びましょう。'},
  // supplies for sending an application by post (the page about postmark rules)
@@ -129,5 +136,5 @@ export function affiliateSection(group,idPrefix='pr'){
  const agaroot=g.agaroot?`<p>講座を比べたい方は、${AGAROOT_TEXT[g.agaroot]}もあります。動画の講義とオリジナルのテキストで進める通信講座で、質問できるサービスも使えます。内容や料金は、申し込む前に運営会社のページで確かめておきましょう。</p><p>${A8[g.agaroot]}</p>`:'';
  const ito=g.ito?`<p>講座を比べたい方は、${ITO_TEXT[g.ito]}も選べます。法律資格と公務員試験を中心にしたスクールです。内容や料金は、申し込む前に運営会社のページで確かめておきましょう。</p><p>${A8[g.ito]}</p>`:'';
  const courses=course+agaroot+ito;
- return `<section class="ed-pr" aria-labelledby="${idPrefix}-title"><div class="ed-section-title"><div><span class="ed-kicker">PR・広告</span><h2 id="${idPrefix}-title">【PR】${g.goods?g.goods:esc(g.name)+'の'+(courses?'勉強を始めるなら':'参考書・問題集を探すなら')}</h2></div></div><p class="small-note">この項目には、広告（PR）が含まれます。リンク先の販売ページで購入されると、当サイトに紹介料が入ることがあります。</p><p class="small-note amazon-notice">Amazonのアソシエイトとして、資格・試験への道は適格販売により収入を得ています。</p>${courses}${courses?'<h3>参考書・問題集を探すなら</h3>':''}${g.note?`<p>${g.note}</p>`:''}<p>楽天市場でも探せます。${rakutenLink(g.word)}</p><p>Amazonでも、<a href="${amazonUrl(g.word)}" ${REL}>「${esc(g.word)}」を探す</a>ことができます。</p>${g.also?`<p>楽天市場では、あわせて必要な物も探せます。${rakutenLink(g.also)}</p><p>Amazonでも、<a href="${amazonUrl(g.also)}" ${REL}>「${esc(g.also)}」を探す</a>こともできます。</p>`:''}</section>`;
+ return `<section class="ed-pr" aria-labelledby="${idPrefix}-title"><div class="ed-section-title"><div><span class="ed-kicker">PR・広告</span><h2 id="${idPrefix}-title">【PR】${g.goods?g.goods:esc(g.name)+'の'+(courses?'勉強を始めるなら':'参考書・問題集を探すなら')}</h2></div></div><p class="small-note">この項目には、広告（PR）が含まれます。リンク先の販売ページで購入されると、当サイトに紹介料が入ることがあります。</p><p class="small-note amazon-notice">Amazonのアソシエイトとして、資格・試験への道は適格販売により収入を得ています。</p>${courses}${courses?'<h3>参考書・問題集を探すなら</h3>':''}${g.note?`<p>${g.note}</p>`:''}<p>楽天市場でも探せます。${rakutenLink(g.word)}</p><p>Amazonでも、<a href="${amazonUrl(g.amazon||g.word)}" ${REL}>「${esc(g.amazon||g.word)}」を探す</a>ことができます。</p>${g.also?`<p>楽天市場では、あわせて必要な物も探せます。${rakutenLink(g.also)}</p><p>Amazonでも、<a href="${amazonUrl(g.also)}" ${REL}>「${esc(g.also)}」を探す</a>こともできます。</p>`:''}</section>`;
 }
