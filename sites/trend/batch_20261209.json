@@ -1,0 +1,56 @@
+{
+ "trend-pokemon-potr-chusen-2026": {
+  "name": "ポケモンPOTR抽選2026",
+  "crumb": "ポケモン×ポーター",
+  "kw": "ポケモン×ポーターの抽選",
+  "related": [
+   "trend-pokemon-gosanke-nuigurumi",
+   "trend-yodobashi-fukubukuro-chusen-2027",
+   "trend-disneystore-fukubukuro-2027"
+  ],
+  "catfrom": "trend-pokemon-gosanke-nuigurumi",
+  "alt": "「抽選は今日から！」「締切を逃すな」の文字と、黒い無地のバッグを抱えてスマホを高く掲げて駆け出す会社員の女性のイラスト",
+  "todo": [
+   "2026-12-15",
+   "抽選は15日の昼まで",
+   "ポケモン×ポーターの抽選は12月15日正午まで",
+   "当選発表は12月17日、店舗発売は12月23日です。締切は夜ではなく昼の12時です。"
+  ]
+ },
+ "trend-infobar-zero-2026": {
+  "name": "INFOBARZERO2026",
+  "crumb": "INFOBAR ZERO",
+  "kw": "INFOBAR ZERO",
+  "related": [
+   "trend-simple-sumaho8-2026",
+   "trend-sumaho-mynumber-card-android",
+   "trend-earphone-nancho"
+  ],
+  "catfrom": "trend-simple-sumaho8-2026",
+  "alt": "「ネットは見られない？」「予約の前に確認」の文字と、喫茶店で銀色のボタン式の電話を手に驚く男性と、スマホを持って首をかしげる女性のイラスト",
+  "todo": [
+   "2026-12-25",
+   "INFOBAR ZEROは25日発売",
+   "INFOBAR ZEROは回線と充電器を先に決める",
+   "発売は12月25日の予定です。箱の同梱品に充電器の記載はありません。"
+  ]
+ },
+ "trend-kfc-fukubukuro-tousen-2027": {
+  "name": "ケンタ福袋当選2027",
+  "crumb": "ケンタ福袋2027",
+  "kw": "ケンタ福袋2027",
+  "related": [
+   "trend-mcdonalds-fukubukuro-2027",
+   "trend-mos-fukubukuro-2027",
+   "trend-kfc-christmas-reserve-2026"
+  ],
+  "catfrom": "trend-mcdonalds-fukubukuro-2027",
+  "alt": "「当選しても無効？」「買い忘れに注意」の文字と、台所でスマホを見て大慌ての母親と、皿のフライドチキンを指さす男の子のイラスト",
+  "todo": [
+   "2026-12-16",
+   "当選者の注文は16日まで",
+   "ケンタ福袋2027は当選しても16日までに決済",
+   "12月16日の23時59分までに決済しないと、当選は無効になります。"
+  ]
+ }
+}
