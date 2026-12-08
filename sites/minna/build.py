@@ -1120,7 +1120,8 @@ def series_head_title(s: dict) -> str:
 
 # Sets a visitor uses together, whatever their genre: (heading, slugs or prefix*).  A set of a family links to the others of it (Search Console 2026-11-26: the year-end greeting sets did not
 # link to each other, because the "other sets of the genre" block stops at eight).
-SET_FAMILIES = (("年末年始のあいさつで一緒に使うセット", ("oseibo-reijo-wa", "oseibo-gifts-flat", "nenga-jimai-flat", "mochu-flowers-watercolor", "nenga-frames-*")),)
+SET_FAMILIES = (("年末年始のあいさつで一緒に使うセット", ("oseibo-reijo-wa", "oseibo-gifts-flat", "nenga-jimai-flat", "mochu-flowers-watercolor", "nenga-frames-*")),
+                ("月と季節で選ぶ花のセット", ("birth-flowers-linecolor", "winter-flowers-linecolor")),)
 
 
 def family_box(s: dict, series: list[dict]) -> str:
@@ -1130,6 +1131,23 @@ def family_box(s: dict, series: list[dict]) -> str:
         if others and len(others) < len(members):
             return f'<section style="margin-top:44px"><h2><span class="scribble">{esc(heading)}</span></h2>{set_grid(others[:8])}</section>'
     return ""
+
+
+# Pictures from other sets shown under a set, where the people who land on the set are after more than it holds.
+# birth-flowers-linecolor: "12月の花イラスト 無料" (Search Console 2026-12-09, 28 days: 44 impressions, no click) lands on a set with one December flower.
+SET_PICKS = {"birth-flowers-linecolor": ("12月に使える花と実のイラスト", "12月のおたよりや掲示に合う花と実を、冬のセットからも選びました。",
+                                         ("winter-flowers-linecolor-poinsettia", "winter-flowers-linecolor-cyclamen", "winter-flowers-linecolor-sazanka", "winter-flowers-linecolor-holly",
+                                          "oseibo-reijo-wa-tsubaki", "oseibo-reijo-wa-nanten"), "winter-flowers-linecolor")}
+
+
+def picks_box(s: dict, items: list[dict], series: list[dict]) -> str:
+    if s["slug"] not in SET_PICKS:
+        return ""
+    heading, note, ids, more = SET_PICKS[s["slug"]]
+    by_id = {i["id"]: i for i in items}
+    found = [by_id[i] for i in ids if i in by_id]
+    link = "".join(f'<p class="meta"><a href="{x["url"]}">{esc(x["title"])}のセットをすべて見る</a></p>' for x in series if x["slug"] == more)
+    return f'<section style="margin-top:44px"><h2><span class="scribble">{esc(heading)}</span></h2><p>{esc(note)}</p>{grid(found)}{link}</section>' if found else ""
 
 
 def series_page(cfg, preview, s: dict, items, series, og: bool, guides=()) -> str:
@@ -1145,7 +1163,7 @@ def series_page(cfg, preview, s: dict, items, series, og: bool, guides=()) -> st
 <p class="meta">{len(s['items'])}点 ・ タッチ: <a href="/touch/{s['touch']}/">{esc(t)}</a> ・ ジャンル: <a href="/genre/{s['genre']}/">{esc(g)}</a></p>
 <p class="dl"><button type="button" class="btn big" data-zip data-name="{s['slug']}" data-files='{esc(files)}'>セットをまとめて保存(ZIP)</button> <span class="memo-note">ブラウザの中でまとめます。ログインは不要です。</span></p>
 {licence_box()}{grid(s['items'])}
-{set_guide_html(s)}<section style="margin-top:44px"><h2><span class="scribble">用途例</span></h2><ul class="check">{uses_html(s, USES[s['genre']])}</ul></section>
+{picks_box(s, items, series)}{set_guide_html(s)}<section style="margin-top:44px"><h2><span class="scribble">用途例</span></h2><ul class="check">{uses_html(s, USES[s['genre']])}</ul></section>
 {series_facts_box(s, series)}
 {pose_note(s)}{series_pr_box(cfg, s['slug'])}{share(cfg, s['url'], s['title'] + '(無料・商用OKのイラスト)')}
 {family_box(s, series)}{('<section style="margin-top:44px"><h2><span class="scribble">他の' + esc(g) + 'のセット</span></h2>' + set_grid(same_genre) + '</section>') if same_genre else ''}
@@ -2028,6 +2046,7 @@ def render_site(cfg: dict, out: Path, release: bool = False, today: date | None 
         auto = redirects.auto_tag_redirects(redirects.published_tags(), {tag_url(t) for t in tags}, tag_url, lambda t: tagged(items, t),
                                             {x["slug"]: x["url"] for x in series if not x.get("legacy")}, set(GENRE_BY_SLUG), redirects.REDIRECTS)
         pages[".htaccess"] = pages[".htaccess"] + redirects.htaccess_lines(auto)                                  # old URLs that are gone go to the page that holds their content (redirects.py)
+        pages[".htaccess"] += redirects.PDF_NOINDEX
     pages["sitemap-images.xml"] = sitemap_images(cfg, items)
     if cfg.get("indexnow_key"):
         pages[f"{cfg['indexnow_key']}.txt"] = cfg["indexnow_key"]     # IndexNow (Bing and others): proves we own the site, see indexnow.py

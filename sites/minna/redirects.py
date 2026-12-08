@@ -44,6 +44,18 @@ REDIRECTS: dict[str, str] = {
 }
 
 
+# The print PDFs stay out of search results (2026-12-09, Search Console 28 days): Google read the text drawn into them and showed them for words they do not answer
+# ("年賀状 印刷 早割", "年賀状作り ねらい"); 222 PDFs among the top 500 rows had 15,426 impressions and 6 clicks, and a visitor who lands on a bare PDF cannot reach the site.
+# The picture page that offers the PDF stays indexed.  Crawling stays allowed (robots.txt), so that Google can read the header.
+PDF_NOINDEX = (
+    "<IfModule mod_headers.c>\n"
+    '<FilesMatch "\\.pdf$">\n'
+    'Header set X-Robots-Tag "noindex"\n'
+    "</FilesMatch>\n"
+    "</IfModule>\n"
+)
+
+
 def htaccess_lines(extra: dict[str, str] | None = None) -> str:
     return "".join(f"RewriteRule ^{old}(/.*)?$ {new} [R=301,L]\n" for old, new in {**REDIRECTS, **(extra or {})}.items())
 

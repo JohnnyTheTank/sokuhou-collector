@@ -62,7 +62,7 @@ def tip_lines(it: dict, f: dict) -> list[str]:
     if not bad:
         lines.append("輪郭はどの背景でも見分けられるので、背景色は紙面や画面の色に合わせて決められます。")
     elif bad == ["黒"]:
-        lines.append("黒の背景に置くと輪郭が沈みます。絵の周りに白い縁を付けるか、白・黄・桃・空の上に置きます。")
+        lines.append("黒の背景に置くと輪郭が沈みます。絵の周りに白い縁を付けるか、白・黄・桃・空の背景にすると見やすくなります。")
     elif light and good:
         lines.append("輪郭が" + "・".join(light) + "の背景に近い色で、沈みます。" + "・".join(good) + "の上に置くか、絵の周りに濃い縁を付けます。")
     else:
