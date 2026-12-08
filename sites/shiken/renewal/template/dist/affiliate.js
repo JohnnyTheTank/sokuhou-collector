@@ -67,6 +67,7 @@ const AMAZON_LINKS={
  '角形2号 封筒':'https://www.amazon.co.jp/s?k=%E8%A7%92%E5%BD%A22%E5%8F%B7%20%E5%B0%81%E7%AD%92&tag=amazonmacs-22',
  '秘書検定 テキスト':'https://www.amazon.co.jp/s?k=%E7%A7%98%E6%9B%B8%E6%A4%9C%E5%AE%9A%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  '衛生管理者 テキスト':'https://www.amazon.co.jp/s?k=%E8%A1%9B%E7%94%9F%E7%AE%A1%E7%90%86%E8%80%85%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '危険物取扱者 乙4 テキスト':'https://www.amazon.co.jp/s?k=%E5%8D%B1%E9%99%BA%E7%89%A9%E5%8F%96%E6%89%B1%E8%80%85%20%E4%B9%994%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  '資格試験 テキスト':'https://www.amazon.co.jp/s?k=%E8%B3%87%E6%A0%BC%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22'
 };
 export const amazonUrl=word=>{const a=AMAZON_LINKS[word];if(!a)throw new Error('no Amazon address for: '+word);return a;};
@@ -106,6 +107,7 @@ export const GROUPS={
  // no code of the Rakuten screen for these words yet: Rakuten shows the general study-book search, Amazon (`amazon`) searches the exam itself
  hisho:{name:'秘書検定',word:'資格試験 テキスト',amazon:'秘書検定 テキスト'},
  eisei:{name:'衛生管理者',word:'資格試験 テキスト',amazon:'衛生管理者 テキスト'},
+ kikenbutsu:{name:'危険物乙4',word:'資格試験 テキスト',amazon:'危険物取扱者 乙4 テキスト'},
  // supplies for the day of the welfare national exams (the admission-ticket page)
  shakaigoods:{name:'社会福祉士国家試験',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はHBを選びます。時計は、通信や辞書などの機能がないものにしましょう。'},
  // supplies for the day of the common test (2026-11-28)
