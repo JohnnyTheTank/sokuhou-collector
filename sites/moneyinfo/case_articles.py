@@ -190,7 +190,7 @@ def consult_article(case):
                   if points else "")      # a comparison manuscript without a summary list shows none (its date line closes the body)
     return f'''<main class="wrap model-article consult-article" id="main">
 <nav class="breadcrumbs" aria-label="パンくず"><a href="index.html">トップ</a><span>›</span><a href="cases.html">モデルケース</a><span>›</span><span aria-current="page">{escape(case["title"])}</span></nav>
-<article><header class="guide-article-header"><span class="entry-tag">{case["kind"]} · {escape(case["tag"])}</span>
+<article><header class="guide-article-header"><span class="entry-tag">{" · ".join(dict.fromkeys((case["kind"], escape(case["tag"]))))}</span>
 <h1>{escape(case["title"])}</h1><p>{escape(case["lead"])}</p></header>
 <figure class="consult-hero"><img src="assets/{case["hero"]}.webp" alt="{escape(case["hero_alt"], quote=True)}" width="1536" height="768" fetchpriority="high"></figure>
 {points_box}

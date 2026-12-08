@@ -349,6 +349,13 @@ class ConsultArticlesTest(unittest.TestCase):
         for slug in DECEMBER_SLUGS:
             self.assertRegex(self.page(slug), r'<p class="consult-footnote">[^<]*確認日　2026年12月8日</p>', slug)
 
+    def test_the_kind_label_of_an_article_never_repeats_a_word(self):
+        for page in self.rel.glob("case-*.html"):
+            for tag in re.findall(r'<header class="guide-article-header"><span class="entry-tag">([^<]*)</span>', page.read_text(encoding="utf-8")):
+                parts = tag.split(" · ")
+                self.assertEqual(len(parts), len(set(parts)), (page.name, tag))
+                self.assertFalse("比較" in parts, (page.name, tag))      # the short word beside the full one reads as a repeat
+
     def test_the_manuscript_check_never_leaves_a_planned_ad_place_on_the_screen(self):
         import consult_articles  # the module sits next to release_build.py (put on sys.path by load_release_build)
         slots = consult_articles.affiliate_slots()
