@@ -67,7 +67,7 @@ def thin_by_rule(page: dict, entry: dict) -> bool:
 
 def missing(c: dict, data: dict) -> tuple[list[str], list[str], list[str]]:
     """(item codes of the daily picks that the file does not have, page keys that it does not have or has empty under old search words, recipient slugs whose like lines it does not have)."""
-    codes = list(dict.fromkeys(x for x in dp.rakuten_codes(c.get("daily") or []) if x not in (data.get("daily") or {})))   # a code reused on two days is looked up once
+    codes = list(dict.fromkeys(x for x in dp.rakuten_codes(c.get("daily") or [], features=c.get("features")) if x not in (data.get("daily") or {})))   # a code reused on two days is looked up once
     have = data.get("pairs") or {}
     themes = {ct.pair_key(t) for t in c.get("themes", [])}
     keys = [k for p in ct.pages(c) if (k := ct.pair_key(p)) not in have or searched_with_old_words(p, have[k]) or (k in themes and thin_by_rule(p, have[k]))]

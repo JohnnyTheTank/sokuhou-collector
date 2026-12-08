@@ -148,9 +148,18 @@ def load_days(directory: Path = DAILY_DIR) -> list[dict]:
     return days
 
 
-def rakuten_codes(days: list[dict], limit: int = 45) -> list[str]:
-    """The Rakuten item codes of the newest `limit` days (what the daily refresh looks up again)."""
-    return [e["code"] for day in days[:limit] for e in day["rakuten"]]
+def rakuten_codes(days: list[dict], limit: int = 45, features: list[dict] | None = None) -> list[str]:
+    """The Rakuten item codes that the daily refresh looks up again: the newest `limit` days, and the product of every feature article whatever its age (the article stays
+    published, so its page needs today's answer; 2026-12-08: the 14 articles older than the window showed no picture and no price)."""
+    codes = [e["code"] for day in days[:limit] for e in day["rakuten"]]
+    by_date = {day.get("date"): day for day in days}
+    for f in features or []:
+        ref, rows = f.get("ref", ""), (by_date.get(f.get("date")) or {}).get("rakuten") or []
+        if ref[:1] == "r" and ref[1:].isdigit() and 0 < int(ref[1:]) <= len(rows):
+            code = rows[int(ref[1:]) - 1]["code"]
+            if code not in codes:
+                codes.append(code)
+    return codes
 
 
 def mood_path(e: dict, position: int = 0) -> str:

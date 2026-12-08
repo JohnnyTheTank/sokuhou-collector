@@ -124,7 +124,7 @@ def refresh(c: dict, client: rakuten.Client, picks: dict, limit_pairs: int | Non
     if keys is not None:
         return {"pairs": out_pairs}
     daily = {}                                            # the daily picks of the newest days: price, rating and picture as they are now
-    for code in dp.rakuten_codes(c.get("daily") or []):
+    for code in dp.rakuten_codes(c.get("daily") or [], features=c.get("features")):
         it = get(code)
         if it:
             daily[code] = it

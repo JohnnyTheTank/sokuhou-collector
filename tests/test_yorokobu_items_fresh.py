@@ -20,7 +20,7 @@ NOW = datetime(2026, 10, 18, 7, 0, tzinfo=JST)
 def data_for(c: dict, hours_old: float = 5) -> dict:
     return {"version": 2, "curated": True, "fetched_at": (NOW - timedelta(hours=hours_old)).isoformat(timespec="seconds"),
             "pairs": {ct.pair_key(p): {"ideas": [], "tiers": {}} for p in ct.pages(c)}, "portrait": [],
-            "daily": {code: {"code": code, "name": "x"} for code in F.dp.rakuten_codes(c.get("daily") or [])},
+            "daily": {code: {"code": code, "name": "x"} for code in F.dp.rakuten_codes(c.get("daily") or [], features=c.get("features"))},
             "likes": {r["slug"]: [] for r in c.get("recipients") or [] if r.get("like_rows")}, "stats": {}}
 
 
@@ -41,6 +41,18 @@ class FreshTest(unittest.TestCase):
         broken = data_for(self.c)
         broken["fetched_at"] = "never"
         self.assertIsNone(F.prepare(broken, self.c, {}, NOW, 36, lambda: None)[0])
+
+    def test_the_product_of_an_article_is_looked_up_however_old_its_day_is(self):          # 2026-12-08: 14 articles older than the 45 days had no picture and no price
+        days = [{"date": f"2026-10-{n:02d}", "rakuten": [{"code": f"shop:{n}"}, {"code": f"shop:{n}b"}]} for n in range(30, 0, -1)]
+        features = [{"ref": "r2", "date": "2026-10-01"}, {"ref": "r1", "date": "2026-10-30"}, {"ref": "a1", "date": "2026-10-02"}, {"ref": "r9", "date": "2026-10-03"}]
+        without = F.dp.rakuten_codes(days, limit=5)
+        self.assertNotIn("shop:1b", without)                                    # negative example: the window alone drops the old article's product
+        got = F.dp.rakuten_codes(days, limit=5, features=features)
+        self.assertEqual(got, without + ["shop:1b"])
+        d = data_for(self.c)
+        d["daily"] = {}
+        c = {**self.c, "daily": days, "features": features}
+        self.assertIn("shop:1b", F.missing(c, d)[0])
 
     def test_new_daily_items_are_looked_up_one_by_one_and_added(self):
         d = data_for(self.c)
