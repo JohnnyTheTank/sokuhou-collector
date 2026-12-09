@@ -4734,7 +4734,7 @@
       "short": "茨城県高校入試",
       "field": "高校入試",
       "edition": "2027年度",
-      "checkedAt": "2026-11-13",
+      "checkedAt": "2026-12-10",
       "sourceUrl": "https://kyoiku.pref.ibaraki.jp/wp-content/uploads/2026/07/0ae3e713cc8908e529029ebcfe087190.pdf",
       "sourceTitle": "令和9年度 茨城県公立高等学校入学者選抜 公式日程",
       "sourceStatus": "verified",
@@ -9438,7 +9438,7 @@
       "label": "志願者情報入力 締切",
       "exam": "koko-ibaraki",
       "sourceId": "catalog-koko-ibaraki",
-      "checkedAt": "2026-11-13",
+      "checkedAt": "2026-12-10",
       "note": "受付は1月6日の9時からで、締切日の1月27日は終日受け付けます。入学者選抜手数料の電子納付も、この期間に行います。"
     },
     {
@@ -9449,7 +9449,7 @@
       "note": "必着。受付日は2月4日・5日・8日です。",
       "exam": "koko-ibaraki",
       "sourceId": "catalog-koko-ibaraki",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-10"
     },
     {
       "id": "koko-ibaraki-2",
@@ -9460,7 +9460,7 @@
       "note": "受付日は2月5日・8日・9日です。",
       "exam": "koko-ibaraki",
       "sourceId": "catalog-koko-ibaraki",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-10"
     },
     {
       "id": "koko-ibaraki-4",
@@ -9469,7 +9469,7 @@
       "label": "学力検査",
       "exam": "koko-ibaraki",
       "sourceId": "catalog-koko-ibaraki",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-10"
     },
     {
       "id": "koko-ibaraki-5",
@@ -9478,7 +9478,7 @@
       "label": "特色選抜・共通選抜実技等",
       "exam": "koko-ibaraki",
       "sourceId": "catalog-koko-ibaraki",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-10"
     },
     {
       "id": "koko-ibaraki-6",
@@ -9487,7 +9487,7 @@
       "label": "追検査（学力）",
       "exam": "koko-ibaraki",
       "sourceId": "catalog-koko-ibaraki",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-10"
     },
     {
       "id": "koko-ibaraki-7",
@@ -9496,7 +9496,7 @@
       "label": "追検査（実技等）",
       "exam": "koko-ibaraki",
       "sourceId": "catalog-koko-ibaraki",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-10"
     },
     {
       "id": "koko-ibaraki-8",
@@ -9506,7 +9506,7 @@
       "time": "09:00",
       "exam": "koko-ibaraki",
       "sourceId": "catalog-koko-ibaraki",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-10"
     },
     {
       "id": "koko-tochigi-1",
