@@ -554,6 +554,8 @@ EXTRA_CONFIRMED += [
       note="新品の購入が対象です。"),
     C("c-dyson-oosouji", "dyson", "ダイソン 年末大掃除キャンペーン(終了日)", "2026-12-14", "2026-12-14", f"{jpd('2026-12-14')}の10時まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-10",
       note="公式通販の企画です。"),
+    C("c-abcmart-clearance", "abcmart", "ABC-MART MEGA CLEARANCE SALE(終了日)", "2026-12-28", "2026-12-28", f"{jpd('2026-12-28')}の9時59分まで(開始日は確認していません)", "", src=SRC_PAGE, checked="2026-12-10",
+      note="公式通販の企画です。"),
 ]
 
 EXPECTED = [
