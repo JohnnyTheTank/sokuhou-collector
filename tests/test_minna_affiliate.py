@@ -98,7 +98,7 @@ class AffiliateTest(unittest.TestCase):
             self.assertEqual(html.count('<aside class="pr-box">'), 1, slug)
             self.assertNotIn("amazon.co.jp", html, slug)
             # the partner (A8) box is on nenga-tsukurikata only (tests/test_minna_partners.py); every other page shows none
-            self.assertEqual(html.count('<aside class="pr-box pr-partner">'), 1 if slug in ("nenga-tsukurikata", "mochu-hagaki", "nenmatsu-junbi-calendar", "nenga-2027-schedule", "kantyu-mimai") else 0, slug)
+            self.assertEqual(html.count('<aside class="pr-box pr-partner">'), 1 if slug in ("nenga-tsukurikata", "mochu-hagaki", "nenmatsu-junbi-calendar", "nenga-2027-schedule", "kantyu-mimai", "nenga-illust-erabikata") else 0, slug)
 
     def test_the_printable_set_and_its_pictures_carry_one_rakuten_box(self):
         items, series = build.load_data()
