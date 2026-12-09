@@ -122,6 +122,12 @@ class PagesTest(unittest.TestCase):
     def read(self, rel):
         return (self.root / rel).read_text(encoding="utf-8")
 
+    def test_the_new_year_sheet_links_back_to_the_feature(self):
+        # the sheet is built before the feature, so its links to it were dropped (2026-12-09)
+        html = self.read("nenga/index.html")
+        for u in ("/shogatsu/", "/shogatsu/giri-jikka/", "/shogatsu/mochu-kanchu/", "/shogatsu/itsumade/"):
+            self.assertIn(f'href="{u}"', html)
+
     def paths(self):
         return ["shogatsu/index.html"] + [f"shogatsu/{a['slug']}/index.html" for a in DATA["articles"]]
 

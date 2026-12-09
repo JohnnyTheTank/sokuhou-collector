@@ -2360,7 +2360,7 @@ def render_site(c: dict, items: dict | None, cfg: dict, out: Path, release: bool
         pages[f"guide/{slug}/index.html"] = guide_page(d, cfg, preview, slug)
     for p in c["pairs"]:
         pages[f"gift/{ct.pair_key(p)}/index.html"] = pair_page(d, cfg, preview, p)
-    pages.update(seasonal.build_pages(d, cfg, preview, pages))                  # after the pages it links to: a link to a page this build does not have is left out
+    pages.update(seasonal.build_pages(d, cfg, preview, {**pages, **dict.fromkeys(shogatsu.paths())}))  # after the pages it links to: a link to a page this build does not have is left out
     pages.update(shogatsu.build_pages(d, cfg, preview, pages))                  # likewise: the New Year feature links to sheets and tables that may not be in a fixture build
     pages.update(legal_pages(
         SITE, cfg, preview,

@@ -294,6 +294,11 @@ def hub_page(d: dict, cfg: dict, preview: bool, data: dict, known: set[str] | No
                   og_image=f'/assets/shogatsu/{h["image"]["file"]}-og.webp', amazon_links=bool(cfg.get("amazon_tracking_id")))
 
 
+def paths() -> list[str]:
+    """The files build_pages will write: for the pages built before this feature that link to it."""
+    return ["shogatsu/index.html"] + [f"shogatsu/{a['slug']}/index.html" for a in load()["articles"]]
+
+
 def build_pages(d: dict, cfg: dict, preview: bool, known: dict | None = None) -> dict[str, str]:
     data = load()
     bad = problems(data)
