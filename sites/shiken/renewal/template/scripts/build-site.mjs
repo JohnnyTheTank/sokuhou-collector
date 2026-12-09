@@ -18,6 +18,7 @@ import {loadRegistry,digest,generated,today as jstToday} from './schedule-core.m
 import {redirects,loadLegacy,legacyMain,siteWideMain,siteWide,config,SITE_NAME} from './legacy-pages.mjs';
 import {fillTsuikensa} from './tsuikensa.mjs';
 import {apacheConfig} from './apache-config.mjs';
+import {loadShikaku,shikakuMain,hubMain,homeSection,HUB} from './shikaku-pages.mjs';
 import {listedEdition} from '../dist/current-round.js';
 
 const run=promisify(execFile);
@@ -26,7 +27,7 @@ export const origin='https://shiken-nittei.com';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function listFiles(dir,prefix=''){const files=[];for(const entry of await readdir(dir,{withFileTypes:true})){const rel=prefix+entry.name;if(entry.isDirectory())files.push(...await listFiles(path.join(dir,entry.name),rel+'/'));else files.push(rel);}return files.sort();}
-async function sourceRevision(){const files={};for(const f of await listFiles(path.join(rootDir,'dist')))files['dist/'+f]=sha(await readFile(path.join(rootDir,'dist',f)));for(const f of await listFiles(path.join(rootDir,'legacy')))files['legacy/'+f]=sha(await readFile(path.join(rootDir,'legacy',f)));for(const f of ['scripts/build-site.mjs','scripts/render-pages.mjs','scripts/legacy-pages.mjs','scripts/tsuikensa.mjs','scripts/apache-config.mjs','package-lock.json'])files[f]=sha(await readFile(path.join(rootDir,f)));return digest(files);}
+async function sourceRevision(){const files={};for(const f of await listFiles(path.join(rootDir,'dist')))files['dist/'+f]=sha(await readFile(path.join(rootDir,'dist',f)));for(const f of await listFiles(path.join(rootDir,'legacy')))files['legacy/'+f]=sha(await readFile(path.join(rootDir,'legacy',f)));for(const f of await listFiles(path.join(rootDir,'shikaku')).catch(()=>[]))files['shikaku/'+f]=sha(await readFile(path.join(rootDir,'shikaku',f)));for(const f of ['scripts/shikaku-pages.mjs','scripts/build-site.mjs','scripts/render-pages.mjs','scripts/legacy-pages.mjs','scripts/tsuikensa.mjs','scripts/apache-config.mjs','package-lock.json'])files[f]=sha(await readFile(path.join(rootDir,f)));return digest(files);}
 
 // exam id -> the newest 4 indexable articles whose "ids:" related list names it
 export function articlesByExam(legacy,pageConfig){
@@ -58,17 +59,23 @@ export async function buildSite(out){
  const keepIndexed=new Set(JSON.parse(await readFile(new URL('schedule/search-keep.json',root),'utf8')).ids);
  // ---- pages that are not made by the browser templates: the old articles and the site-wide pages -----------------------------
  const crumbsOf={};
- const wrap=(main,{pathname,title,description,noindex,h1,kind})=>{
+ const wrap=(main,{pathname,title,description,noindex,h1,kind,published,modified})=>{
   const doc=parseHTML(shell.toString()).document;
   doc.querySelector('main').innerHTML=main.html;
   doc.querySelector('script[src]').setAttribute('src',prefix+'/legacy.js');
   doc.querySelector('.skip-link').setAttribute('href','#legacy-title');doc.querySelector('.skip-link').textContent='本文へ進む';
   crumbsOf[pathname]=main.crumbs;
-  pages.push({pathname,html:doc.toString(),title:title+'｜'+SITE_NAME,description,noindex,kind,h1});
+  pages.push({pathname,html:doc.toString(),title:title+'｜'+SITE_NAME,description,noindex,kind,h1,published,modified});
  };
  for(const [slug,data] of Object.entries(legacy)){
   const main=legacyMain({slug,data,registry,today,prefix,legacy});
   wrap(main,{pathname:`/${slug}/`,title:data.title,description:data.description,noindex:config[slug].noindex,kind:data.kind,h1:data.h1});
+ }
+ // one deep page per qualification (shikaku/<slug>.json) and their list
+ const shikaku=await loadShikaku(root);
+ if(Object.keys(shikaku).length){
+  wrap(hubMain({all:shikaku,prefix}),{pathname:'/shikaku/',title:HUB.title,description:HUB.description,h1:HUB.h1});
+  for(const d of Object.values(shikaku))wrap(shikakuMain({d,all:shikaku,registry,legacy,prefix}),{pathname:`/shikaku/${d.slug}/`,title:d.title,description:d.description,kind:'article',h1:d.h1,published:d.published,modified:d.checked});
  }
  for(const key of ['about','contact','privacy','thanks']){const p=siteWide[key];wrap(siteWideMain(key,prefix),{pathname:key==='thanks'?'/contact/thanks.html':`/${key}/`,title:p.title,description:p.description,noindex:p.noindex});}
  // ---- every page: title, description, robots, canonical, social tags, structured data ----------------------------------------
@@ -85,13 +92,16 @@ export async function buildSite(out){
   const crumbs=crumbsOf[p.pathname]||autoCrumbs(p.pathname,registry,document);
   const ld=[{'@context':'https://schema.org','@type':'WebPage',url:canonical,name:title,description:p.description,inLanguage:'ja',isPartOf:{'@type':'WebSite',name:SITE_NAME,url:origin+'/'}}];
   if(crumbs&&crumbs.length>1)ld.push({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:origin+c.url}))});
-  if((p.kind==='article'||p.kind==='analysis')&&p.h1)ld.push({'@context':'https://schema.org','@type':'Article',headline:p.h1,description:p.description,mainEntityOfPage:canonical,inLanguage:'ja',dateModified:today,author:{'@type':'Organization',name:SITE_NAME},publisher:{'@type':'Organization',name:SITE_NAME}});
+  if((p.kind==='article'||p.kind==='analysis')&&p.h1)ld.push({'@context':'https://schema.org','@type':'Article',headline:p.h1,description:p.description,mainEntityOfPage:canonical,inLanguage:'ja',...(p.published?{datePublished:p.published}:{}),dateModified:p.modified||today,author:{'@type':'Organization',name:SITE_NAME},publisher:{'@type':'Organization',name:SITE_NAME}});
   const qa=[...document.querySelectorAll('.faq-static details, .ed-faq details')].map(d=>[d.querySelector('summary')?.textContent.trim(),d.querySelector('p')?.textContent.trim()]).filter(([q,a])=>q&&a);
   if(qa.length>=2)ld.push({'@context':'https://schema.org','@type':'FAQPage',mainEntity:qa.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
   document.head.insertAdjacentHTML('beforeend',`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="${SITE_NAME}"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="${canonical}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(p.description)}"><meta property="og:image" content="${origin+prefix}/assets/hero-wide-v2.webp"><meta name="twitter:card" content="summary_large_image">${ld.map(x=>`<script type="application/ld+json">${JSON.stringify(x).replaceAll('<','\\u003c')}</script>`).join('')}`);
   if(p.pathname==='/')document.querySelector('#catalog-section, #catalog-cards')?.insertAdjacentHTML('afterend','<p class="small-note"><a href="/schedule/">掲載しているすべての試験・実施回を見る ›</a></p>');
   if(p.pathname==='/'){const recent=Object.entries(legacy).filter(([,d])=>d.published&&d.kind==='article'&&!config[d.slug||'']?.noindex).sort((x,y)=>y[1].published.localeCompare(x[1].published)||x[0].localeCompare(y[0])).slice(0,6);
    if(recent.length)document.querySelector('#catalog-section')?.insertAdjacentHTML('beforebegin',`<section id="new-articles" class="catalog-section" aria-labelledby="new-articles-heading"><div class="section-heading"><h2 id="new-articles-heading">新しい特集</h2><a class="text-link" href="/yomimono/">特集の一覧 ›</a></div><div class="catalog-cards">${recent.map(([slug,d])=>`<a href="/${slug}/"><span>${escape(d.published.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日'))}</span><strong>${escape(d.h1)}</strong><b>›</b></a>`).join('')}</div></section>`);}
+  if(p.pathname==='/')document.querySelector('#catalog-section')?.insertAdjacentHTML('beforebegin',homeSection(shikaku));
+  // the lists a reader starts from also lead to the qualification pages
+  if(Object.keys(shikaku).length&&['/schedule/','/yomimono/'].includes(p.pathname))document.querySelector('main article')?.insertAdjacentHTML('beforeend','<section class="ed-section"><h2>資格ごとのくわしい案内</h2><p><a href="/shikaku/">資格の一覧から、日程・費用・仕事への生かし方を読む</a></p></section>');
   const shells={};for(const sid of ['home-page','guide-page','exam-page']){const element=document.getElementById(sid);if(element?.hasAttribute('hidden')&&element.innerHTML){shells[sid]=element.innerHTML;element.innerHTML='';}}
   if(Object.keys(shells).length){const script=document.createElement('script');script.type='application/json';script.id='page-shells';script.textContent=JSON.stringify(shells).replaceAll('<','\\u003c');document.body.appendChild(script);}
   const file=path.join(out,p.pathname.endsWith('.html')?p.pathname.slice(1):path.join(p.pathname.slice(1),'index.html'));

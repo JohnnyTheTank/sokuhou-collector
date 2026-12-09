@@ -3,7 +3,7 @@
 // Amazon: search page with the tag (the tracking ID is public, it sits in every affiliate URL).  A8: the text ads as the codes given.
 // Rules (sokuhou-sites/docs/AFFILIATE_RULES.md, the CLAUDE.md of the 副業 folder): "PR" is shown, rel="nofollow sponsored noopener" target="_blank", the link text is words (never a URL),
 // the Rakuten part and the Amazon part are separate paragraphs.
-import {RAKUTEN_LINKS} from './rakuten-codes.js';
+import {RAKUTEN_LINKS,RAKUTEN_TRAVEL} from './rakuten-codes.js';
 // 2026-12-01(オーナー指示「発行のままに戻す」): A8 の広告は、広告リンク作成画面(試験日程カレンダーの掲載サイト)で取り直したコードを、そのまま出す。
 // 足さない・引かない(rel・target・文言も)。変えるときは画面で取り直して data/ad_code_hashes.json にも登録する(sokuhou/adcodes.py)。
 export const A8={
@@ -25,6 +25,8 @@ export const A8={
 <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGJFT+ZQ78Y+2GHA+60H7M" alt="">`,
  'ito-komuin':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFT+ZQ78Y+2GHA+5ZEMQ" rel="nofollow">『公務員試験』対策なら法律資格・公務員試験専門の受験指導校・伊藤塾！</a>
 <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGJFT+ZQ78Y+2GHA+5ZEMQ" alt="">`,
+ 'ws-job':`<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AFOPO2+5WA8+5YRHE" rel="nofollow">【ワークスタッフナビ】</a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BEL1J+AFOPO2+5WA8+5YRHE" alt="">`,
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const rakutenLink=word=>{const a=RAKUTEN_LINKS[word];if(!a)throw new Error('no issued Rakuten code for: '+word);return a;};
@@ -68,6 +70,10 @@ const AMAZON_LINKS={
  '秘書検定 テキスト':'https://www.amazon.co.jp/s?k=%E7%A7%98%E6%9B%B8%E6%A4%9C%E5%AE%9A%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  '衛生管理者 テキスト':'https://www.amazon.co.jp/s?k=%E8%A1%9B%E7%94%9F%E7%AE%A1%E7%90%86%E8%80%85%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  '危険物取扱者 乙4 テキスト':'https://www.amazon.co.jp/s?k=%E5%8D%B1%E9%99%BA%E7%89%A9%E5%8F%96%E6%89%B1%E8%80%85%20%E4%B9%994%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '不動産鑑定士 テキスト':'https://www.amazon.co.jp/s?k=%E4%B8%8D%E5%8B%95%E7%94%A3%E9%91%91%E5%AE%9A%E5%A3%AB%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '調理師試験 テキスト':'https://www.amazon.co.jp/s?k=%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '日本語教員試験 テキスト':'https://www.amazon.co.jp/s?k=%E6%97%A5%E6%9C%AC%E8%AA%9E%E6%95%99%E5%93%A1%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ 'ドローン 国家資格 テキスト':'https://www.amazon.co.jp/s?k=%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%20%E5%9B%BD%E5%AE%B6%E8%B3%87%E6%A0%BC%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  '資格試験 テキスト':'https://www.amazon.co.jp/s?k=%E8%B3%87%E6%A0%BC%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22'
 };
 export const amazonUrl=word=>{const a=AMAZON_LINKS[word];if(!a)throw new Error('no Amazon address for: '+word);return a;};
@@ -108,6 +114,11 @@ export const GROUPS={
  hisho:{name:'秘書検定',word:'資格試験 テキスト',amazon:'秘書検定 テキスト'},
  eisei:{name:'衛生管理者',word:'資格試験 テキスト',amazon:'衛生管理者 テキスト'},
  kikenbutsu:{name:'危険物乙4',word:'資格試験 テキスト',amazon:'危険物取扱者 乙4 テキスト'},
+ // the qualification pages (/shikaku/, 2026-12-09)
+ kantei:{name:'不動産鑑定士',word:'資格試験 テキスト',amazon:'不動産鑑定士 テキスト',agaroot:'ag-sogo'},
+ chourishi:{name:'調理師試験',word:'資格試験 テキスト',amazon:'調理師試験 テキスト'},
+ nihongo:{name:'日本語教員試験',word:'資格試験 テキスト',amazon:'日本語教員試験 テキスト'},
+ drone:{name:'ドローンの国家資格',word:'資格試験 テキスト',amazon:'ドローン 国家資格 テキスト'},
  // supplies for the day of the welfare national exams (the admission-ticket page)
  shakaigoods:{name:'社会福祉士国家試験',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はHBを選びます。時計は、通信や辞書などの機能がないものにしましょう。'},
  // supplies for the day of the public high school exams (the belongings page, 2026-12-09)
@@ -141,4 +152,13 @@ export function affiliateSection(group,idPrefix='pr'){
  const ito=g.ito?`<p>講座を比べたい方は、${ITO_TEXT[g.ito]}も選べます。法律資格と公務員試験を中心にしたスクールです。内容や料金は、申し込む前に運営会社のページで確かめておきましょう。</p><p>${A8[g.ito]}</p>`:'';
  const courses=course+agaroot+ito;
  return `<section class="ed-pr" aria-labelledby="${idPrefix}-title"><div class="ed-section-title"><div><span class="ed-kicker">PR・広告</span><h2 id="${idPrefix}-title">【PR】${g.goods?g.goods:esc(g.name)+'の'+(courses?'勉強を始めるなら':'参考書・問題集を探すなら')}</h2></div></div><p class="small-note">この項目には、広告（PR）が含まれます。リンク先の販売ページで購入されると、当サイトに紹介料が入ることがあります。</p><p class="small-note amazon-notice">Amazonのアソシエイトとして、資格・試験への道は適格販売により収入を得ています。</p>${courses}${courses?'<h3>参考書・問題集を探すなら</h3>':''}${g.note?`<p>${g.note}</p>`:''}<p>楽天市場でも探せます。${rakutenLink(g.word)}</p><p>Amazonでも、<a href="${amazonUrl(g.amazon||g.word)}" ${REL}>「${esc(g.amazon||g.word)}」を探す</a>ことができます。</p>${g.also?`<p>楽天市場では、あわせて必要な物も探せます。${rakutenLink(g.also)}</p><p>Amazonでも、<a href="${amazonUrl(g.also)}" ${REL}>「${esc(g.also)}」を探す</a>こともできます。</p>`:''}</section>`;
+}
+// the qualification pages: a lodging search for exams held in few cities, and a job search for people who look at their way of working.
+// `lead` is the page's own sentence; the links are the issued codes, unchanged.
+const prHead=(id,title)=>`<section class="ed-pr" aria-labelledby="${id}-title"><div class="ed-section-title"><div><span class="ed-kicker">PR・広告</span><h2 id="${id}-title">【PR】${title}</h2></div></div>`;
+export function travelSection(opt,idPrefix='travel'){
+ return `${prHead(idPrefix,'試験会場の近くで泊まるなら')}<p>${esc(opt.lead)}</p><p>${RAKUTEN_TRAVEL}</p><p class="small-note">試験の日は宿が混むことがあります。キャンセルできる期限を見てから予約してください。</p></section>`;
+}
+export function jobSection(opt,idPrefix='job'){
+ return `${prHead(idPrefix,'働き方や次の仕事を探すなら')}<p>${esc(opt.lead)}</p><p>ワークスタッフナビは、製造・物流、事務、介護、ITなどの仕事を扱う派遣・転職の求人サイトです。扱っている職種と勤務地は、登録や応募の前に確かめておきましょう。</p><p>${A8['ws-job']}</p></section>`;
 }

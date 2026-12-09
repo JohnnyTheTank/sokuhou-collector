@@ -21,6 +21,8 @@ OUT = DIST / "rakuten-codes.js"
 
 # words whose code the screen issued for the address with "+" between the words (the form the desk typed), not the %20 form
 PLUS = {"応用情報技術者 参考書", "数学検定 問題集"}
+# the lodging search of the qualification pages (the code of the Rakuten Travel top page already on record)
+TRAVEL = ("https://travel.rakuten.co.jp/", "楽天トラベルで試験会場の近くの宿を探す")
 
 
 def link(word: str) -> str:
@@ -44,7 +46,8 @@ def quoted(text: str) -> str:
 def module() -> str:
     rows = ",\n".join(f" {quoted(w)}:{quoted(link(w))}" for w in words())
     return ("// Made by sites/shiken/tools/rakuten_codes.py from data/rakuten_link_codes.json: the codes as the Rakuten Affiliate screen issued them.  Never edit by hand.\n"
-            f"export const RAKUTEN_LINKS={{\n{rows}\n}};\n")
+            f"export const RAKUTEN_LINKS={{\n{rows}\n}};\n"
+            f"export const RAKUTEN_TRAVEL={quoted(rakutenlinks.anchor(*TRAVEL))};\n")
 
 
 if __name__ == "__main__":
