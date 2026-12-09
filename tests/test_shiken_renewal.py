@@ -7,6 +7,7 @@ the contact form and the visit counter.  Each check has a case that must fail (a
 from __future__ import annotations
 
 import importlib.util
+import shutil
 import subprocess
 import datetime
 import json
@@ -14,6 +15,7 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 from sokuhou import adcodes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +44,20 @@ AFF = load(ROOT / "tests" / "test_trend_affiliate.py", "trend_aff_r")
 
 def read_pages(out: Path) -> dict[str, str]:
     return {p.relative_to(out).as_posix(): p.read_text(encoding="utf-8") for p in out.rglob("*.html")}
+
+
+def build_on(out: Path, day: str) -> None:
+    """The site as built on a fixed past day.  The build refuses data checked after its day, and the daily check moves those days on,
+    so a copy of the template with every later check day set back to `day` is built (2026-12-10: a check day of 12/10 broke the TOEIC tests)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "template"
+        shutil.copytree(TEMPLATE, copy)
+        for f in (copy / "schedule" / "registry.json", copy / "dist" / "schedule-records.js"):
+            text = f.read_bytes().decode("utf-8")
+            text = re.sub(r'("checkedAt": ?")(20\d\d-\d\d-\d\d)', lambda m: m.group(1) + min(m.group(2), day), text)
+            f.write_bytes(text.encode("utf-8"))
+        with mock.patch.object(BUILD, "TEMPLATE", copy):
+            BUILD.make_site(out, day)
 
 
 def text_of(html: str) -> str:
@@ -390,11 +406,10 @@ class Renewal(unittest.TestCase):
         def toeic(day):
             with tempfile.TemporaryDirectory() as tmp:
                 out = Path(tmp) / "site"
-                BUILD.make_site(out, day)
+                build_on(out, day)
                 return (out / "exams" / "toeic" / "index.html").read_text(encoding="utf-8")
         head = lambda h: (re.search(r"<title>(.*?)</title>", h, re.S).group(1), re.search(r'<meta name="description" content="(.*?)"', h).group(1))
-        # the build refuses data checked after the day it is made for: use the newest check day while it is still before the 1/10 successor closes
-        h = toeic(max("2026-11-27", min(BASE_DAY, "2026-12-09")))
+        h = toeic("2026-12-09")      # the last day of applications for 1/24
         title, d = head(h)
         self.assertIn("2027年1月24日", title)
         self.assertNotIn("2027年1月10日", title + d)
@@ -417,8 +432,11 @@ class Renewal(unittest.TestCase):
             pat = (r'<a href="/exams/toeic/">[^<]*実施回[^<]*</a>', r'<a href="/exams/toeic/"><span>[^<]*</span>', r'<a href="/exams/toeic/">TOEIC[^<]*</a><span>[^<]*</span>',
                    r'<h3><a href="/exams/toeic/">[^<]*</a></h3><p class="catalog-edition">[^<]*</p>', r'<h3>TOEIC[^<]*公開テスト</h3><p>[^<]*</p>', r'data-compare="toeic"[^>]*><span>TOEIC<small>[^<]*</small>')
             return [m for p in pat for m in re.findall(p, html)]
+        with tempfile.TemporaryDirectory() as tmp:
+            build_on(Path(tmp) / "site", "2026-12-09")      # a fixed day: on later days the lists rightly name a later round
+            pages = read_pages(Path(tmp) / "site")
         for rel in ("index.html", "minkan/index.html", "schedule/index.html", "guides/decided/index.html", "guides/discover/index.html", "guides/compare/index.html"):
-            found = listed(self.pages[rel])
+            found = listed(pages[rel])
             self.assertTrue(found, rel)
             self.assertEqual([x for x in found if old in x], [], rel)
             self.assertTrue(any("2027年1月24日" in x for x in found), rel)
