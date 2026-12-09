@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-07T18:47:05+09:00",
+ "fetched_at": "2026-12-10T06:19:32+09:00",
  "rows": [
   {
    "daily": null,
@@ -1531,24 +1531,24 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-10",
-   "hourly": 1176,
+   "effective_date": "2026-12-10",
+   "hourly": 1238,
    "industry": "製鉄業、製鋼・製鋼圧延業、鋼材製造業",
    "pref": "福岡",
    "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-10",
-   "hourly": 1137,
+   "effective_date": "2026-12-10",
+   "hourly": 1195,
    "industry": "電子部品・デバイス・電子回路、電気機械器具、情報通信機械器具製造業",
    "pref": "福岡",
    "regional_applies": false
   },
   {
    "daily": null,
-   "effective_date": "2025-12-10",
-   "hourly": 1147,
+   "effective_date": "2026-12-10",
+   "hourly": 1205,
    "industry": "輸送用機械器具製造業",
    "pref": "福岡",
    "regional_applies": false
@@ -1563,8 +1563,8 @@
   },
   {
    "daily": null,
-   "effective_date": "2025-12-10",
-   "hourly": 1131,
+   "effective_date": "2026-12-10",
+   "hourly": 1185,
    "industry": "自動車(新車)小売業",
    "pref": "福岡",
    "regional_applies": false
