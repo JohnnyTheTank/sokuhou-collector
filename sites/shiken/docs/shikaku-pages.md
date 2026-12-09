@@ -20,7 +20,7 @@
 | faq | `[["質問","答え"], ...]` 3問以上(文字だけ) |
 | ads.study | 必須。`dist/affiliate.js` の GROUPS のキー(kantei / chourishi / nihongo / drone など) |
 | ads.travel | 会場が少ない試験だけ。`{"lead":"このページ向けの1文"}`。勉強ではなく venue の節の後に楽天トラベルが出る |
-| ads.job | 求人が合う資格だけ。`{"lead":"このページ向けの1文"}`。work の節の後に出る |
+| ads.job | 求人が合う資格だけ。`{"lead":"このページ向けの1文"}`。work の節の後に出る。求人の広告コードは登録待ちで、登録されるまで何も表示されない |
 | exams | 日程表にある試験の id(あれば) |
 | articles | 関係する特集の slug(あれば) |
 | relatedPages | ほかの専用ページの slug。片方に書けば両方からリンクされる |

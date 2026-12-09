@@ -25,8 +25,6 @@ export const A8={
 <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGJFT+ZQ78Y+2GHA+60H7M" alt="">`,
  'ito-komuin':`<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFT+ZQ78Y+2GHA+5ZEMQ" rel="nofollow">『公務員試験』対策なら法律資格・公務員試験専門の受験指導校・伊藤塾！</a>
 <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGJFT+ZQ78Y+2GHA+5ZEMQ" alt="">`,
- 'ws-job':`<a href="https://px.a8.net/svt/ejp?a8mat=4BEL1J+AFOPO2+5WA8+5YRHE" rel="nofollow">【ワークスタッフナビ】</a>
-<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BEL1J+AFOPO2+5WA8+5YRHE" alt="">`,
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const rakutenLink=word=>{const a=RAKUTEN_LINKS[word];if(!a)throw new Error('no issued Rakuten code for: '+word);return a;};
@@ -160,5 +158,7 @@ export function travelSection(opt,idPrefix='travel'){
  return `${prHead(idPrefix,'試験会場の近くで泊まるなら')}<p>${esc(opt.lead)}</p><p>${RAKUTEN_TRAVEL}</p><p class="small-note">試験の日は宿が混むことがあります。キャンセルできる期限を見てから予約してください。</p></section>`;
 }
 export function jobSection(opt,idPrefix='job'){
+ // nothing is shown until the owner has registered the issued code (A8['ws-job'])
+ if(!A8['ws-job'])return '';
  return `${prHead(idPrefix,'働き方や次の仕事を探すなら')}<p>${esc(opt.lead)}</p><p>ワークスタッフナビは、製造・物流、事務、介護、ITなどの仕事を扱う派遣・転職の求人サイトです。扱っている職種と勤務地は、登録や応募の前に確かめておきましょう。</p><p>${A8['ws-job']}</p></section>`;
 }

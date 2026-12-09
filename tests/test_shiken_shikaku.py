@@ -115,9 +115,11 @@ class Shikaku(unittest.TestCase):
             self.assertEqual(rakutenlinks.problems(h), [], slug)
             self.assertIn("tag=amazonmacs-22", h, slug)
             self.assertEqual("楽天トラベルで試験会場の近くの宿を探す" in h, "travel" in d["ads"], slug)
-            self.assertEqual("px.a8.net/svt/ejp?a8mat=4BEL1J+AFOPO2" in h, "job" in d["ads"], slug)
-        # negative case: a job ad with its code changed is refused
-        self.assertTrue(adcodes.problems(self.page("alpha").replace("4BEL1J+AFOPO2+5WA8+5YRHE", "4BEL1J+AFOPO2+5WA8+XXXXX")))
+            # the job ad waits for the owner to register its code: until then neither its heading nor its link is shown
+            self.assertNotIn('id="job-', h, slug)
+        # negative case: an A8 link that is not in the ledger is refused
+        fake = '<a href="https://px.a8.net/svt/ejp?a8mat=' + "NOTREGISTERED" + '" rel="nofollow">x</a>'
+        self.assertTrue(adcodes.problems(self.page("alpha") + fake))
 
     def test_a_file_that_lacks_a_section_is_refused(self):
         bad = dict(SAMPLES["alpha"])
