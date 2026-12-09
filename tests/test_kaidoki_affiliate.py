@@ -48,6 +48,11 @@ class ProductLinkTest(unittest.TestCase):
         self.assertEqual(wrong_links('["タカキュー", "https://www.takaq.co.jp/"]'), ["www.takaq.co.jp"])
 
 
+def ad_dropped(it):
+    """A row whose only ad leads to a page that says the sale is over (AFF.ENDED_LANDING): it is shown without an ad."""
+    return it["mall"] in AFF.ASP and AFF.ASP_BY_ID.get(it["id"].split("@")[0], AFF.ASP[it["mall"]][1]) in AFF.ENDED_LANDING
+
+
 class CoverageTest(unittest.TestCase):
     items = S.all_items()
 
@@ -60,10 +65,17 @@ class CoverageTest(unittest.TestCase):
     def test_every_entry_of_a_linked_shop_has_a_link_and_the_others_have_none(self):
         for it in self.items:
             links = AFF.links_for(it)
-            if it["mall"] in LINKED:
+            if it["mall"] in LINKED and not ad_dropped(it):
                 self.assertTrue(links, it["id"])
             else:
                 self.assertEqual(links, [], it["id"])
+
+    def test_an_ad_that_lands_on_an_ended_sale_is_not_printed(self):
+        dropped = [i for i in self.items if ad_dropped(i)]
+        self.assertIn("c-expedia-bf", [i["id"] for i in dropped])
+        self.assertNotIn("c-expedia-nenmatsu", [i["id"] for i in dropped])
+        for it in dropped:
+            self.assertNotIn(AFF.VC_PID["expedia"], S.item_li(it), it["id"])
 
     def test_the_rendered_entry_carries_every_link(self):
         self.assertEqual(uncovered(self.items), [])
@@ -75,7 +87,7 @@ class CoverageTest(unittest.TestCase):
         saved = AFF.STORES["nitori"]
         AFF.STORES["nitori"] = []
         try:
-            self.assertEqual([i["id"] for i in self.items if i["mall"] in LINKED and not AFF.links_for(i)], [i["id"] for i in self.items if i["mall"] == "nitori"])
+            self.assertEqual([i["id"] for i in self.items if i["mall"] in LINKED and not ad_dropped(i) and not AFF.links_for(i)], [i["id"] for i in self.items if i["mall"] == "nitori"])
         finally:
             AFF.STORES["nitori"] = saved
 

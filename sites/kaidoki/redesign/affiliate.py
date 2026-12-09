@@ -80,6 +80,7 @@ STORES = {
 ASP = {"minisforum": ("vctext", "minisforum", ""), "muumuu": ("a8", "muumuu", ""), "dhc": ("vc", "dhc", "https://www.dhc.co.jp/goods/campaign.jsp"), "xdomain": ("a8", "xdomain", ""), "xserver": ("a8", "xserver", ""), "stardomain": ("a8", "stardomain", ""), "nta": ("vc", "nta", "https://www.nta.co.jp/cpn/campaign/black-friday/"),
        "jalan": ("vc", "jalan", "https://www.jalan.net/theme/jalancouponfes/"),      # じゃらんnet (VC programme 2021810, approved for this site 2026-11-20); MyLink code read from the VC tool 2026-11-20; only the programme's own domain
        "expedia": ("vctext", "expedia", ""), "his": ("vc", "his", "https://www.his-j.com/"), "colorfulbox": ("a8", "colorfulbox", ""), "lenovo": ("vctext", "lenovo", ""), "orbis": ("vctext", "orbis", "")}      # expedia: a VC free-text ad (material 2927839, its landing page is the Black Friday page), code read from the VC tool 2026-11-17      # stardomain: approved at A8 (code read from the A8 tool 2026-11-15)
+ENDED_LANDING = {"expedia"}          # material 2927839 lands on the Black Friday page, which read "終了しました" on 2026-12-10; no other issued ad of the programme fits these rows
 ASP_BY_ID = {"c-xs-init": "xbiz", "c-expedia-nenmatsu": "expedia_nenmatsu"}                                  # エックスサーバー Business = the XServerビジネス programme
 ASP_NAME = {"minisforum": "MINISFORUM", "expedia_nenmatsu": "エクスペディア", "his": "HIS", "colorfulbox": "ColorfulBox", "orbis": "オルビス", "happy": "家電レンタルみんなのHappy", "lenovo": "Lenovo公式オンラインストア", "expedia": "エクスペディア", "jalan": "じゃらんnet", "nta": "日本旅行", "dhc": "DHC", "xdomain": "XServerドメイン", "xserver": "エックスサーバー", "xbiz": "XServerビジネス", "alpen": "スポーツデポ・アルペン", "oisix": "Oisix", "muumuu": "ムームードメイン", "mixhost": "mixhost", "lolipop": "ロリポップ！", "sakura": "さくらのレンタルサーバ", "stardomain": "スタードメイン", "onamae": "お名前.com", "nenga": "年賀状スクエア"}
 MALLS = ("rakuten", "amazon", "yahoo")
@@ -279,6 +280,8 @@ def links_for(it: dict) -> list[dict]:
     if mall in ASP:
         kind, key, url = ASP[mall]
         key = ASP_BY_ID.get(iid, key)
+        if key in ENDED_LANDING:                                             # the ad leads to a page that says its sale is over: the row stays, without an ad
+            return []
         name = ASP_NAME[key]
         if kind == "vc":
             return [_link("vc", vc_href(VC_PID[key], url), f"{name}のページを見る", key)]
