@@ -72,6 +72,9 @@ STORES = {
     "jbl": [("amazon_s", "JBL")],
     "wacoal": [("amazon_s", "ワコール")],
     "global": [("amazon_s", "GLOBAL 包丁")],
+    "yamaha": [("amazon_s", "ヤマハ")],
+    "aladdin": [("amazon_s", "アラジン トースター")],
+    "motorola": [("amazon_s", "motorola スマートフォン")],
 }
 # The shops of an ASP programme that is already ours (the programme's own landing page).
 ASP = {"minisforum": ("vctext", "minisforum", ""), "muumuu": ("a8", "muumuu", ""), "dhc": ("vc", "dhc", "https://www.dhc.co.jp/goods/campaign.jsp"), "xdomain": ("a8", "xdomain", ""), "xserver": ("a8", "xserver", ""), "stardomain": ("a8", "stardomain", ""), "nta": ("vc", "nta", "https://www.nta.co.jp/cpn/campaign/black-friday/"),
@@ -144,6 +147,9 @@ NO_LINK = {
     "microsoft": "2026-11-26にA8・バリューコマース・アクセストレードで検索(読むだけ)。Microsoft Storeの案件は見つからない",
     "samsung": "2026-11-26にA8・バリューコマース・アクセストレードで検索(読むだけ)。VCに案件(審査あり)があるが未提携(申請していない)。A8・ATは見つからない",
     "fmv": "2026-11-26にA8・バリューコマース・アクセストレードで検索(読むだけ)。A8にFMV Storeのプログラムがあるが未提携(申請していない)。VC・ATは見つからない",
+    "ark": "2026-12-10に提携の控え(A8_PROGRAMS.md・advertisers.json)を調べて該当なし。ASPの管理画面は未検索",
+    "rmobile": "2026-12-10に提携の控え(A8_PROGRAMS.md・advertisers.json)を調べて該当なし。ASPの管理画面は未検索",
+    "geo": "2026-12-10に提携の控え(A8_PROGRAMS.md・advertisers.json)を調べて該当なし。ASPの管理画面は未検索",
     "tfal": "2026-11-26にA8・バリューコマース・アクセストレードで検索(読むだけ)。提携済みはなく、案件は見つからない",
     "apita": "2026-11-27にアクセストレードで「アピタ」「ピアゴ」を検索して該当なし。A8の提携一覧に載っていない。バリューコマースは未確認",
     "seven": "2026-11-27にアクセストレードで「セブン」を検索して該当なし(出た8件は別の事業者)。A8の提携一覧に載っていない。バリューコマースは未確認",
