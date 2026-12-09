@@ -160,6 +160,7 @@ class MoneyinfoBuildTest(unittest.TestCase):
         self.assertEqual(len(external_links(planted)), 1)          # negative: a home-made Rakuten address is not accepted
 
     def test_the_household_diagnosis_is_linked_and_its_arithmetic_holds(self):
+        self.assertIn("hb.afl.rakuten.co.jp", (self.rel / "kakei-shindan.html").read_text(encoding="utf-8"))
         page = (self.rel / "kakei-shindan.html").read_text(encoding="utf-8")
         self.assertIn('id="shindan-form"', page)
         self.assertRegex(page, r'src="shindan\.js\?v=[0-9a-f]{12}"')
