@@ -94,3 +94,43 @@ def section(d: dict, r: dict, k) -> str:
         + faq_1000(r, k)
         + work_pages.jobs_block(f"{name}の最低賃金{base:,}円より高い時給の仕事を探すときの例です。")
     )
+
+
+def region_section(rname: str, members: list[dict], k) -> str:
+    """One table per region: each prefecture's next-year trial amount and the year the 1,500 yen line is reached ("関東 最低賃金 1500円 いつ").
+
+    Same calculation as the prefecture pages (`scenarios`), so the numbers on both pages agree.  Rows are in the order of the region's list; prefectures
+    with a too-short series are left out.
+    """
+    rows = []
+    for r in members:
+        sc = scenarios(r)
+        if sc is None:
+            continue
+        r2, a2 = sc["avg3_raise"]
+        if sc["to1500"]:
+            yrs, fy = sc["to1500"]
+            reach = f"{_fy_label(fy)}({yrs}年後)"
+        else:
+            reach = "すでに届いています" if sc["base"] >= 1500 else "-"
+        rows.append((r, sc, r2, a2, reach))
+    if len(rows) < 2:
+        return ""
+    nxt = _fy_label(rows[0][1]["fy"])
+    body = "".join(
+        f'<tr><td><a href="/{r["slug"]}/">{k.esc(r["name"])}</a></td><td>{sc["base"]:,}円</td><td>+{r2}円</td><td>{a2:,}円</td><td>{reach}</td></tr>'
+        for r, sc, r2, a2, reach in rows)
+    latest = max((x for x in rows if x[1]["to1500"]), key=lambda x: x[1]["to1500"][0], default=None)
+    earliest = min((x for x in rows if x[1]["to1500"]), key=lambda x: x[1]["to1500"][0], default=None)
+    lead = ""
+    if earliest and latest:
+        lead = (f"直近3年度の引上げ額の平均が続くと、1,500円に最初に届くのは{k.esc(earliest[0]['name'])}の{_fy_label(earliest[1]['to1500'][1])}、"
+                f"最後は{k.esc(latest[0]['name'])}の{_fy_label(latest[1]['to1500'][1])}です。")
+    return (
+        f"<h2>{k.esc(rname)}で最低賃金が1,500円に届くのはいつか(試算)</h2>"
+        f"<p>{lead}各都道府県の直近3年度の引上げ額の平均から計算した試算で、実際の額ではありません。県名から、それぞれの県の推移のページへ進めます。</p>"
+        f'<div class="tablewrap"><table><thead><tr><th>都道府県</th><th>現在の額</th><th>直近3年度の平均の引上げ額</th><th>{nxt}の試算</th><th>1,500円に届く年度</th></tr></thead>'
+        f"<tbody>{body}</tbody>"
+        "<tfoot><tr><td colspan=\"5\">過去の動きを延ばしただけの試算です。実際の額は、毎年夏に国の目安をふまえて、地方の審議会が決めます。</td></tr></tfoot>"
+        "</table></div>"
+    )

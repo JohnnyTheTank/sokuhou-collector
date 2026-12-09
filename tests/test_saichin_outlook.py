@@ -55,6 +55,38 @@ class OutlookTest(SiteFixture):
         self.assertEqual(sc["same_raise"], (10, 960))
         self.assertEqual(sc["to1500"], (55, 2080))   # (1500-950)/10 = 55 years after 2025
 
+    def test_region_pages_have_the_1500_table_with_recomputed_numbers(self):
+        raw = _raw()
+        series, _ = all_series(raw, history_old.load())
+        for slug, rname, shorts in build.REGIONS:
+            html = self.read(f"area/{slug}/index.html")
+            head = f"{rname}で最低賃金が1,500円に届くのはいつか(試算)</h2>"
+            self.assertIn(head, html, slug)
+            sect = html.split(head, 1)[1].split("<h2>", 1)[0]
+            self.assertIn("実際の額ではありません", sect)
+            trs = re.findall(r"<tbody>(.*?)</tbody>", sect, re.S)[0].split("</tr>")[:-1]
+            self.assertEqual(len(trs), len(shorts), slug)
+            by_name = {}
+            for tr in trs:
+                cells = [re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<td>(.*?)</td>", tr)]
+                by_name[cells[0]] = cells
+            self.assertEqual(set(by_name), {short + build.SUFFIX.get(short, "県") for short in shorts}, slug)
+            for short in shorts:
+                cells = by_name[short + build.SUFFIX.get(short, "県")]
+                raises, amounts, base = expected(series[short])
+                avg = round(sum(raises) / 3)
+                self.assertEqual(cells[1], f"{base:,}円", short)
+                self.assertEqual(cells[2], f"+{avg}円", short)
+                self.assertEqual(cells[3], f"{amounts[1]:,}円", short)
+                if base < 1500 and avg > 0:
+                    n = -(-(1500 - base) // avg)
+                    self.assertEqual(cells[4], f"令和{2026 + n - 2018}年度({n}年後)", short)
+
+    def test_region_section_is_empty_for_a_single_short_prefecture(self):
+        class K:
+            esc = staticmethod(lambda x: x)
+        self.assertEqual(outlook.region_section("x", [{"long": []}], K), "")
+
 
 if __name__ == "__main__":
     unittest.main()

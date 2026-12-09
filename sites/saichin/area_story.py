@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from datetime import date
 
+from sites.saichin import outlook
 from sites.saichin.adjacency import NEIGHBOURS
 from sites.saichin.long_history import yen_text
 from sites.saichin.places import PLACES
@@ -196,6 +197,7 @@ def story_block(d: dict, slug: str, rname: str, members: list[dict], k) -> str:
         if s:
             parts.append(f"<h3>{head}</h3>\n<p>{''.join(s)}</p>")
     parts.append(members_list(d, members, k))
+    parts.append(outlook.region_section(rname, members, k))
     parts.append(industry_block(d, rname, members, k))
     parts.append(region_table(d, k, slug))
     return "\n".join(parts) + "\n"
