@@ -22,6 +22,7 @@ TOKUSHU_SEEN = "2026-12-01"
 CHECKED_ON = {
     "2026-12-09": [
         "/nengajo/", "/nenmatsu-chosei/", "/furusato/deadline/", "/month/12/",
+        "/life/birth/", "/life/taishoku/",
     ],
     "2026-12-08": [
         "/life/taishoku/", "/life/birth/",
