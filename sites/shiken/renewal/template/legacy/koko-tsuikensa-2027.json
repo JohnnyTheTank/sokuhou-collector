@@ -26,7 +26,7 @@
   },
   {
    "h2": "よくある質問",
-   "html": "<div class=\"faq-static\"><details><summary>公立高校入試の追検査は、本検査の何日後にありますか?</summary><p>当サイトの日程表にある{{TK_N}}道県では、学力検査の最終日から{{TK_MIN}}〜{{TK_MAX}}日後で、5〜7日後が{{TK_N57}}道県です。県ごとの日付は、上の表で確認できます。</p></details><details><summary>追検査と合格発表が同じ日の県はありますか?</summary><p>岡山県と熊本県は、追検査の日と合格発表の日が同じです。</p></details><details><summary>追検査より前に合格発表がある県はありますか?</summary><p>石川県は、一般の合格発表が{{TK_ISHIKAWA_RESULT}}、追検査が{{TK_ISHIKAWA_MAKE}}です。兵庫県は、合否発表が{{TK_HYOGO_RESULT}}、追検査が{{TK_HYOGO_MAKE}}です。奈良県は、合格発表が{{TK_NARA_RESULT}}、追検査が{{TK_NARA_MAKE}}です。</p></details><details><summary>追検査がない県は、ありますか?</summary><p>当サイトの日程表に追検査の行がない県があります。ただ、日程表に行がないことと、追検査がないことは同じではありません。受験する県の募集要項で確認してください。</p></details></div>"
+   "html": "<div class=\"faq-static\"><details><summary>公立高校入試の追検査は、本検査の何日後にありますか?</summary><p>当サイトの日程表にある{{TK_N}}道県では、学力検査の最終日から{{TK_MIN}}〜{{TK_MAX}}日後で、5〜7日後が{{TK_N57}}道県です。県ごとの日付は、上の表で確認できます。</p></details><details><summary>追検査と合格発表が同じ日の県はありますか?</summary><p>岡山県と熊本県は、追検査の日と合格発表の日が同じです。</p></details><details><summary>追検査より前に合格発表がある県はありますか?</summary><p>石川県は、一般の合格発表が{{TK_ISHIKAWA_RESULT}}、追検査が{{TK_ISHIKAWA_MAKE}}です。兵庫県は、合否発表が{{TK_HYOGO_RESULT}}、追検査が{{TK_HYOGO_MAKE}}です。奈良県は、合格発表が{{TK_NARA_RESULT}}、追検査が{{TK_NARA_MAKE}}です。</p></details><details><summary>追検査がない県は、ありますか?</summary><p>当サイトの日程表に追検査の行がない県があります。ただ、日程表に行がないことと、追検査がないことは同じではありません。受験する県の募集要項で確認してください。</p></details></div><p>前日の準備には<a href=\"/koko-nyushi-mochimono-2027/\">高校入試の持ち物チェックリスト</a>も使えます。</p>"
   }
  ]
 }

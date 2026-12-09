@@ -110,6 +110,8 @@ export const GROUPS={
  kikenbutsu:{name:'危険物乙4',word:'資格試験 テキスト',amazon:'危険物取扱者 乙4 テキスト'},
  // supplies for the day of the welfare national exams (the admission-ticket page)
  shakaigoods:{name:'社会福祉士国家試験',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はHBを選びます。時計は、通信や辞書などの機能がないものにしましょう。'},
+ // supplies for the day of the public high school exams (the belongings page, 2026-12-09)
+ kokogoods:{name:'公立高校入試',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'鉛筆と時計を探すなら',note:'鉛筆はHBかBを選びます。時計は、計算や通信の機能がないものにしてください。茨城県は検査室に時計を持ち込めません。'},
  // supplies for the day of the common test (2026-11-28)
  kyotsugoods:{name:'共通テスト',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はH・F・HBで、和歌や格言の印刷がないものを選びます。時計は、時刻表示だけのものを選びましょう。'},
  // supplies for sending an application by post (the page about postmark rules)
