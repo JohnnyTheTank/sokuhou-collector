@@ -65,7 +65,7 @@ USES = {
     "icon": ["資料の目印や強調に", "チラシ・ポスターの飾りに", "SNS画像のワンポイントに", "ウェブサイトのボタンや見出しに"],
     "shimaenaga": ["LINEやSNSの返信に", "スライドのひとこと解説に", "ブログの吹き出しの横に", "動画のサムネイルに"],
 }
-GUIDE_BY_GENRE = {"eto": ["nenga-tsukurikata", "nenga-2027-schedule", "kantyu-mimai"], "season": ["christmas-card", "hoiku-otayori"], "school": ["hoiku-otayori", "nurie-insatsu"],
+GUIDE_BY_GENRE = {"eto": ["nenga-illust-erabikata", "nenga-tsukurikata", "nenga-2027-schedule", "kantyu-mimai"], "season": ["christmas-card", "hoiku-otayori"], "school": ["hoiku-otayori", "nurie-insatsu"],
                   "animals": ["line-reply-illust", "tomei-png"], "deco": ["tomei-png", "hoiku-otayori"], "icon": ["tomei-png"], "work": ["shoyo-license", "tomei-png"]}
 GUIDE_DEFAULT = ["tomei-png", "shoyo-license"]
 
