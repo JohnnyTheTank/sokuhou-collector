@@ -17,7 +17,6 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="release")
     a = ap.parse_args()
     release_build.build(Path(a.out).resolve(), None, review=not a.release, own_contact=a.release)
-    from sokuhou import widgetplace      # the Rakuten motion widgets (owner 2026-12-02): the wide and the tall one, in the common places
-    print(f"rakuten widgets: {widgetplace.add_to_folder(Path(a.out).resolve())} pages")
+    # no Rakuten motion widget on this site: the owner had it taken off on 2026-12-09 (tests/test_moneyinfo_no_widget.py)
     from sokuhou import adgate
     adgate.guard_folder(Path(a.out).resolve(), "moneyinfo")          # the affiliate-link gate, build stage (owner 2026-12-02)
