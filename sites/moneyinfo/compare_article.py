@@ -11,6 +11,34 @@ META = (
         "related": (("tools.html#annual", "年ごとの積立計画を作る"), ("basics-savings.html", "口座を分ける前に確認すること"),
                     ("case-deposit-types.html", "普通預金と定期預金の比べ方を読む")),
     },
+    {
+        "slug": "case-hobby-side-income", "file": "hobby-side-income.md", "hero": "hero-hobby-side-income",
+        "hero_alt": "キャンプ用品のそばで副業の時間を考える女性", "theme": "副業・収入", "household": "会社員", "tag": "計算・比較型", "checked": "2026-12-09",
+        "amount": "月5万円は時給1,200円で月約42時間", "condition": "税引き前で、時給を仮定した場合",
+        "related": (("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる"), ("case-side-job-tax-return.html", "副業の確定申告がいくらから必要か読む"),
+                    ("case-income-plus-1million.html", "年100万円を増やす組み立てを読む")),
+    },
+    {
+        "slug": "case-income-plus-1million", "file": "income-plus-1million.md", "hero": "hero-income-plus-1million",
+        "hero_alt": "白い封筒を分けて家計を確認する40代の夫婦", "theme": "貯蓄・資産", "household": "ご夫婦", "tag": "計算・比較型", "checked": "2026-12-09",
+        "amount": "3,000万円で税引後100万円は年約4.2%", "condition": "全額を課税口座で運用した仮定の場合",
+        "related": (("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる"), ("case-passive-income-500k.html", "月50万円の収入に必要な元本を読む"),
+                    ("case-hobby-side-income.html", "副業を働く時間で比べる記事を読む")),
+    },
+    {
+        "slug": "case-passive-income-500k", "file": "passive-income-500k.md", "hero": "hero-passive-income-500k",
+        "hero_alt": "自宅の机でお金の入門書を読む男性", "theme": "貯蓄・資産", "household": "会社員", "tag": "計算・比較型", "checked": "2026-12-09",
+        "amount": "手取り月50万円に約2億5,100万円", "condition": "年3%の利回りを仮定し、課税された場合",
+        "related": (("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる"), ("case-income-plus-1million.html", "年100万円を増やす組み立てを読む"),
+                    ("case-saving-accounts-comparison.html", "財形・預金・NISA・iDeCoの違いを読む")),
+    },
+    {
+        "slug": "case-side-job-tax-return", "file": "side-job-tax-return.md", "hero": "hero-side-job-tax-return",
+        "hero_alt": "副業の書類とノートを整理する女性会社員", "theme": "副業・収入", "household": "会社員", "tag": "計算・比較型", "checked": "2026-12-09",
+        "amount": "所得が年20万円を超えたら確定申告", "condition": "年末調整を受けた会社員で、給与が1か所の場合",
+        "related": (("case-hobby-side-income.html", "副業を働く時間で比べる記事を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる"),
+                    ("case-year-end-expenses.html", "個人事業主の年末の備品の入れ方を読む")),
+    },
 )
 
 

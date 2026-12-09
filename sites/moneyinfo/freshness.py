@@ -15,6 +15,7 @@ REVIEWS = {
     "travel-cost-average": (180, ("tourism",)),
     # the consultation type (consult/*.md): the sources are kept in the editors' notes, not in the repository
     "case-marriage-new-life": (180, ()), "case-university-living-cost": (180, ()), "case-car-household-budget": (180, ()), "case-saving-accounts-comparison": (90, ()), "case-first-living": (180, ()), "case-childbirth-leave": (180, ()), "case-parent-care": (180, ()), "case-deposit-types": (90, ()), "case-year-end-expenses": (40, ()),
+    "case-hobby-side-income": (90, ()), "case-income-plus-1million": (90, ()), "case-passive-income-500k": (90, ()), "case-side-job-tax-return": (40, ()),
 }
 
 if __name__ == "__main__":

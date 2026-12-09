@@ -195,3 +195,7 @@
 /* an advertisement box placed inside the card grid takes its own full row and may not widen the grid (it scrolls inside itself) */
 .case-index-grid>*{min-width:0}.case-index-grid>.rk-ad{grid-column:1/-1;width:100%;box-sizing:border-box}
 .event-layout{grid-template-columns:minmax(0,1fr)}.event-layout>*{min-width:0}.event-layout>.rk-ad{width:100%;box-sizing:border-box}
+.shindan-lead{text-align:center;font-weight:700;margin:0 0 22px}
+.shindan-worries{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.result-box dl{margin:0 0 18px}.result-box dt{font-size:13px;font-weight:500}.result-box dd{margin:0 0 12px;font-size:20px;font-weight:700}
+.result-box li{margin-bottom:8px}

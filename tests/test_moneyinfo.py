@@ -8,6 +8,7 @@ import importlib.util
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -40,12 +41,23 @@ AT_PREFIX = "https://h.accesstrade.net/sp/cc?rk="
 A8_PREFIX = "https://px.a8.net/svt/ejp?a8mat="
 
 
+def promises(text: str) -> list[str]:
+    """Wording that reads as a promised income or saving."""
+    return [w for w in ("必ず稼げ", "誰でも稼げ", "確実に増え", "必ずもうか", "元本保証で高", "全自動で稼") if w in text]
+
+
+def rakuten_issued() -> set[str]:
+    """The addresses of the Rakuten codes as the affiliate screen issued them: nothing else of Rakuten may be on a page."""
+    from sokuhou import rakutenlinks
+    return {re.search(r'href="([^"]+)"', tag).group(1) for tag, _ in rakutenlinks.load()["links"].values()}
+
+
 def external_links(folder: Path) -> list[str]:
     """Outside links that are not an approved advertisement of this site."""
     found = []
     for page in folder.rglob("*.html"):
         for href in re.findall(r'<a [^>]*href="(https?://[^"]+)"', page.read_text(encoding="utf-8")):
-            if not href.startswith(BASE) and not href.startswith((AD_PREFIX, AT_PREFIX, A8_PREFIX)):
+            if not href.startswith(BASE) and not href.startswith((AD_PREFIX, AT_PREFIX, A8_PREFIX)) and href not in rakuten_issued():
                 found.append(f"{page.name}: {href}")
     return found
 
@@ -131,11 +143,49 @@ class MoneyinfoBuildTest(unittest.TestCase):
             self.assertNotIn("JTB", text)                # the advertiser's condition: no JTB wording of our own
         self.assertIn("PR（広告）", (self.rel / "case-family-trip.html").read_text(encoding="utf-8"))
 
+    def test_the_money_worry_articles_have_their_ads_the_top_page_links_and_no_promise(self):
+        from sokuhou import rakutenlinks
+        home = (self.rel / "index.html").read_text(encoding="utf-8")
+        for slug, boxes in (("case-hobby-side-income", 2), ("case-income-plus-1million", 2), ("case-passive-income-500k", 2), ("case-side-job-tax-return", 2)):
+            page = (self.rel / f"{slug}.html").read_text(encoding="utf-8")
+            self.assertEqual(page.count("PR（広告）"), boxes, slug)
+            self.assertIn(f'href="{slug}.html"', home)
+            self.assertIn('href="kakei-shindan.html"', page)
+            self.assertEqual(promises(page), [], slug)
+            self.assertEqual(rakutenlinks.problems(page), [], slug)
+        self.assertTrue(promises("このやり方なら必ず稼げます"))          # negative: the check finds a planted promise
+        planted = self.tmp / "planted-rakuten"
+        planted.mkdir(exist_ok=True)
+        (planted / "x.html").write_text('<a href="https://hb.afl.rakuten.co.jp/hgc/self-made/?pc=x">本</a>', encoding="utf-8")
+        self.assertEqual(len(external_links(planted)), 1)          # negative: a home-made Rakuten address is not accepted
+
+    def test_the_household_diagnosis_is_linked_and_its_arithmetic_holds(self):
+        page = (self.rel / "kakei-shindan.html").read_text(encoding="utf-8")
+        self.assertIn('id="shindan-form"', page)
+        self.assertRegex(page, r'src="shindan\.js\?v=[0-9a-f]{12}"')
+        for name in ("index.html", "tools-category.html"):
+            self.assertIn('href="kakei-shindan.html"', (self.rel / name).read_text(encoding="utf-8"), name)
+        script = (self.rel / "shindan.js").read_text(encoding="utf-8")
+        for href in re.findall(r"\['([a-z0-9-]+\.html)", script):          # every page the result can point to exists
+            self.assertTrue((self.rel / href).exists(), href)
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not here")
+        module = (ROOT / "sites" / "moneyinfo" / "site" / "shindan.js").as_uri()
+        code = (f"import('{module}').then(m=>console.log(JSON.stringify([m.diagnose({{income:300000,fixed:150000,variable:100000,yearly:250000,savings:1000000,goal:50000}}),"
+                "m.diagnose({income:200000,fixed:150000,variable:80000,savings:0})])))")
+        first, second = json.loads(subprocess.run([node, "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual((first["spending"], first["left"], first["months"], first["gap"], first["yearlyGap"]), (270834, 29166, 3, 20834, 250008))
+        self.assertEqual(first["next"], ["reserve", "side", "tax"])
+        self.assertEqual((second["left"], second["months"], second["next"]), (-30000, 0, ["household", "reserve"]))
+
     def test_the_a8_and_accesstrade_ads_are_the_obtained_codes_as_they_are(self):
         from sokuhou import adcodes
         import case_articles
-        where = {"0100q8ny00p3as": "case-year-end-expenses", "4BGSTF+247PXE+4JGQ+BZ8OY": "case-year-end-expenses", "4BGSTF+201OOY+35XE+5YJRM": "case-year-end-expenses",
-                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost"), "0100q7ix00p3as": "case-first-living"}
+        soft = ("case-year-end-expenses", "case-hobby-side-income", "case-side-job-tax-return")
+        where = {"0100q8ny00p3as": "case-year-end-expenses", "4BGSTF+247PXE+4JGQ+BZ8OY": soft, "4BGSTF+201OOY+35XE+5YJRM": soft,
+                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost"),
+                 "0100q7ix00p3as": ("case-first-living", "case-income-plus-1million")}
         self.assertEqual(set(case_articles.ISSUED), set(where))
         for key, slug in where.items():
             for p in self.rel.rglob("*.html"):
@@ -165,7 +215,7 @@ class MoneyinfoBuildTest(unittest.TestCase):
         self.assertEqual(len(tags), 1)
         self.assertIn('rel="nofollow sponsored noopener"', tags[0])
         self.assertEqual(page.count("PR（広告）"), 3)
-        others = [p.name for p in self.rel.rglob("*.html") if p.name != "case-year-end-expenses.html" and "a8mat=" in p.read_text(encoding="utf-8")]
+        others = [p.name for p in self.rel.rglob("*.html") if p.name not in ("case-year-end-expenses.html", "case-hobby-side-income.html", "case-side-job-tax-return.html") and "a8mat=" in p.read_text(encoding="utf-8")]
         self.assertEqual(others, [])
 
     def test_the_outside_link_check_finds_a_planted_link(self):

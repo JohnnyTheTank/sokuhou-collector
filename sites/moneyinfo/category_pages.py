@@ -69,7 +69,7 @@ def tools_category():
     cards=''
     for key,title,desc,inputs,scene,box in specs:
         cards+=f'<section class="tool-directory-card" id="{key}">{art(box,"directory-tool-art")}<div><p class="eyebrow">{scene}</p><h2>{title}</h2><p>{desc}</p><h3>入力するもの</h3><ul>{"".join(f"<li>{x}</li>" for x in inputs)}</ul>{button("tools.html#"+key,"このツールを使う")}</div></section>'
-    return f'<main class="wrap hub-page" id="main">{crumb("便利ツール")}{hero("便利ツール","これからの予定を、<br>準備する金額へ。","目標額や期限が決まったら、ご自身の条件を入力して試算しましょう。",(634,1121,134,108),"article-pc")}<section class="hub-section tool-directory">{cards}</section><aside class="hub-endnote"><h2>計算の前に</h2><p>入力内容はブラウザー内で計算し、保存・送信しません。利息や給付を自動で見込むものではありません。計算条件と実際の支払日も確認しましょう。</p><a href="guide.html">お金の基本を読む ›</a></aside></main>'
+    return f'<main class="wrap hub-page" id="main">{crumb("便利ツール")}{hero("便利ツール","これからの予定を、<br>準備する金額へ。","目標額や期限が決まったら、ご自身の条件を入力して試算しましょう。",(634,1121,134,108),"article-pc")}<section class="hub-section tool-directory"><a class="hub-entry" href="kakei-shindan.html"><span class="entry-tag">まず全体を見る</span><h3>家計診断シミュレーション</h3><p>収入・支出・貯蓄を入れて、毎月の残りと増やしたい金額との差を調べます。</p><span class="entry-more">診断する <span aria-hidden="true">›</span></span></a>{cards}</section><aside class="hub-endnote"><h2>計算の前に</h2><p>入力内容はブラウザー内で計算し、保存・送信しません。利息や給付を自動で見込むものではありません。計算条件と実際の支払日も確認しましょう。</p><a href="guide.html">お金の基本を読む ›</a></aside></main>'
 
 def prepare(root):
     template=(root/'index.html').read_text(encoding='utf-8')
@@ -78,6 +78,10 @@ def prepare(root):
         html=re.sub(r'<title>.*?</title>',lambda _:f'<title>{title}｜暮らしのマネー情報</title>',html,count=1,flags=re.S)
         html=re.sub(r'<meta name="description" content="[^"]*">',lambda _:f'<meta name="description" content="{escape(description,quote=True)}">',html,count=1)
         (root/name).write_text(html,encoding='utf-8')
+    import shindan_page
+    write(shindan_page.SLUG+'.html',shindan_page.TITLE,shindan_page.DESCRIPTION,shindan_page.main_html())
+    page=root/(shindan_page.SLUG+'.html')
+    page.write_text(page.read_text(encoding='utf-8').replace('</head>','<script src="shindan.js" type="module"></script></head>',1),encoding='utf-8')
     write('guide.html','お金の基本｜勤務先制度・貯蓄・保障・家計から探す','勤務先制度、口座の条件、公的保障、毎月の家計を、テーマ別のガイドから調べる。',basics())
     write('cases.html','世帯と働き方から探すモデルケース','共働き、単身、子育て、介護、退職。暮らしの条件からお金の準備を考えるケースの一覧。',cases())
     write('tools-category.html','暮らしのお金を試算する便利ツール一覧','毎月の準備額、年ごとの積立計画、預金利息比較。目的に合った計算ツールを選べる一覧。',tools_category())

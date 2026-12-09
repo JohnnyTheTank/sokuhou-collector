@@ -1,5 +1,9 @@
 """Three reader-facing model cases, with editorial sources kept outside site/."""
+import sys
 from html import escape
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from sokuhou import rakutenlinks  # noqa: E402
 from case_finances import (CHECKED, RAIL, STAY, BUS, TOGETHER, RESERVED, RESERVED_TRIP, RENT_USED, RENT_NEW, BUY, RECYCLE, STAMP,
                            BROKERAGE_LIMIT, DOWN_PAYMENT, HOUSE_KNOWN, TRAVEL_OVERNIGHT,
                            TRAVEL_DAY, DELI_TWO, COOK_TWO, DELI_DELIVERY, SMALL_ORDER_SHIPPING,
@@ -239,6 +243,10 @@ AT_ADS = {
         ("これから必要になるお金と時期", "0100q8vc00p3as",
          "進学先が決まったら、一人暮らしの部屋への引っ越しを手配します。春は予約が重なりやすいので、日程と料金を早めに確認してください。"),
     ),
+    "case-income-plus-1million": (
+        ("不足分は固定費と副収入で埋める", "0100q7ix00p3as",
+         "固定費の見直しでは、自宅のネット回線の月額も調べます。光回線を切り替えるときは、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
+    ),
     "case-first-living": (
         ("これから必要になるお金と時期", "0100q8vc00p3as",
          "引っ越しの費用は、荷物の量と時期で変わります。物件が決まったら、早めに手配の方法と料金を確認してください。"),
@@ -285,6 +293,46 @@ LINK_ADS = {
          (yahoo_link("仕事用の備品をYahoo!ショッピングで探す"),)),
     ),
 }
+
+
+def rakuten_search(keyword):
+    """A Rakuten search link: the code the Rakuten Affiliate screen issued (data/rakuten_link_codes.json); only the words are ours."""
+    return rakutenlinks.anchor(rakutenlinks.search_url(keyword), rakutenlinks.search_text(keyword))
+
+
+# The money-worry articles (2026-12-09).  Investment accounts, real estate and automatic trading have no partnership and get no link.
+_SOFT = (a8_link("4BGSTF+247PXE+4JGQ+BZ8OY"), a8_link("4BGSTF+201OOY+35XE+5YJRM"))
+LINK_ADS.update({
+    "case-hobby-side-income": (
+        ("手元に残る額は経費と税で変わる",
+         "収入と経費は、始めた月から記録しておくと申告のときに迷いません。会計ソフトを使う場合は、料金と対応する申告の区分を申し込みの前に比べてください。",
+         _SOFT),
+        ("最初の1か月にすること",
+         "使える時間と支出を書き出すには、紙の家計簿も使えます。書く欄の多さを見て、続けられるものを選んでください。",
+         (rakuten_search("家計簿"),)),
+    ),
+    "case-income-plus-1million": (
+        ("値下がりしたときの金額を先に見る",
+         "非課税の枠の使い方や値動きの考え方は、金額を決める前に本で調べられます。出版された時期を見て、今の制度に合うものを選んでください。",
+         (rakuten_search("新NISA 入門 本"), rakuten_search("お金の入門書"))),
+    ),
+    "case-passive-income-500k": (
+        ("目標を段階に分ける",
+         "固定費を減らす前に、今の支出を1か月分書き出します。紙で残すなら、費目の欄を見て家計簿を選んでください。",
+         (rakuten_search("家計簿"),)),
+        ("本で仕組みを確認してから始める",
+         "配当や利息の仕組み、価格が下がる理由を読んでから、金額を決めてください。特定の商品を勧める本より、仕組みを説明する本が向いています。",
+         (rakuten_search("お金の入門書"), rakuten_search("新NISA 入門 本"), rakuten_search("個人向け国債 入門 本"))),
+    ),
+    "case-side-job-tax-return": (
+        ("帳簿と領収書を今から残す",
+         "帳簿は、会計ソフトで付ける方法もあります。料金、無料で使える期間、対応する申告の区分を申し込みの前に比べてください。",
+         _SOFT),
+        ("申告の時期と進め方",
+         "書き方を紙で確かめたい場合は、申告する年に対応した本を選んでください。",
+         (rakuten_search("確定申告 書き方 本"),)),
+    ),
+})
 
 
 def link_box(lead, links):

@@ -57,7 +57,7 @@ def breadcrumb(slug, title, canonical):
     trail = [("トップ", BASE)]
     if slug.startswith("basics-"):
         trail.append(("お金の基本", BASE + "guide.html"))
-    elif slug == "tools":
+    elif slug in ("tools", "kakei-shindan"):
         trail.append(("便利ツール", BASE + "tools-category.html"))
     trail.append((title, canonical))
     return {"@type": "BreadcrumbList", "itemListElement": [
