@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-08T21:19:33.433389+00:00",
+ "fetched_at": "2026-12-09T05:43:14.549683+00:00",
  "source": "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies",
  "subsidies": [
   {
@@ -1515,6 +1515,18 @@
    "title": "休廃止鉱山鉱害防止等工事費補助金（令和８年度当初）【中部監督部】"
   },
   {
+   "acceptance_end_datetime": "2026-12-28T07:30:00.000Z",
+   "acceptance_start_datetime": "2026-09-30T23:45:00.000Z",
+   "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004W0x3UAC",
+   "id": "a0WfQ000004W0x3UAC",
+   "institution_name": "川越市住宅改修補助金",
+   "name": "S-00010131",
+   "subsidy_max_limit": 50000,
+   "target_area_search": "埼玉県",
+   "target_number_of_employees": "従業員数の制約なし",
+   "title": "川越市住宅改修補助金"
+  },
+  {
    "acceptance_end_datetime": "2027-03-31T14:59:00.000Z",
    "acceptance_start_datetime": "2026-09-30T15:00:00.000Z",
    "detail_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003aZqLUAU",
@@ -1623,5 +1635,5 @@
    "title": "【農産園芸課向け】都城市農業資材等価格高騰緊急支援事業費補助金（令和８年度）"
   }
  ],
- "total": 135
+ "total": 136
 }
