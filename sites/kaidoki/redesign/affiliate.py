@@ -93,6 +93,10 @@ PAUSED: dict[str, str] = {}
 NO_LINK = {
     "xprice": "2026-12-09にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。楽天市場店(rakuten.co.jp/a-price/)は開くことを確認したが、楽天の画面で発行したリンクコードがまだない",
     "kinokuniya": "2026-12-09にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "msi": "2026-12-11にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "frontier": "2026-12-11にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "nell": "2026-12-11にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
+    "mtg": "2026-12-11にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。ASPの管理画面の検索は未確認",
     "yoshinoya": "2026-12-01にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、アクセストレードはログインの時間切れで、管理画面の検索は未確認。バリューコマースの検索も未確認",
     "gindako": "2026-12-01にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、アクセストレードはログインの時間切れで、管理画面の検索は未確認。バリューコマースの検索も未確認",
     "decencia": "2026-12-01にA8_PROGRAMS.mdとadvertisers.jsonを社名で検索して該当なし。A8は再認証、アクセストレードはログインの時間切れで、管理画面の検索は未確認。バリューコマースの検索も未確認",
