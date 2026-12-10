@@ -1531,7 +1531,7 @@ def use_pages(cfg: dict, preview: bool, series: list[dict], built: list, guides:
 MONTH_ORDER = [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3]       # the school year
 
 
-def month_sets(series: list[dict], m: int, limit: int = 8) -> list[dict]:
+def month_sets(series: list[dict], m: int, limit: int | None = 8) -> list[dict]:
     """The sets whose season (the window the site gives each seasonal set) covers days of month m, those covering most of it first."""
     days = (date(2027, m % 12 + 1, 1) - date(2027, m, 1)).days if m != 12 else 31
     scored = []
@@ -1545,18 +1545,27 @@ def month_sets(series: list[dict], m: int, limit: int = 8) -> list[dict]:
     return [x[2] for x in scored[:limit]]
 
 
+def more_sets(rest: list[dict]) -> str:
+    """The month's sets beyond the cards, as text links: without them a set cut from the cards (ties are ordered by slug) is not reachable from /month/."""
+    if not rest:
+        return ""
+    links = " ・ ".join(f'<a href="/series/{s["slug"]}/">{esc(s["title"])}</a>' for s in rest)
+    return f'<p class="meta">この月のほかのセット: {links}</p>'
+
+
 def month_page(cfg: dict, preview: bool, series: list[dict]) -> tuple[str, int]:
     """/month/: for each month of the school year the seasonal sets, with the pictures of them in one ZIP; returns the page and how many months have sets."""
     secs, filled = "", 0
     for m in MONTH_ORDER:
-        sers = month_sets(series, m)
+        every = month_sets(series, m, None)
+        sers, rest = every[:8], every[8:]
         if not sers:
             continue
         filled += 1
         files = [f"/files/{i['id']}.png" for s in sers[:6] for i in s["items"][:3]]
         secs += (f'<section style="margin-top:44px" id="m{m}"><h2><span class="scribble">{m}月</span></h2>'
                  f'<p class="dl"><button type="button" class="btn" data-zip data-name="minna-{m}gatsu" data-files=\'{esc(json.dumps(files, separators=(",", ":")))}\'>この月の素材をまとめて保存(ZIP・{len(files)}点)</button> '
-                 f'<span class="memo-note">各セットの先頭の3点ずつです。ブラウザの中でまとめます。</span></p>{set_grid(sers)}</section>')
+                 f'<span class="memo-note">各セットの先頭の3点ずつです。ブラウザの中でまとめます。</span></p>{set_grid(sers)}{more_sets(rest)}</section>')
     jump = "".join(f'<a href="#m{m}">{m}月</a>' for m in MONTH_ORDER if f'id="m{m}"' in secs)
     body = f"""{crumbs([("トップ", "/"), ("月ごとのイラスト", None)])}
 <h1>月ごとのイラスト</h1>

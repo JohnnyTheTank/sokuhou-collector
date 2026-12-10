@@ -114,6 +114,15 @@ class SetSpecificText(unittest.TestCase):
         for s in build.month_sets(series, 12):
             self.assertTrue(any(model.in_season(s["season"], date(2027, 12, d)) for d in range(1, 32)))
 
+    def test_month_page_links_every_set_of_the_month_not_only_the_cards(self):
+        items, series = build.load_data()
+        html, _ = build.month_page(CFG, True, series)
+        every = build.month_sets(series, 12, None)
+        self.assertGreater(len(every), len(build.month_sets(series, 12)))
+        december = html.split('id="m12"')[1].split("</section>")[0]
+        for s in every:
+            self.assertIn(f'href="/series/{s["slug"]}/"', december, s["slug"])
+
     def test_pose_hub_lists_every_pose_set_and_the_sets_link_back(self):
         items, series = build.load_data()
         html, sets = build.pose_page(CFG, True, series)
