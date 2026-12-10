@@ -72,6 +72,8 @@ const AMAZON_LINKS={
  '調理師試験 テキスト':'https://www.amazon.co.jp/s?k=%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  '日本語教員試験 テキスト':'https://www.amazon.co.jp/s?k=%E6%97%A5%E6%9C%AC%E8%AA%9E%E6%95%99%E5%93%A1%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
  'ドローン 国家資格 テキスト':'https://www.amazon.co.jp/s?k=%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%20%E5%9B%BD%E5%AE%B6%E8%B3%87%E6%A0%BC%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ 'メンタルヘルス・マネジメント検定 公式テキスト':'https://www.amazon.co.jp/s?k=%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%98%E3%83%AB%E3%82%B9%E3%83%BB%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88%E6%A4%9C%E5%AE%9A%20%E5%85%AC%E5%BC%8F%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22',
+ '知的財産管理技能検定 過去問':'https://www.amazon.co.jp/s?k=%E7%9F%A5%E7%9A%84%E8%B2%A1%E7%94%A3%E7%AE%A1%E7%90%86%E6%8A%80%E8%83%BD%E6%A4%9C%E5%AE%9A%20%E9%81%8E%E5%8E%BB%E5%95%8F&tag=amazonmacs-22',
  '資格試験 テキスト':'https://www.amazon.co.jp/s?k=%E8%B3%87%E6%A0%BC%E8%A9%A6%E9%A8%93%20%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&tag=amazonmacs-22'
 };
 export const amazonUrl=word=>{const a=AMAZON_LINKS[word];if(!a)throw new Error('no Amazon address for: '+word);return a;};
@@ -112,6 +114,8 @@ export const GROUPS={
  hisho:{name:'秘書検定',word:'資格試験 テキスト',amazon:'秘書検定 テキスト'},
  eisei:{name:'衛生管理者',word:'資格試験 テキスト',amazon:'衛生管理者 テキスト'},
  kikenbutsu:{name:'危険物乙4',word:'資格試験 テキスト',amazon:'危険物取扱者 乙4 テキスト'},
+ mental:{name:'メンタルヘルス・マネジメント検定',word:'資格試験 テキスト',amazon:'メンタルヘルス・マネジメント検定 公式テキスト'},
+ chizai:{name:'知的財産管理技能検定',word:'資格試験 テキスト',amazon:'知的財産管理技能検定 過去問'},
  // the qualification pages (/shikaku/, 2026-12-09)
  kantei:{name:'不動産鑑定士',word:'資格試験 テキスト',amazon:'不動産鑑定士 テキスト',agaroot:'ag-sogo'},
  chourishi:{name:'調理師試験',word:'資格試験 テキスト',amazon:'調理師試験 テキスト'},
