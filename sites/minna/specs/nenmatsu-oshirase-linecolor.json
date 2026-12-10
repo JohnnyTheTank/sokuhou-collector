@@ -1,0 +1,87 @@
+{
+ "slug": "nenmatsu-oshirase-linecolor",
+ "title": "年末年始の休業と挨拶のお知らせ",
+ "subject": "",
+ "genre": "work",
+ "touch": "linecolor",
+ "title_fmt": "{ja}",
+ "subject_en": "Year-end and New Year holiday notice scenes for a small Japanese shop or company, drawn with clean dark outlines and soft flat colours. The same friendly adult staff members (a woman with short brown hair and a navy apron, a man with black hair and a grey work jacket) appear across the set. Each picture is one small compact scene. Outlines are closed and darker than the fill; light parts are warm cream (#FFF6E0) or tinted, never pure white. Signs, boards, tags and calendars are completely blank: no letters, no numbers, no text anywhere.",
+ "lead": "年末の挨拶、休業の札、閉めた店先、仕事始めの出迎えなど、店や会社の年末年始のお知らせに使える12点の素材です。",
+ "tags": [
+  "年末年始",
+  "休業案内",
+  "お知らせ",
+  "仕事納め",
+  "仕事始め",
+  "良いお年を",
+  "挨拶"
+ ],
+ "season": {
+  "from": "12-01",
+  "to": "01-10"
+ },
+ "holes": false,
+ "items": [
+  [
+   "year-end-bow",
+   "年末の挨拶のお辞儀",
+   "the woman and the man standing side by side, facing the viewer, bowing politely"
+  ],
+  [
+   "see-you",
+   "良いお年をと手を振る",
+   "the woman smiling and waving goodbye with one hand, a small bag in the other"
+  ],
+  [
+   "closed-tag",
+   "休業の札を掛ける",
+   "the man hanging a blank wooden sign on a glass shop door"
+  ],
+  [
+   "shutter",
+   "シャッターを下ろした店先",
+   "a small shop front with the shutter closed, a blank paper notice taped on it and a small kadomatsu beside it"
+  ],
+  [
+   "noren",
+   "のれんをしまう",
+   "the woman taking down a plain indigo noren curtain from a shop entrance"
+  ],
+  [
+   "last-shipment",
+   "年内最後の発送",
+   "the man handing a taped cardboard parcel to a delivery driver"
+  ],
+  [
+   "storefront-sweep",
+   "店先の掃き納め",
+   "the woman sweeping the pavement in front of a shop with a broom"
+  ],
+  [
+   "holiday-calendar",
+   "休みの日に印をつける",
+   "a wall calendar with a complete blank grid and several squares circled in red; the man stands clearly to the right of the calendar with a visible white gap between them, holding a red marker at chest height; neither the marker nor his hand touches or overlaps the calendar, and every grid line is complete"
+  ],
+  [
+   "phone-rest",
+   "電話の受付をお休み",
+   "an office desk telephone beside a small desk lamp that is switched off and a mug, with a crescent moon in a window behind"
+  ],
+  [
+   "blank-board",
+   "鏡餅と無地の案内板",
+   "a large blank standing easel board with a wide empty face, a small kagami mochi with an orange on a stand next to it"
+  ],
+  [
+   "first-open",
+   "仕事始めの出迎え",
+   "the woman opening a shop door wide and welcoming with an open hand, a small kadomatsu beside the door"
+  ],
+  [
+   "new-year-greeting",
+   "年始の挨拶",
+   "the man and the woman bowing to a visitor in front of a gold folding screen"
+  ]
+ ],
+ "exclude": []
+}
