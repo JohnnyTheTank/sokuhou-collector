@@ -10,7 +10,7 @@ import json
 import re
 from pathlib import Path
 
-from . import deadlines, extras, pages_hub, pages_life, pages_money, shop_links
+from . import deadlines, extras, outage, pages_hub, pages_life, pages_money, shop_links
 from .common import CHECKED, SITE_UPDATED, sources_json
 from .titles import TITLES
 
@@ -35,6 +35,7 @@ def all_pages() -> list[dict]:
             p["sections"].extend(shop_links.at_sections(p["path"]))
         if p["path"] in shop_links.SHOP_PAGES:
             p["sections"].append(shop_links.section(p["path"]))
+        outage.add(p)
     return pages
 
 
