@@ -755,6 +755,7 @@ def printables_hub(cfg, preview, year: int, themes: list[dict], items: list[dict
 
 # ------------------------------------------------------------------ affiliate boxes (only when the owner's ids are in config.json; always marked as advertising)
 GUIDE_PR = {
+    "nenmatsu-kyugyo-oshirase": ("休業のお知らせを印刷して貼るときに", [("A4の印刷用紙", "A4 コピー用紙 白"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "mochu-hagaki": ("喪中はがきの準備に", [("喪中はがきの用紙", "喪中はがき 用紙 プリンター"), ("筆ペン", "筆ペン 薄墨")]),
     "nenmatsu-junbi-calendar": ("年末の準備に", [("年賀状向けのプリンター用紙", "年賀状 プリンター用紙"), ("宛名ラベル", "年賀状 宛名 ラベル")]),
     "hagaki-size-ichiran": ("はがきに印刷するなら", [("はがき用の印刷用紙", "はがき 用紙 インクジェット"), ("はがき入れ・ケース", "はがき 収納 ケース")]),
@@ -780,6 +781,7 @@ GUIDE_PR = {
 }
 # Sets that readers print (cards, wall displays): the box sits on the set page and on each of its picture pages, right after how to use them.
 SERIES_PR = {
+    "tropical-fruits-flat": ("メニューやPOPを印刷するときに", [("A4の厚手用紙", "A4 用紙 厚手"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "nenmatsu-oshirase-linecolor": ("休業のお知らせを印刷して貼るときに", [("A4の印刷用紙", "A4 コピー用紙 白"), ("ラミネートフィルム", "ラミネートフィルム A4"), ("厚手の用紙", "A4 用紙 厚手")]),
     "christmas-watercolor": ("クリスマスカードを印刷して送るときに", [("カード用の厚紙", "メッセージカード 用紙 A4"), ("封筒", "封筒 カード用"), ("シール・スタンプ", "クリスマス シール")]),
     "birth-flowers-linecolor": ("印刷して飾る・贈るときに", [("はがきサイズの用紙", "はがき 用紙 インクジェット"), ("写真用紙", "写真用紙 A4 光沢"), ("フォトフレーム", "フォトフレーム はがきサイズ")]),
