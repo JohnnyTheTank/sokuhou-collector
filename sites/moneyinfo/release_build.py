@@ -124,6 +124,9 @@ def build(output, contact_url, review, own_contact=False):
                 canvas.paste(hero, ((1200 - hero.width) // 2, (630 - hero.height) // 2), hero)
                 canvas.save(og_dir / "home.jpg", quality=90, optimize=True)
             continue
+        if not asset:                      # an article without a picture shares the site's own
+            shutil.copyfile(og_dir / "home.jpg", og_dir / f"{key}.jpg")
+            continue
         with Image.open(source / "assets" / f"{asset}.webp") as picture:
             ImageOps.fit(picture.convert("RGB"), (1200, 630),
                          method=Image.Resampling.LANCZOS).save(og_dir / f"{key}.jpg", quality=90, optimize=True)
@@ -144,6 +147,9 @@ def build(output, contact_url, review, own_contact=False):
                       lambda m: f'{m[1]}="{m[2]}?v={versions[m[2]]}"' if m[2] in versions else m[0],
                       html)
         title = unescape(re.search(r"<title>(.*?)</title>", html)[1])
+        if originals.get(slug, {}).get("description"):      # the manuscript's own 説明文
+            html = re.sub(r'<meta name="description" content="[^"]*">',
+                          lambda _: f'<meta name="description" content="{escape(originals[slug]["description"], quote=True)}">', html, count=1)
         if slug in DESC_OVERRIDE:
             html = re.sub(r'<meta name="description" content="[^"]*">',
                           lambda _: f'<meta name="description" content="{escape(DESC_OVERRIDE[slug], quote=True)}">', html, count=1)

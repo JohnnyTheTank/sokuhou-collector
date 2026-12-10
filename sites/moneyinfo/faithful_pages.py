@@ -46,8 +46,9 @@ def home():
     # every model case is on the top page (nine cards: three rows of three); a new case is added to CASES and shows here
     HOME_CASES = [c for c in CASES if c.get('consult')] + [c for c in CASES if not c.get('consult')]
     cases = "".join(
-        f'<a class="case-item" href="{case["slug"]}.html">'
-        f'<img class="case-picture case-picture-raster" src="assets/{case.get("image", case["slug"])}.webp" width="1200" height="600" loading="lazy" alt="">'
+        f'<a class="case-item{"" if case.get("image", case["slug"]) else " no-picture"}" href="{case["slug"]}.html">'
+        + (f'<img class="case-picture case-picture-raster" src="assets/{case.get("image", case["slug"])}.webp" width="1200" height="600" loading="lazy" alt="">'
+           if case.get("image", case["slug"]) else "") +
         f'<div class="case-copy"><span class="tag">{escape(case["tag"])}</span><h3>{escape(case["title"])}</h3></div>{arrow()}</a>'
         for case in HOME_CASES
     )

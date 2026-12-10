@@ -186,7 +186,7 @@ class MoneyinfoBuildTest(unittest.TestCase):
         soft = ("case-year-end-expenses", "case-hobby-side-income", "case-side-job-tax-return")
         where = {"0100q8ny00p3as": "case-year-end-expenses", "4BGSTF+247PXE+4JGQ+BZ8OY": soft, "4BGSTF+201OOY+35XE+5YJRM": soft,
                  "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost"),
-                 "0100q7ix00p3as": ("case-first-living", "case-income-plus-1million")}
+                 "0100q7ix00p3as": ("case-first-living", "case-income-plus-1million", "case-household-check-50s")}
         self.assertEqual(set(case_articles.ISSUED), set(where))
         for key, slug in where.items():
             for p in self.rel.rglob("*.html"):
@@ -406,6 +406,22 @@ class ConsultArticlesTest(unittest.TestCase):
                 parts = tag.split(" · ")
                 self.assertEqual(len(parts), len(set(parts)), (page.name, tag))
                 self.assertFalse("比較" in parts, (page.name, tag))      # the short word beside the full one reads as a repeat
+
+    def test_the_relay_articles_show_the_confirmed_text_without_a_picture_and_with_the_designed_ads(self):
+        wanted = {"case-household-check-50s": ("家計診断は3つの数字", 3), "case-retirement-30million": ("毎月の不足額で決まります", 1),
+                  "case-hobby-cost-compare": ("年間費用＝道具代÷使う年数", 1)}
+        for slug, (needle, boxes) in wanted.items():
+            page = self.page(slug)
+            self.assertIn(needle, page, slug)
+            self.assertNotIn("直した点", page, slug)                   # the checker's notes are not part of the article
+            self.assertNotIn("説明文:", visible_text(page), slug)
+            self.assertNotIn('class="consult-hero"', page, slug)
+            self.assertEqual(page.count("PR（広告）"), boxes, slug)
+            self.assertIn('href="kakei-shindan.html"', page, slug)
+            for name in ("index", "cases"):
+                self.assertIn(f'href="{slug}.html"', self.page(name), slug)
+        for name in ("index", "cases"):
+            self.assertNotIn('src="assets/None.webp"', self.page(name))
 
     def test_the_manuscript_check_never_leaves_a_planned_ad_place_on_the_screen(self):
         import consult_articles  # the module sits next to release_build.py (put on sys.path by load_release_build)

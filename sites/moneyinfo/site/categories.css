@@ -199,3 +199,4 @@
 .shindan-worries{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .result-box dl{margin:0 0 18px}.result-box dt{font-size:13px;font-weight:500}.result-box dd{margin:0 0 12px;font-size:20px;font-weight:700}
 .result-box li{margin-bottom:8px}
+.case-item.no-picture{display:block;padding-top:14px;padding-bottom:6px}.case-item.no-picture .case-copy{padding-left:16px;padding-right:30px}

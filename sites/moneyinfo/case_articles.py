@@ -108,7 +108,8 @@ CASES = (
 from consult_articles import CONSULT  # noqa: E402  the consultation-type articles (consult/*.md), newest first
 import year_end_article  # noqa: E402
 from compare_article import COMPARE  # noqa: E402
-CASES = (*COMPARE, *CONSULT[:3], year_end_article.build(), *CONSULT[3:], *CASES)
+from relay_article import RELAY  # noqa: E402
+CASES = (*RELAY, *COMPARE, *CONSULT[:3], year_end_article.build(), *CONSULT[3:], *CASES)
 
 
 AVERAGE = {
@@ -144,7 +145,7 @@ def case_filters():
 def cards():
     return "".join(
         f'<a class="case-index-card" data-case-theme="{escape(c["theme"], quote=True)}" data-case-household="{escape(c["household"], quote=True)}" href="{c["slug"]}.html">'
-        f'<img src="assets/{c.get("image", c["slug"])}.webp" alt="" width="1200" height="600" loading="lazy">'
+        + (f'<img src="assets/{c.get("image", c["slug"])}.webp" alt="" width="1200" height="600" loading="lazy">' if c.get("image", c["slug"]) else "") +
         f'<div><span class="entry-tag">{escape(c["tag"])}</span>'
         f'<h3>{escape(c["title"])}</h3><p class="case-card-amount">{escape(c["amount"])}</p>'
         + (f'<p class="case-card-condition">{escape(c["condition"])}</p>' if c.get("condition") else "") +
@@ -192,11 +193,13 @@ def consult_article(case):
     checked = "{}年{}月{}日".format(*map(int, case["checked"].split("-")))
     points_box = (f'<section class="model-points"><h2>この記事の要点</h2><ul>{points}</ul><p>制度・金額の確認日 {checked}</p></section>'
                   if points else "")      # a comparison manuscript without a summary list shows none (its date line closes the body)
+    hero_figure = (f'<figure class="consult-hero"><img src="assets/{case["hero"]}.webp" alt="{escape(case["hero_alt"], quote=True)}" width="1536" height="768" fetchpriority="high"></figure>'
+                   if case["hero"] else "")      # a relay manuscript comes without a picture
     return f'''<main class="wrap model-article consult-article" id="main">
 <nav class="breadcrumbs" aria-label="パンくず"><a href="index.html">トップ</a><span>›</span><a href="cases.html">モデルケース</a><span>›</span><span aria-current="page">{escape(case["title"])}</span></nav>
 <article><header class="guide-article-header"><span class="entry-tag">{" · ".join(dict.fromkeys((case["kind"], escape(case["tag"]))))}</span>
 <h1>{escape(case["title"])}</h1><p>{escape(case["lead"])}</p></header>
-<figure class="consult-hero"><img src="assets/{case["hero"]}.webp" alt="{escape(case["hero_alt"], quote=True)}" width="1536" height="768" fetchpriority="high"></figure>
+{hero_figure}
 {points_box}
 <nav class="guide-toc" aria-label="目次"><h2>目次</h2><ol>{case["toc_html"]}</ol></nav>
 {with_ads(case["slug"], case["body_html"])}
@@ -242,6 +245,10 @@ AT_ADS = {
     "case-university-living-cost": (
         ("これから必要になるお金と時期", "0100q8vc00p3as",
          "進学先が決まったら、一人暮らしの部屋への引っ越しを手配します。春は予約が重なりやすいので、日程と料金を早めに確認してください。"),
+    ),
+    "case-household-check-50s": (
+        ("診断結果から決める順番", "0100q7ix00p3as",
+         "固定費の見直しは、自宅のネット回線から調べる方法があります。光回線を切り替えるときは、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
     ),
     "case-income-plus-1million": (
         ("不足分は固定費と副収入で埋める", "0100q7ix00p3as",
@@ -331,6 +338,29 @@ LINK_ADS.update({
         ("申告の時期と進め方",
          "書き方を紙で確かめたい場合は、申告する年に対応した本を選んでください。",
          (rakuten_search("確定申告 書き方 本"),)),
+    ),
+})
+
+
+# The relay articles (2026-12-09).  No issued code exists for a hobby primer, so that place carries no link.
+LINK_ADS.update({
+    "case-hobby-cost-compare": (
+        ("予算の中に収まる回数を出す",
+         "趣味の支出を生活費と分けて書き出すには、紙の家計簿も使えます。費目を自分で足せる欄があるかを見て選んでください。",
+         (rakuten_search("家計簿"),)),
+    ),
+    "case-household-check-50s": (
+        ("モデルケースで3つの数字を出す",
+         "1か月分の支出を書き出すには、紙の家計簿も使えます。固定費と変動費を分けて書ける欄があるかを見て選んでください。",
+         (rakuten_search("家計簿"),)),
+        ("診断結果から決める順番",
+         "お金の入門書は、目次で取り崩しと値下がりの説明があるかを調べてから選んでください。",
+         (rakuten_search("お金の入門書"),)),
+    ),
+    "case-retirement-30million": (
+        ("足りないと分かったときの順番",
+         "本で考え方を調べる場合は、出版された時期と、目次に取り崩しや値下がりの説明があるかを見て選んでください。",
+         (rakuten_search("お金の入門書"), rakuten_search("新NISA 入門 本"))),
     ),
 })
 
