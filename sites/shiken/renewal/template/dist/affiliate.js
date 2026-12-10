@@ -85,18 +85,18 @@ export const GROUPS={
  sharoshi:{name:'社会保険労務士',word:'社会保険労務士 テキスト',agaroot:'ag-sharoshi',ito:'ito-sogo'},
  shindanshi:{name:'中小企業診断士',word:'中小企業診断士 テキスト',agaroot:'ag-sogo',ito:'ito-sogo'},
  shihoshoshi:{name:'司法書士',word:'司法書士 テキスト',agaroot:'ag-sogo',ito:'ito-sogo'},
- kaigo:{name:'介護福祉士',word:'介護福祉士 参考書'},
+ kaigo:{name:'介護福祉士',word:'介護福祉士 参考書',agaroot:'ag-sogo'},
  nurse:{name:'看護師国家試験',word:'看護師国家試験 参考書'},
- kanri:{name:'管理業務主任者',word:'管理業務主任者 テキスト'},
+ kanri:{name:'管理業務主任者',word:'管理業務主任者 テキスト',agaroot:'ag-sogo'},
  boki:{name:'日商簿記',word:'日商簿記 テキスト'},
  bokinet:{name:'簿記のネット試験',word:'簿記 ネット試験 問題集'},
- fp:{name:'FP技能検定',word:'FP技能検定 テキスト'},
+ fp:{name:'FP技能検定',word:'FP技能検定 テキスト',agaroot:'ag-sogo'},
  eiken:{name:'英検',word:'英検 過去問'},
- toeic:{name:'TOEIC',word:'TOEIC 公式問題集'},
+ toeic:{name:'TOEIC',word:'TOEIC 公式問題集',agaroot:'ag-sogo'},
  kanken:{name:'漢検',word:'漢検 問題集'},
  komuin:{name:'公務員試験',word:'公務員試験 参考書',agaroot:'ag-sogo',ito:'ito-komuin'},
  kyotsu:{name:'共通テスト',word:'共通テスト 過去問'},
- itpassport:{name:'ITパスポート',word:'ITパスポート 参考書'},
+ itpassport:{name:'ITパスポート',word:'ITパスポート 参考書',agaroot:'ag-sogo'},
  ouyou:{name:'応用情報技術者試験',word:'応用情報技術者 参考書'},
  suken:{name:'数学検定',word:'数学検定 問題集'},
  fe:{name:'基本情報技術者',word:'基本情報技術者 参考書'},
@@ -107,12 +107,12 @@ export const GROUPS={
  hokudai:{name:'北海道大学の入試',word:'北海道大学 過去問'},
  daigaku:{name:'国公立大学の入試',word:'国公立大学 過去問'},
  careercon:{name:'キャリアコンサルタント',word:'キャリアコンサルタント 試験 テキスト'},
- denken:{name:'電験三種',word:'電験三種 参考書'},
- denko:{name:'第二種電気工事士',word:'第二種電気工事士 テキスト',also:'第二種電気工事士 技能試験 工具セット'},
- hoikushi:{name:'保育士試験',word:'保育士試験 テキスト'},
+ denken:{name:'電験三種',word:'電験三種 参考書',agaroot:'ag-sogo'},
+ denko:{name:'第二種電気工事士',word:'第二種電気工事士 テキスト',also:'第二種電気工事士 技能試験 工具セット',agaroot:'ag-sogo'},
+ hoikushi:{name:'保育士試験',word:'保育士試験 テキスト',agaroot:'ag-sogo'},
  // no code of the Rakuten screen for these words yet: Rakuten shows the general study-book search, Amazon (`amazon`) searches the exam itself
  hisho:{name:'秘書検定',word:'資格試験 テキスト',amazon:'秘書検定 テキスト'},
- eisei:{name:'衛生管理者',word:'資格試験 テキスト',amazon:'衛生管理者 テキスト'},
+ eisei:{name:'衛生管理者',word:'資格試験 テキスト',amazon:'衛生管理者 テキスト',agaroot:'ag-sogo'},
  kikenbutsu:{name:'危険物乙4',word:'資格試験 テキスト',amazon:'危険物取扱者 乙4 テキスト'},
  mental:{name:'メンタルヘルス・マネジメント検定',word:'資格試験 テキスト',amazon:'メンタルヘルス・マネジメント検定 公式テキスト'},
  chizai:{name:'知的財産管理技能検定',word:'資格試験 テキスト',amazon:'知的財産管理技能検定 過去問'},
@@ -122,7 +122,7 @@ export const GROUPS={
  nihongo:{name:'日本語教員試験',word:'資格試験 テキスト',amazon:'日本語教員試験 テキスト'},
  drone:{name:'ドローンの国家資格',word:'資格試験 テキスト',amazon:'ドローン 国家資格 テキスト'},
  // supplies for the day of the welfare national exams (the admission-ticket page)
- shakaigoods:{name:'社会福祉士国家試験',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はHBを選びます。時計は、通信や辞書などの機能がないものにしましょう。'},
+ shakaigoods:{name:'社会福祉士国家試験',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はHBを選びます。時計は、通信や辞書などの機能がないものにしましょう。',agaroot:'ag-sogo'},
  // supplies for the day of the public high school exams (the belongings page, 2026-12-09)
  kokogoods:{name:'公立高校入試',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'鉛筆と時計を探すなら',note:'鉛筆はHBかBを選びます。時計は、計算や通信の機能がないものにしてください。茨城県は検査室に時計を持ち込めません。'},
  // supplies for the day of the common test (2026-11-28)
@@ -153,7 +153,7 @@ export function affiliateSection(group,idPrefix='pr'){
  const agaroot=g.agaroot?`<p>講座を比べたい方は、${AGAROOT_TEXT[g.agaroot]}もあります。動画の講義とオリジナルのテキストで進める通信講座で、質問できるサービスも使えます。内容や料金は、申し込む前に運営会社のページで確かめておきましょう。</p><p>${A8[g.agaroot]}</p>`:'';
  const ito=g.ito?`<p>講座を比べたい方は、${ITO_TEXT[g.ito]}も選べます。法律資格と公務員試験を中心にしたスクールです。内容や料金は、申し込む前に運営会社のページで確かめておきましょう。</p><p>${A8[g.ito]}</p>`:'';
  const courses=course+agaroot+ito;
- return `<section class="ed-pr" aria-labelledby="${idPrefix}-title"><div class="ed-section-title"><div><span class="ed-kicker">PR・広告</span><h2 id="${idPrefix}-title">【PR】${g.goods?g.goods:esc(g.name)+'の'+(courses?'勉強を始めるなら':'参考書・問題集を探すなら')}</h2></div></div><p class="small-note">この項目には、広告（PR）が含まれます。リンク先の販売ページで購入されると、当サイトに紹介料が入ることがあります。</p><p class="small-note amazon-notice">Amazonのアソシエイトとして、資格・試験への道は適格販売により収入を得ています。</p>${courses}${courses?'<h3>参考書・問題集を探すなら</h3>':''}${g.note?`<p>${g.note}</p>`:''}<p>楽天市場でも探せます。${rakutenLink(g.word)}</p><p>Amazonでも、<a href="${amazonUrl(g.amazon||g.word)}" ${REL}>「${esc(g.amazon||g.word)}」を探す</a>ことができます。</p>${g.also?`<p>楽天市場では、あわせて必要な物も探せます。${rakutenLink(g.also)}</p><p>Amazonでも、<a href="${amazonUrl(g.also)}" ${REL}>「${esc(g.also)}」を探す</a>こともできます。</p>`:''}</section>`;
+ return `<section class="ed-pr" aria-labelledby="${idPrefix}-title"><div class="ed-section-title"><div><span class="ed-kicker">PR・広告</span><h2 id="${idPrefix}-title">【PR】${g.goods?g.goods:esc(g.name)+'の'+(courses?'勉強を始めるなら':'参考書・問題集を探すなら')}</h2></div></div><p class="small-note">この項目には、広告（PR）が含まれます。リンク先の販売ページで購入されると、当サイトに紹介料が入ることがあります。</p><p class="small-note amazon-notice">Amazonのアソシエイトとして、資格・試験への道は適格販売により収入を得ています。</p>${g.goods?'':courses}${courses&&!g.goods?'<h3>参考書・問題集を探すなら</h3>':''}${g.note?`<p>${g.note}</p>`:''}<p>楽天市場でも探せます。${rakutenLink(g.word)}</p><p>Amazonでも、<a href="${amazonUrl(g.amazon||g.word)}" ${REL}>「${esc(g.amazon||g.word)}」を探す</a>ことができます。</p>${g.also?`<p>楽天市場では、あわせて必要な物も探せます。${rakutenLink(g.also)}</p><p>Amazonでも、<a href="${amazonUrl(g.also)}" ${REL}>「${esc(g.also)}」を探す</a>こともできます。</p>`:''}${g.goods&&courses?'<h3>講座で学び直すなら</h3>'+courses:''}</section>`;
 }
 // the qualification pages: a lodging search for exams held in few cities, and a job search for people who look at their way of working.
 // `lead` is the page's own sentence; the links are the issued codes, unchanged.

@@ -163,6 +163,23 @@ class Renewal(unittest.TestCase):
         # negative: a code with the tag changed is refused
         self.assertTrue(R.problems(R.open_tag(R.SEARCH + "応用情報技術者+参考書/").replace("hgc/", "hgc/x") + "楽天市場の「応用情報技術者 参考書」の検索結果</a>"))
 
+    # --- the exams Agaroot teaches carry its ad (owner 2026-12-10) ----------------------------------------------------------------
+    AGAROOT_GROUPS = ("takken", "gyosei", "sharoshi", "shindanshi", "shihoshoshi", "komuin", "kantei", "kaigo", "kanri", "fp", "toeic", "itpassport", "denken", "denko", "hoikushi", "eisei",
+                      "shakaigoods")
+
+    def test_every_exam_agaroot_teaches_has_its_ad(self):
+        script = ("const m=await import(" + json.dumps((TEMPLATE / "dist" / "affiliate.js").as_uri()) + ");console.log(JSON.stringify(Object.fromEntries("
+                  + json.dumps(list(self.AGAROOT_GROUPS)) + ".map(g=>[g,m.affiliateSection(g)]))))")
+        r = subprocess.run([BUILD.find_node(), "--input-type=module", "-e", script], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        has = lambda html: "a8mat=4BGJFS+GCTW8I+44M0+" in html
+        for g, html in json.loads(r.stdout).items():
+            self.assertTrue(has(html), g)
+            self.assertIn("PR", html, g)
+        self.assertFalse(has('<section class="ed-pr">楽天だけの枠</section>'))      # negative case
+        for rel in ("exams/toeic/index.html", "exams/kaigo/index.html", "exams/kanri/index.html"):
+            self.assertTrue(has(self.pages[rel]), rel)
+
     # --- the URLs ---------------------------------------------------------------------------------------------------------------------
     def test_every_old_url_is_kept_or_redirected(self):
         htaccess = (self.out / ".htaccess").read_text(encoding="utf-8")
@@ -602,7 +619,7 @@ class Renewal(unittest.TestCase):
         sq, ag, ito = "4BGJFS+FXCMIA+373C+", "4BGJFS+GCTW8I+44M0+", "4BGJFT+ZQ78Y+2GHA+"
         want = {"takken": [sq + "7CX1E", ag + "61Z82"], "gyosei": [sq + "7CPBM", ag + "609HU", ito + "60H7M"], "sharoshi": [ag + "60H7M", ito + "5YJRM"],
                 "shindanshi": [ag + "5YJRM", ito + "5YJRM"], "komuin-sogo": [ag + "5YJRM", ito + "5ZEMQ"], "komuin-ippan": [ag + "5YJRM", ito + "5ZEMQ"],
-                "kaigo": [], "nurse": [], "toeic": [], "eiken": [], "fp": []}
+                "kaigo": [ag + "5YJRM"], "nurse": [], "toeic": [ag + "5YJRM"], "eiken": [], "fp": [ag + "5YJRM"]}
         for eid, codes in want.items():
             h = self.pages[f"exams/{eid}/index.html"]
             self.assertEqual(ads(h), sorted(codes), eid)
