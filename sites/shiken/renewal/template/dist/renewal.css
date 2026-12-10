@@ -19,6 +19,8 @@
 .ed-table th{background:#e9f3f9;font-weight:700}
 .ed-table td.num,.ed-table th.num{text-align:right;white-space:nowrap}
 .ed-table small{color:var(--muted);font-size:13px}
+/* phones: the 560px minimum hid the date and price column; a 2-column table in an article body (and a short one marked "fit") fits the screen, wider tables keep the sideways scroll */
+@media (max-width:600px){.legacy-section .ed-table:not(:has(tr>:nth-child(3))),.legacy-section .ed-table.fit{min-width:0}.legacy-section .ed-table:not(:has(tr>:nth-child(3))) :is(th,td):first-child,.legacy-section .ed-table.fit :is(th,td):first-child{min-width:6.5em}.legacy-section .ed-table:not(:has(tr>:nth-child(3))) th,.legacy-section .ed-table:not(:has(tr>:nth-child(3))) td,.legacy-section .ed-table.fit th,.legacy-section .ed-table.fit td{padding:8px}}
 .ed-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
 .ed-card{background:#f8fbfe;border:1px solid #d9e3eb;border-radius:8px;padding:14px 17px}
 .ed-card h3{margin:0 0 6px;font-size:17px}
