@@ -898,6 +898,7 @@ def index_page(cfg: dict, preview: bool, items: list[dict], series: list[dict], 
                       + f'</span><b>{esc(sp["name"])}</b><small>{len(its)}点そろっています</small></a></li>')
         season_html = f'<section style="margin-top:44px"><div class="sec-head"><h2>今使える<span class="scribble">特集</span></h2><p>季節の行事にすぐ使えるイラストです。</p></div><ul class="special-grid">{cards}</ul></section>'
     season_html += season_set_link(series, today)
+    season_html += '<p class="meta" style="margin-top:14px"><a href="/month/">月ごとのイラストを4月から3月まで一覧で見る</a></p>'
     newest = sorted(series, key=lambda s: (s["added"], s["slug"]), reverse=True)
     newest = [s for s in newest if not s["legacy"]][:8] or newest[:8]
     use_html = ""
