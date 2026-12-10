@@ -287,6 +287,20 @@ class PageTest(unittest.TestCase):
         feed = self.read("feed.xml")
         self.assertIn(f'/pick/{f["slug"]}/', feed)
 
+    def test_the_top_page_links_to_the_newest_three_articles_from_their_data(self):     # 2026-12-10: no article was reachable from the top page
+        feats = self.c["features"]
+        top = self.read("index.html")
+        found = re.findall(r'href="/pick/([a-z0-9-]+)/"', top)
+        self.assertEqual(found, [f["slug"] for f in feats[:3]])
+        self.assertEqual([f["date"] for f in feats], sorted((f["date"] for f in feats), reverse=True))
+        self.assertNotIn(f'/pick/{feats[-1]["slug"]}/', top)                           # negative: an old article is not pinned there
+
+    def test_the_top_block_has_no_article_part_when_there_is_no_article(self):         # negative example
+        from sites.yorokobu import picksite
+        day = next(iter(self.days.values()))
+        d = {"c": {**self.c, "daily": [day], "features": []}, "daily_items": {}}
+        self.assertNotIn("/pick/", picksite.home_block(d, CFG))
+
     def test_a_product_that_is_no_longer_on_sale_keeps_its_page_with_a_notice_and_the_alternatives(self):
         c, days = self.c, self.days
         items = with_musts(json.loads((FIX / "items.json").read_text(encoding="utf-8")), c)
