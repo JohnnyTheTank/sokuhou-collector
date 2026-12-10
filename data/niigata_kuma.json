@@ -1,8 +1,8 @@
 {
- "as_of": "2026-12-08",
+ "as_of": "2026-12-10",
  "bad_coords": 0,
  "credit": "出典: 新潟県鳥獣被害対策支援センター「にいがたクマ出没マップ」(https://www.pref.niigata.lg.jp/site/tyoujyutaisakusienn/241009kumamap.html)の公開データを、新潟県環境対策課の許可を得て、加工して作成(新潟県が作成したものではありません)",
- "fetched_at": "2026-12-09T06:21:47.761017+09:00",
+ "fetched_at": "2026-12-11T06:19:00.947072+09:00",
  "fy_current": "R08",
  "monthly": {
   "R07": {
@@ -22,7 +22,7 @@
   "R08": {
    "10": 33,
    "11": 16,
-   "12": 3,
+   "12": 4,
    "4": 67,
    "5": 161,
    "6": 218,
@@ -32,6 +32,16 @@
   }
  },
  "sightings": [
+  {
+   "city": "糸魚川市",
+   "count": 1,
+   "kind": "目撃",
+   "lat": 37.0109,
+   "lon": 137.9443,
+   "observed_at": "2026-12-10",
+   "place": "下早川地区",
+   "species": "ツキノワグマ"
+  },
   {
    "city": "新発田市",
    "count": 1,
@@ -7883,7 +7893,7 @@
    "species": "ツキノワグマ"
   }
  ],
- "sightings_in_window": 4247,
+ "sightings_in_window": 4248,
  "source": "niigata",
  "source_file": "https://services6.arcgis.com/SKz58fvdFlaEB35q/arcgis/rest/services/survey123_08d14b98657b47309b868f49602375c8_results/FeatureServer/0",
  "source_page": "https://www.pref.niigata.lg.jp/site/tyoujyutaisakusienn/241009kumamap.html",
