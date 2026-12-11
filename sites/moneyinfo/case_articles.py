@@ -233,6 +233,28 @@ def ad_html(slug):
 # AccessTrade (media 1170676).
 # {slug: ((heading of the section the box closes, key of ISSUED, reason sentence), ...)}
 AT_ADS = {
+    "case-family4-saving": (
+        ("固定費は一度の手続きで毎月効く", "0100q7ix00p3as",
+         "自宅のネット回線の月額を調べる場合は、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
+    ),
+    "case-single-living-saving": (
+        ("固定費から順に見直す", "0100q7ix00p3as",
+         "自宅のネット回線の月額を調べる場合は、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
+    ),
+    "case-saving-1million-yearly": (
+        ("固定費と変動費のどこを動かすか", "0100q7ix00p3as",
+         "自宅のネット回線の月額を調べる場合は、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
+    ),
+    "case-fixed-cost-review": (
+        ("通信費を下げる前に確かめること", "0100q7ix00p3as",
+         "自宅のネット回線の月額を調べる場合は、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
+    ),
+    "case-moving-cost-saving": (
+        ("日程と見積もりの取り方で下げる", "0100q8vc00p3as",
+         "荷物の一覧ができたら、手配の方法と料金を調べます。作業の内容と追加料金の条件も、申し込みの前に確認してください。"),
+        ("二重家賃と回線の費用も入れて考える", "0100q7ix00p3as",
+         "自宅のネット回線の月額を調べる場合は、税込の月額総額、解約にかかる費用、開通までの日数を申し込みの前に比べてください。"),
+    ),
     "case-year-end-expenses": (
         # CFOne (approved 2026-11-25). Forbidden by the advertiser: anything that reads as "leave it all to us" or a promised saving.
         ("年内に買う物を絞る", "0100q8ny00p3as",
@@ -361,6 +383,57 @@ LINK_ADS.update({
         ("足りないと分かったときの順番",
          "本で考え方を調べる場合は、出版された時期と、目次に取り崩しや値下がりの説明があるかを見て選んでください。",
          (rakuten_search("お金の入門書"), rakuten_search("新NISA 入門 本"))),
+    ),
+})
+
+
+# The relay articles of 2026-12-09..11 (content check: Codex, final check: Claude Code).  No issued code exists for a cooking book, so that place carries no link.
+LINK_ADS.update({
+    "case-savings-30million-years": (
+        ("自分の年数を出す手順",
+         "支出を書き出すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (rakuten_search("家計簿"), rakuten_search("お金の入門書"))),
+    ),
+    "case-fixed-cost-review": (
+        ("解約の前に確かめることと続け方",
+         "支出を書き出すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (rakuten_search("家計簿"),)),
+    ),
+    "case-monthly-30000-accumulation": (
+        ("値下がりしたときの金額",
+         "本で考え方を調べる場合は、出版された時期と、目次に取り崩しや値下がりの説明があるかを見て選んでください。",
+         (rakuten_search("新NISA 入門 本"), rakuten_search("お金の入門書"))),
+        ("始める前に毎月3万円が続くか確かめる",
+         "支出を書き出すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (rakuten_search("家計簿"),)),
+    ),
+    "case-side-job-employer-notice": (
+        ("自分で納付を選べる所得と選べない所得",
+         "書き方を紙で確かめたい場合は、申告する年に対応した本を選んでください。",
+         (rakuten_search("確定申告 書き方 本"),)),
+        ("始める前の確認と記録",
+         "収入と経費は、会計ソフトで記録する方法もあります。料金、無料で使える期間、対応する申告の区分を申し込みの前に比べてください。",
+         _SOFT),
+    ),
+    "case-saving-1million-yearly": (
+        ("手取り25万円の家計で計算する",
+         "支出を書き出すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (rakuten_search("家計簿"),)),
+    ),
+    "case-family4-saving": (
+        ("浮いた額を先に分けて記録する",
+         "支出を書き出すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (rakuten_search("家計簿"),)),
+    ),
+    "case-food-cost-saving": (
+        ("続けるための記録",
+         "支出を書き出すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (rakuten_search("家計簿"),)),
+    ),
+    "case-single-living-saving": (
+        ("浮いた額を先に分けて残す",
+         "支出を書き出すには、紙の家計簿も使えます。書く欄の分け方を見て、続けられるものを選んでください。",
+         (rakuten_search("家計簿"),)),
     ),
 })
 

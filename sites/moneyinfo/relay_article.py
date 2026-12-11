@@ -7,6 +7,51 @@ from year_end_article import SOURCE, parse
 CHECKED = "2026-12-09"
 META = (
     {
+        "slug": "case-savings-30million-years", "file": "savings-30million-years.md", "theme": "老後のお金", "household": "独身・ご夫婦", "tag": "貯金の取り崩し", "checked": "2026-12-11",
+        "amount": "月20万円の取り崩しで12年6か月", "condition": "3,000万円を、利息と物価の変化を含めず取り崩す場合",
+        "related": (("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる"), ("case-retirement-30million.html", "老後の3000万円は足りるかを読む"), ("case-monthly-30000-accumulation.html", "毎月3万円の積立の試算を読む")),
+    },
+    {
+        "slug": "case-fixed-cost-review", "file": "fixed-cost-review.md", "theme": "日常の家計", "household": "2人暮らし", "tag": "固定費の見直し", "checked": "2026-12-11",
+        "amount": "年216,000円の差", "condition": "2人暮らしの固定費4項目を見直すと仮定した場合",
+        "related": (("case-single-living-saving.html", "一人暮らしの手元残高を増やす手順を読む"), ("case-family4-saving.html", "4人家族の節約の順番を読む"), ("case-saving-1million-yearly.html", "1年で100万円を貯金する計算を読む")),
+    },
+    {
+        "slug": "case-monthly-30000-accumulation", "file": "monthly-30000-accumulation.md", "theme": "貯蓄・資産", "household": "会社員", "tag": "積立の試算", "checked": "2026-12-11",
+        "amount": "10年で元本360万円", "condition": "毎月末に3万円を積み立てた場合",
+        "related": (("case-saving-1million-yearly.html", "1年で100万円を貯金する計算を読む"), ("case-savings-30million-years.html", "貯金3000万円で暮らせる年数を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
+        "slug": "case-side-job-employer-notice", "file": "side-job-employer-notice.md", "theme": "副業・収入", "household": "会社員", "tag": "副業と勤務先", "checked": "2026-12-10",
+        "amount": "年20万円以下でも住民税は申告", "condition": "会社員が副業を始める前に確認する場合",
+        "related": (("case-side-job-tax-return.html", "副業の確定申告はいくらからかを読む"), ("case-hobby-side-income.html", "趣味の費用を副業で用意する計算を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
+        "slug": "case-saving-1million-yearly", "file": "saving-1million-yearly.md", "theme": "貯蓄・資産", "household": "会社員", "tag": "1年の貯金計画", "checked": "2026-12-10",
+        "amount": "月83,334円", "condition": "ボーナスを使わず1年で100万円を貯める場合",
+        "related": (("case-monthly-30000-accumulation.html", "毎月3万円の積立の試算を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
+        "slug": "case-moving-cost-saving", "file": "moving-cost-saving.md", "theme": "仕事・転居", "household": "一人暮らし・夫婦", "tag": "引っ越しの費用", "checked": "2026-12-10",
+        "amount": "二重家賃は10日で約26,667円", "condition": "家賃8万円を1か月30日で日割りする仮定の場合",
+        "related": (("case-first-living.html", "初めての一人暮らしの初期費用を読む"), ("case-single-living-saving.html", "一人暮らしの手元残高を増やす手順を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
+        "slug": "case-family4-saving", "file": "family4-saving.md", "theme": "日常の家計", "household": "4人家族", "tag": "4人家族の節約", "checked": "2026-12-09",
+        "amount": "残りは月35,000円", "condition": "手取り月40万円のモデルケースで5項目を見直した場合",
+        "related": (("case-food-cost-saving.html", "食費を下げる回数別の計算を読む"), ("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる")),
+    },
+    {
+        "slug": "case-food-cost-saving", "file": "food-cost-saving.md", "theme": "日常の家計", "household": "1人分の食費", "tag": "食費の節約", "checked": "2026-12-09",
+        "amount": "月5,400円の差", "condition": "1か月90食のモデルで回数を変えた場合",
+        "related": (("case-family4-saving.html", "4人家族の節約の順番を読む"), ("case-single-living-saving.html", "一人暮らしの手元残高を増やす手順を読む"), ("basics-household.html", "年に数回の支出を家計に入れる")),
+    },
+    {
+        "slug": "case-single-living-saving", "file": "single-living-saving.md", "theme": "日常の家計", "household": "単身", "tag": "一人暮らしの節約", "checked": "2026-12-09",
+        "amount": "月11,500円の差", "condition": "手取り月20万円の仮定で4項目を見直した場合",
+        "related": (("case-fixed-cost-review.html", "固定費の確認表と見直し方を読む"), ("case-food-cost-saving.html", "食費を下げる回数別の計算を読む"), ("case-moving-cost-saving.html", "引っ越し費用を抑える計算手順を読む")),
+    },
+    {
         "slug": "case-household-check-50s", "file": "household-check-50s.md", "theme": "家計の診断", "household": "50代の世帯", "tag": "50代・家計診断",
         "amount": "60歳までの10年で6,720,000円", "condition": "教育費が4年後に終わり、収入とほかの支出が変わらないと仮定したモデルケースの場合",
         "related": (("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる"), ("case-retirement-30million.html", "老後の3000万円は足りるかを読む"),
@@ -16,7 +61,8 @@ META = (
         "slug": "case-retirement-30million", "file": "retirement-30million.md", "theme": "老後のお金", "household": "独身・ご夫婦", "tag": "老後資金の計算",
         "amount": "月の不足10万円なら25年", "condition": "3,000万円を、運用の利益と物価の変化を含めず取り崩す場合",
         "related": (("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる"), ("case-household-check-50s.html", "50代の家計診断を読む"),
-                    ("tools.html#annual", "年ごとの積立計画を作る")),
+                    ("tools.html#annual", "年ごとの積立計画を作る"),
+                    ("case-savings-30million-years.html", "貯金3000万円で暮らせる年数を読む")),
     },
     {
         "slug": "case-hobby-cost-compare", "file": "hobby-cost-compare.md", "theme": "日常の家計", "household": "会社員", "tag": "趣味の支出の比べ方",
@@ -44,7 +90,7 @@ def build(meta):
                    for i, s in enumerate(d["sections"], 1))
     return {
         **{k: meta[k] for k in ("slug", "theme", "household", "tag", "amount", "condition", "related")},
-        "checked": CHECKED, "image": None, "hero": None, "hero_alt": "", "alt": "", "title": d["title"], "lead": d["lead"], "description": description,
+        "checked": meta.get("checked", CHECKED), "image": None, "hero": None, "hero_alt": "", "alt": "", "title": d["title"], "lead": d["lead"], "description": description,
         "points": tuple(d["points"]), "sections": (), "consult": True, "kind": "計算・比較型", "toc_html": toc,
         "body_html": body + f'<p class="consult-footnote">{escape(d["foot"])}</p>',
     }

@@ -183,10 +183,11 @@ class MoneyinfoBuildTest(unittest.TestCase):
     def test_the_a8_and_accesstrade_ads_are_the_obtained_codes_as_they_are(self):
         from sokuhou import adcodes
         import case_articles
-        soft = ("case-year-end-expenses", "case-hobby-side-income", "case-side-job-tax-return")
+        soft = ("case-year-end-expenses", "case-hobby-side-income", "case-side-job-tax-return", "case-side-job-employer-notice")
         where = {"0100q8ny00p3as": "case-year-end-expenses", "4BGSTF+247PXE+4JGQ+BZ8OY": soft, "4BGSTF+201OOY+35XE+5YJRM": soft,
-                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost"),
-                 "0100q7ix00p3as": ("case-first-living", "case-income-plus-1million", "case-household-check-50s")}
+                 "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving"),
+                 "0100q7ix00p3as": ("case-first-living", "case-income-plus-1million", "case-household-check-50s",
+                                   "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving")}
         self.assertEqual(set(case_articles.ISSUED), set(where))
         for key, slug in where.items():
             for p in self.rel.rglob("*.html"):
@@ -216,7 +217,7 @@ class MoneyinfoBuildTest(unittest.TestCase):
         self.assertEqual(len(tags), 1)
         self.assertIn('rel="nofollow sponsored noopener"', tags[0])
         self.assertEqual(page.count("PR（広告）"), 3)
-        others = [p.name for p in self.rel.rglob("*.html") if p.name not in ("case-year-end-expenses.html", "case-hobby-side-income.html", "case-side-job-tax-return.html") and "a8mat=" in p.read_text(encoding="utf-8")]
+        others = [p.name for p in self.rel.rglob("*.html") if p.name not in ("case-year-end-expenses.html", "case-hobby-side-income.html", "case-side-job-tax-return.html", "case-side-job-employer-notice.html") and "a8mat=" in p.read_text(encoding="utf-8")]
         self.assertEqual(others, [])
 
     def test_the_outside_link_check_finds_a_planted_link(self):
@@ -409,7 +410,11 @@ class ConsultArticlesTest(unittest.TestCase):
 
     def test_the_relay_articles_show_the_confirmed_text_without_a_picture_and_with_the_designed_ads(self):
         wanted = {"case-household-check-50s": ("家計診断は3つの数字", 3), "case-retirement-30million": ("毎月の不足額で決まります", 1),
-                  "case-hobby-cost-compare": ("年間費用＝道具代÷使う年数", 1)}
+                  "case-hobby-cost-compare": ("年間費用＝道具代÷使う年数", 1),
+                  "case-savings-30million-years": ("12年6か月", 1), "case-fixed-cost-review": ("固定費の確認表", 2),
+                  "case-monthly-30000-accumulation": ("4,192,243円", 2), "case-side-job-employer-notice": ("特別徴収", 2),
+                  "case-saving-1million-yearly": ("83,334円", 2), "case-moving-cost-saving": ("約26,667円", 2),
+                  "case-family4-saving": ("35,000円", 2), "case-food-cost-saving": ("5,400円", 1), "case-single-living-saving": ("38,500円", 2)}
         for slug, (needle, boxes) in wanted.items():
             page = self.page(slug)
             self.assertIn(needle, page, slug)
@@ -417,7 +422,8 @@ class ConsultArticlesTest(unittest.TestCase):
             self.assertNotIn("説明文:", visible_text(page), slug)
             self.assertNotIn('class="consult-hero"', page, slug)
             self.assertEqual(page.count("PR（広告）"), boxes, slug)
-            self.assertIn('href="kakei-shindan.html"', page, slug)
+            if slug not in ("case-fixed-cost-review", "case-food-cost-saving", "case-single-living-saving"):
+                self.assertIn('href="kakei-shindan.html"', page, slug)
             for name in ("index", "cases"):
                 self.assertIn(f'href="{slug}.html"', self.page(name), slug)
         for name in ("index", "cases"):

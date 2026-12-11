@@ -36,7 +36,7 @@ META = (
         "slug": "case-side-job-tax-return", "file": "side-job-tax-return.md", "hero": "hero-side-job-tax-return",
         "hero_alt": "副業の書類とノートを整理する女性会社員", "theme": "副業・収入", "household": "会社員", "tag": "計算・比較型", "checked": "2026-12-09",
         "amount": "所得が年20万円を超えたら確定申告", "condition": "年末調整を受けた会社員で、給与が1か所の場合",
-        "related": (("case-hobby-side-income.html", "副業を働く時間で比べる記事を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる"),
+        "related": (("case-side-job-employer-notice.html", "副業が勤務先に伝わる経路を読む"), ("case-hobby-side-income.html", "副業を働く時間で比べる記事を読む"), ("kakei-shindan.html", "家計診断で毎月の残りと不足額を調べる"),
                     ("case-year-end-expenses.html", "個人事業主の年末の備品の入れ方を読む")),
     },
 )
