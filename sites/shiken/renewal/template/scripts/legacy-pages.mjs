@@ -114,6 +114,9 @@ export const config={
  'mental-health-kentei-2027-3gatsu':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'mental',prAfter:'申込の前にそろえておくこと'},
  'ishikawa-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-ishikawa'],live:{scope:'ids:koko-ishikawa',types:['deadline','exam','result'],limit:12,heading:'石川県のこれからの日程'},pr:'koko',prAfter:'12月から2月にやること'},
  'chizai-kentei-56kai-2027':{parent:'/yomimono/',art:'decided',related:[FEATURED],pr:'chizai',prAfter:'申込を終えたら勉強を始める'},
+ 'touroku-hanbaisha-heigan-2027':{parent:'/yomimono/',art:'decided',related:['ids:touroku-tokyo-2027,touroku-tokyo-2026'],pr:'touroku',prAfter:'2027年の併願に向けて決めておくこと'},
+ 'fukushima-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-fukushima'],live:{scope:'ids:koko-fukushima',types:['deadline','exam','result'],limit:12,heading:'福島県のこれからの日程'},pr:'koko',prAfter:'12月から2月にやること'},
+ 'kagoshima-koko-nyushi-2027':{parent:'/nyushi/',art:'family',related:['ids:koko-kagoshima'],live:{scope:'ids:koko-kagoshima',types:['deadline','exam','result'],limit:12,heading:'鹿児島県のこれからの日程'},pr:'koko',prAfter:'12月から2月にやること'},
  'komuin':{parent:'/schedule/',art:'decided',related:['fam:komuin'],live:{scope:'fam:komuin',types:['deadline','exam','result'],limit:10},pr:'komuin'},
  'method':{parent:'/yomimono/',art:'decided',related:[FEATURED]},
  'minkan':{parent:'/schedule/',art:'decided',related:['fam:toeic','fam:kanken','ids:itpassport-cbt,fe-cbt'],live:{scope:['ids:toeic,toeic-20261206,toeic-20261219,toeic-20270124,toeic-20270214,toeic-20270306,toeic-20270314','fam:kanken'],types:['deadline','exam'],limit:16},pr:'toeic'},
@@ -169,6 +172,24 @@ function childrenSection(legacy,parent,heading,self){
  if(!items.length)return '';
  return `<section class="ed-section"><h2>${esc(heading)}</h2><div class="ed-card-grid">${items.map(d=>`<div class="ed-card"><h3><a href="/${d.slug}/">${esc(d.h1)}</a></h3><p>${esc(d.answer)}</p></div>`).join('')}</div></section>`;
 }
+// 「関連するページ」: 同じ広告の組・同じ試験を扱う記事どうしを結ぶ。両方向に同じ組になるように、組を先に決める(1記事あたり4件まで)。
+function relatedPairs(legacy){
+ const slugs=Object.keys(legacy).filter(s=>config[s]&&legacy[s].kind==='article').sort();
+ const ids=s=>(config[s].related||[]).filter(r=>typeof r==='string'&&r.startsWith('ids:')).flatMap(r=>r.slice(4).split(','));
+ const pairs=[];
+ for(let i=0;i<slugs.length;i++)for(let j=i+1;j<slugs.length;j++){
+  const a=slugs[i],b=slugs[j],ca=config[a],cb=config[b];
+  const shared=ids(a).filter(x=>ids(b).includes(x)).length;
+  const group=ca.pr&&ca.pr===cb.pr&&ca.pr!=='shikaku';
+  if(!shared&&!group)continue;
+  const newer=[legacy[a].published||'',legacy[b].published||''].sort()[1];
+  pairs.push({a,b,score:(group?3:0)+Math.min(shared,3),newer});
+ }
+ pairs.sort((x,y)=>y.score-x.score||y.newer.localeCompare(x.newer)||x.a.localeCompare(y.a)||x.b.localeCompare(y.b));
+ const map=new Map(slugs.map(s=>[s,[]]));
+ for(const {a,b} of pairs)if(map.get(a).length<4&&map.get(b).length<4){map.get(a).push(b);map.get(b).push(a);}
+ return map;
+}
 export function legacyMain({slug,data,registry,today,prefix,legacy}){
  const c=config[slug];
  const parentTitle=PARENT_TITLE[c.parent];
@@ -184,8 +205,10 @@ export function legacyMain({slug,data,registry,today,prefix,legacy}){
  const articles=c.children?childrenSection(legacy,c.children,c.childrenHeading||'あわせて読みたい',slug):'';
  const related=(c.related||[]).length?relatedSection(registry,c.related):'';
  const nav=`<section class="ed-section"><h2>あわせて読みたい</h2><p><a href="/guides/decided/">受ける試験の日程を探す</a>　<a href="/guides/compare/">試験の予定を比べる</a>　<a href="/yomimono/">特集の一覧</a>　<a href="/schedule/">掲載している試験の一覧</a>　<a href="/deadlines/">申込の締切が近い試験</a>　<a href="/results/">合格発表の日</a>　<a href="/nyushi/">入試カレンダー</a></p></section>`;
+ const peers=relatedPairs(legacy).get(slug)||[];
+ const peerLinks=peers.length?`<section class="ed-section"><h2>関連するページ</h2><ul class="ed-link-list">${peers.map(p=>`<li><a href="/${p}/">${esc(legacy[p].h1)}</a></li>`).join('')}</ul></section>`:'';
  const crumbData=crumbs.map(([t,h])=>({name:t,url:h}));crumbData.push({name:data.h1,url:`/${slug}/`});
- return {html:`<article class="exam-detail legacy-page" data-theme="cream"><nav class="ed-breadcrumb" aria-label="現在のページ">${bc}</nav><header class="ed-hero"><div><span class="ed-eyebrow">${c.parent==='/yomimono/'?'受験の前の読みもの':'試験の日程と準備'}</span><h1 id="legacy-title">${esc(data.h1)}</h1><p class="ed-intro">${esc(data.answer||data.description)}</p></div><figure><img src="${prefix}/assets/guide-${c.art}.webp" width="1536" height="1024" alt="" decoding="async"></figure></header>${live}${sections}${list}${articles}${at<0?pr:''}${related}${nav}</article>`,crumbs:crumbData};
+ return {html:`<article class="exam-detail legacy-page" data-theme="cream"><nav class="ed-breadcrumb" aria-label="現在のページ">${bc}</nav><header class="ed-hero"><div><span class="ed-eyebrow">${c.parent==='/yomimono/'?'受験の前の読みもの':'試験の日程と準備'}</span><h1 id="legacy-title">${esc(data.h1)}</h1><p class="ed-intro">${esc(data.answer||data.description)}</p></div><figure><img src="${prefix}/assets/guide-${c.art}.webp" width="1536" height="1024" alt="" decoding="async"></figure></header>${live}${sections}${list}${articles}${at<0?pr:''}${related}${peerLinks}${nav}</article>`,crumbs:crumbData};
 }
 
 // ---- site-wide pages -------------------------------------------------------------------------------------------------
