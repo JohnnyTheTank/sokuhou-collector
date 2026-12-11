@@ -748,7 +748,7 @@ def printables_hub(cfg, preview, year: int, themes: list[dict], items: list[dict
     body = f"""{crumbs([("トップ", "/"), ("印刷", None)])}
 <h1>印刷できるもの</h1><p class="lead">カレンダー、ぬりえ、はがきサイズの年賀状イラストなど、印刷して使えるものを集めました。すべて無料・商用OK・登録不要です。</p>
 <ul class="special-grid">{cards}</ul>
-<p>イラストのページには、「A4で印刷(PDF)」「はがきサイズで印刷(PDF)」のボタンがあるものもあります。はがきの大きさの規格と、画像で作るときのpx換算は、<a href="/guide/hagaki-size-ichiran/">はがきのサイズ一覧</a>にあります。</p>"""
+<p>イラストのページには、「A4で印刷(PDF)」「はがきサイズで印刷(PDF)」のボタンがあるものもあります。はがきの大きさの規格と、画像で作るときのpx換算は、<a href="/guide/hagaki-size-ichiran/">はがきのサイズ一覧</a>で確かめられます。</p>"""
     return page(cfg, preview, path="/printables/", title=f"印刷できる素材(カレンダー・ぬりえ・はがき) | {cfg['site_name']}",
                 description="2027年イラストカレンダー、ぬりえ、はがきサイズの年賀状イラストなど、印刷して使える素材。無料・商用OK・登録不要。", body=body)
 
@@ -901,7 +901,7 @@ def index_page(cfg: dict, preview: bool, items: list[dict], series: list[dict], 
                       + f'</span><b>{esc(sp["name"])}</b><small>{len(its)}点そろっています</small></a></li>')
         season_html = f'<section style="margin-top:44px"><div class="sec-head"><h2>今使える<span class="scribble">特集</span></h2><p>季節の行事にすぐ使えるイラストです。</p></div><ul class="special-grid">{cards}</ul></section>'
     season_html += season_set_link(series, today)
-    season_html += '<p class="meta" style="margin-top:14px"><a href="/month/">月ごとのイラストを4月から3月まで一覧で見る</a></p>'
+    season_html += '<p class="meta" style="margin-top:14px"><a href="/month/">4月から3月まで、月ごとのイラストを見る</a></p>'
     newest = sorted(series, key=lambda s: (s["added"], s["slug"]), reverse=True)
     newest = [s for s in newest if not s["legacy"]][:8] or newest[:8]
     use_html = ""
@@ -1084,12 +1084,12 @@ def tag_hub(cfg, preview, items, tags: list[str]) -> str:
         for k, n in enumerate(order))
     body = f"""{crumbs([("トップ", "/"), ("キーワード", None)])}
 <h1>キーワードからイラストを探す</h1>
-<p class="lead">イラストに付いているキーワードのうち、{MIN_TAG}点以上あるものを{len(tags)}語、五十音の行ごとに並べました。カッコの中は、その語のイラストの点数です。無料・商用OK・クレジット不要です。</p>
+<p class="lead">イラストに付いているキーワードのうち、{MIN_TAG}点以上あるものを{len(tags)}語、五十音の行ごとにまとめました。カッコの中は、その語のイラストの点数です。無料・商用OK・クレジット不要です。</p>
 <p>漢字や英数字で始まる語は読みが分からないので、まとめて最後に置いています。語が見つからないときは、<a href="/search/">イラストを検索</a>してください。</p>
 <nav class="chips" aria-label="五十音の行">{jump}</nav>
 {secs}"""
     return page(cfg, preview, path="/tag/", title=f"キーワードからイラストを探す 五十音の一覧 | {cfg['site_name']}",
-                description=f"イラストのキーワード{len(tags)}語を五十音の行ごとに並べた一覧です。点数つきで、無料・商用OK・登録不要の透明PNGが見つかります。", body=body)
+                description=f"イラストのキーワード{len(tags)}語を五十音の行ごとにまとめた一覧です。点数つきで、無料・商用OK・登録不要の透明PNGが見つかります。", body=body)
 
 
 def touch_pages(cfg, preview, items, series) -> dict:
