@@ -23,10 +23,10 @@ import statuspanel  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
-CATS = [("kakei", "家計・値上げ", "コメや野菜の価格、給与、セールの動きなど、家計に関わる数字の記事です。省庁や公的機関の発表をもとに、店頭で使える比べ方まで紹介します。"),
-        ("bousai", "防災・気象", "台風や火災予防、防災グッズの備えなど、身を守るための記事です。公的な発表をもとに、家でやることまで紹介します。"),
-        ("tenki", "天気・季節", "インフルエンザや胃腸炎の流行、加湿器の手入れなど、季節と健康に関わる記事です。公的機関の報告の数字と、家庭での予防を紹介します。"),
-        ("kurashi", "暮らし", "年賀はがきや電話勧誘への対応など、暮らしの手続きと困りごとの記事です。公的機関の案内をもとに、手順まで紹介します。")]
+CATS = [("kakei", "家計・値上げ", "コメや野菜の値段、値上げの予定、給与や税の手続き、セールの締切など、お金に関わる記事の一覧です。いつまでに何をすると得か、店頭や手元で使える比べ方まで紹介します。"),
+        ("bousai", "防災・気象", "台風や大雪、火災の予防、停電や断水に向けた防災グッズなど、身を守るための記事の一覧です。何をいくつ用意するか、いつ点検するかなど、家でやることを順に紹介します。"),
+        ("tenki", "天気・季節", "インフルエンザや胃腸炎の流行、寒暖差への備え、加湿器の手入れなど、天気と季節、体調に関わる記事の一覧です。今の流行の様子と、家庭でできる予防や片付けを紹介します。"),
+        ("kurashi", "暮らし", "年賀状、福袋やケーキの予約、年末年始の窓口や乗り物、電話勧誘への対応など、暮らしの記事の一覧です。締切と発売日、手続きの手順を、日付とあわせて分かりやすく紹介します。")]
 CAT_PATH = {name: f"/cat/{slug}/" for slug, name, _ in CATS}
 # pages made before the `category` field existed
 LEGACY = {"/trend-typhoon32/": ("防災・気象", "2026-11-07", 1), "/bousai/": ("防災・気象", "2026-11-07", 2), "/bousai-mizu-shokuryo/": ("防災・気象", "2026-11-07", 3),
@@ -304,6 +304,25 @@ def link_nengajo_in_cells(t: str) -> str:
     return re.sub(r'(<td>|<p class="card-sum">)((?:(?!</td>|</p>).)*?)(</td>|</p>)', cell, t, flags=re.S)
 
 
+def add_img_height(t: str, size_of) -> str:
+    """Give every own <img> that declares only a width its height too (the browser then reserves the box before the file arrives).
+    The height follows the declared width and the real aspect ratio of the file; CSS keeps height:auto. size_of(path) -> (w, h) or None.
+    Ad tags and anything off-site are never touched (only src="/assets/img/...")."""
+    def one(m):
+        tag = m.group(0)
+        if re.search(r'\sheight=', tag):
+            return tag
+        src, width = re.search(r'\ssrc="(/assets/img/[^"]+)"', tag), re.search(r'\swidth="(\d+)"', tag)
+        size = size_of(src.group(1)) if src else None
+        if not size:
+            return tag
+        w, h = size
+        if width:
+            return tag.replace(width.group(0), f'{width.group(0)} height="{round(int(width.group(1)) * h / w)}"', 1)
+        return tag.replace(src.group(0), f'{src.group(0)} width="{w}" height="{h}"', 1)
+    return re.sub(r'<img\b[^>]*>', one, t)
+
+
 def post(pages: dict, content: list[dict], cfg: dict, spec: dict, site_dir: Path) -> dict:
     problems = deep_problems(pages, content)
     if problems:
@@ -358,4 +377,21 @@ def post(pages: dict, content: list[dict], cfg: dict, spec: dict, site_dir: Path
         pages[rel] = t
     if nengajo_sim_enabled(cfg):
         add_nengajo_sim(pages)
+    sizes: dict = {}
+
+    def size_of(path: str):
+        if path not in sizes:
+            rel_img = path.lstrip("/")
+            data, f = pages.get(rel_img), site_dir / rel_img
+            try:
+                if isinstance(data, bytes):
+                    sizes[path] = Image.open(io.BytesIO(data)).size
+                else:
+                    sizes[path] = Image.open(f).size if f.is_file() else None
+            except OSError:   # svg and the like: leave the tag as it is
+                sizes[path] = None
+        return sizes[path]
+
+    for rel in [r for r in pages if r.endswith(".html") and isinstance(pages[r], str)]:
+        pages[rel] = add_img_height(pages[rel], size_of)
     return pages
