@@ -121,6 +121,7 @@ export const GROUPS={
  chourishi:{name:'調理師試験',word:'資格試験 テキスト',amazon:'調理師試験 テキスト'},
  nihongo:{name:'日本語教員試験',word:'資格試験 テキスト',amazon:'日本語教員試験 テキスト'},
  drone:{name:'ドローンの国家資格',word:'資格試験 テキスト',amazon:'ドローン 国家資格 テキスト'},
+ shienshi:{name:'情報処理安全確保支援士試験',word:'資格試験 テキスト'},
  // supplies for the day of the welfare national exams (the admission-ticket page)
  shakaigoods:{name:'社会福祉士国家試験',word:'マークシート 鉛筆 HB 試験用',also:'アナログ 腕時計 試験用',goods:'当日の鉛筆と時計を探すなら',note:'鉛筆はHBを選びます。時計は、通信や辞書などの機能がないものにしましょう。',agaroot:'ag-sogo'},
  // supplies for the day of the public high school exams (the belongings page, 2026-12-09)

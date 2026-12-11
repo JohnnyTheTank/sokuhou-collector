@@ -87,6 +87,7 @@ export const config={
  'career-consultant-34-moshikomi':{parent:'/yomimono/',art:'decided',related:['ids:career-consultant-34'],live:{scope:'ids:career-consultant-34',types:['deadline','exam','result'],limit:6,heading:'第34回のこれからの日程'},pr:'careercon',prAfter:'申し込みの前にしておくこと'},
  'komuin-haru-2027-moshikomi':{parent:'/yomimono/',art:'decided',related:['ids:komuin-sogo,komuin-ippan'],live:{scope:'ids:komuin-sogo,komuin-ippan',types:['deadline','exam','result'],limit:10,heading:'2027年春の国家公務員試験のこれからの日程'},pr:'komuin',prAfter:'申し込みの前にしておくこと'},
  'ouyou-joho-2027-moshikomi':{parent:'/yomimono/',art:'decided',related:['ids:itpassport-cbt,fe-cbt'],pr:'ouyou',prAfter:'申し込みの前に決めておくこと'},
+ 'shienshi-2027-moshikomi':{parent:'/yomimono/',art:'decided',related:['ids:itpassport-cbt,fe-cbt'],pr:'shienshi',prAfter:'次にやること'},
  'suken-2027-1-3gatsu-moshikomi':{parent:'/yomimono/',art:'decided',related:['ids:kanken-2027-02-14,eiken-2027-1'],pr:'suken',prAfter:'申し込みの前にしておくこと'},
  'eiken-2026-3-moshikomi-2027nendo':{parent:'/yomimono/',art:'decided',related:['ids:eiken,eiken-2027-1'],pr:'eiken',prAfter:'申し込みの前にしておくこと'},
  'fp-cbt-goukaku-happyo-2027':{parent:'/yomimono/',art:'decided',related:['ids:fp'],pr:'fp',prAfter:'発表を待つあいだに、次の級を決める'},
