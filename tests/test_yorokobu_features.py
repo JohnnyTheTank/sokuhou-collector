@@ -260,6 +260,14 @@ class PageTest(unittest.TestCase):
             n += 1
         self.assertGreater(n, 0)
 
+    def test_the_notice_names_amazon_only_on_a_page_with_an_amazon_link(self):        # 2026-12-11: 50 of 53 live pages named it without a link
+        def wrong(html: str) -> bool:
+            foot = re.search(r'<aside class="pr-foot">.*?</aside>', html, re.S)
+            return ("Amazonアソシエイト" in foot.group(0)) != ('href="https://www.amazon.co.jp/' in html)
+        self.assertTrue(wrong('<aside class="pr-foot">広告(楽天アフィリエイト・Amazonアソシエイト)</aside>'))   # negative case
+        for f in self.c["features"]:
+            self.assertFalse(wrong(self.read(f"pick/{f['slug']}/index.html")), f["slug"])
+
     def test_the_numbers_of_the_charts_state_their_pool_and_their_source(self):
         from tests.yorokobu_data import rich_boyfriend
         items = with_musts(rich_boyfriend(json.loads((FIX / "items.json").read_text(encoding="utf-8"))), self.c)     # nine products of the kind 実用品: enough for a chart

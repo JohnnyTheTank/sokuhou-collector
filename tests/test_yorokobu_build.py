@@ -104,6 +104,19 @@ class BuildTest(unittest.TestCase):
         self.assertIn("手描きの似顔絵ギフト(誕生日に)", mother)
         self.assertNotIn("運営者のショップ", self.read("gift/mothers-day-mother/index.html"))   # no portrait_note there
 
+    def test_own_card_keeps_the_person_or_occasion_inside_the_brackets(self):
+        blank = re.compile(r"[((]\s*に[))]")
+        self.assertRegex("手描きの似顔絵ギフト( に)", blank)                # negative case: the card that was live on the longevity pages is caught
+        for occasion, keys in build.PORTRAIT_KEYS.items():
+            for key in keys:
+                listing = {"code": "p9", "name": f"似顔絵 {key} ギフト", "url": "https://item.rakuten.co.jp/2gaoe/p9/", "image": "https://example.com/a.jpg",
+                           "price": 5000, "reviews": 0, "rating": 0, "free_shipping": False}
+                card = build.item_card(CFG, build.own_item({"portrait": [listing]}, occasion), own=True)
+                self.assertIn(f"手描きの似顔絵ギフト({key}に)", card, (occasion, key))
+                self.assertNotRegex(card, blank, (occasion, key))
+        for page in self.out.rglob("*.html"):
+            self.assertNotRegex(page.read_text(encoding="utf-8"), blank, str(page))
+
     def test_the_top_page_finder_has_no_pre_selection_and_knows_which_pages_exist(self):
         html = self.read("index.html")
         self.assertIn('<option value="">どんな日</option>', html)

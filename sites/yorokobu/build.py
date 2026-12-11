@@ -504,7 +504,9 @@ def item_card(cfg: dict, it: dict, own: bool = False, rank: int | None = None, t
     note = '<p class="own">運営者のショップ</p>' if own else ""
     if it.get("note"):  # the editors' one-line reason for picking this product
         note += f'<p class="pick-note"><b>{it.get("note_label") or "選んだ理由"}</b>{esc(it["note"])}</p>'
-    line = short(name) if own else blurb_line(it, must=must)         # the operator's own product keeps its name; a shop's product gets the site's words
+    # the operator's own product keeps its name (the words written here, "display", are not cut: shortening takes occasion words such as 還暦 out
+    # and leaves "( に)"); a shop's product gets the site's words
+    line = (it.get("display") or short(name)) if own else blurb_line(it, must=must)
     if not own:
         SEEN[it["code"]] = {"n": line, "p": it["price"], "i": it["image"], "u": href}
     label = "ショップで見る" if own else "楽天市場で見る"

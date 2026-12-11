@@ -394,8 +394,7 @@ def feature_page(d: dict, cfg: dict, preview: bool, f: dict, day: dict, entry: d
 <section class="block"><div class="sec-head"><h2>この記事について</h2></div><p class="notice">商品の仕様、メーカーなどの公開情報、当サイトが集めた商品のデータをもとに編集部が、贈り物としての選びやすさを読み解いています。価格・在庫は販売ページでご確認ください。</p></section>
 {f'<section class="related" style="margin-top:40px"><h2><span class="scribble">ほかの注目の商品</span></h2><ul class="plain">{more}</ul></section>' if more else ""}
 <script type="application/ld+json">{ld}</script>"""
-    return B.page(cfg, preview, path=path(f), title=f"{f['title']} | {cfg['site_name']}", description=f["catch"] + " " + f["verdict"][0][:70], body=body, og_image=B.og_for(f"pick/{f['slug']}"),
-                  amazon_links=bool(cfg.get("amazon_tracking_id")))
+    return B.page(cfg, preview, path=path(f), title=f"{f['title']} | {cfg['site_name']}", description=f["catch"] + " " + f["verdict"][0][:70], body=body, og_image=B.og_for(f"pick/{f['slug']}"))
 
 
 def dp_label(iso: str) -> str:
