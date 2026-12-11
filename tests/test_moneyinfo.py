@@ -184,7 +184,7 @@ class MoneyinfoBuildTest(unittest.TestCase):
         from sokuhou import adcodes
         import case_articles
         soft = ("case-year-end-expenses", "case-hobby-side-income", "case-side-job-tax-return", "case-side-job-employer-notice")
-        where = {"0100q8ny00p3as": "case-year-end-expenses", "4BGSTF+247PXE+4JGQ+BZ8OY": soft, "4BGSTF+201OOY+35XE+5YJRM": soft,
+        where = {"4BGSTF+247PXE+4JGQ+BZ8OY": soft, "4BGSTF+201OOY+35XE+5YJRM": soft,
                  "0100q8vc00p3as": ("case-first-living", "case-marriage-new-life", "case-university-living-cost", "case-moving-cost-saving"),
                  "0100q7ix00p3as": ("case-first-living", "case-income-plus-1million", "case-household-check-50s",
                                    "case-family4-saving", "case-single-living-saving", "case-saving-1million-yearly", "case-fixed-cost-review", "case-moving-cost-saving")}
@@ -197,7 +197,8 @@ class MoneyinfoBuildTest(unittest.TestCase):
         page = (self.rel / "case-year-end-expenses.html").read_text(encoding="utf-8")
         self.assertTrue(adcodes.problems(page.replace('rel="nofollow"', 'rel="nofollow sponsored"')))
         self.assertEqual((self.rel / "case-first-living.html").read_text(encoding="utf-8").count("PR（広告）"), 2)
-        for forbidden in ("気づいたら終わってる", "丸投げでOK", "全自動", "承認するだけ"):          # the advertiser (CFOne) forbids words that read as "no work of yours"
+        self.assertNotIn("0100q8ny00p3as", page)                  # CFOne is suspended from 2026-12-11 17:00: no link may come back
+        for forbidden in ("気づいたら終わってる", "丸投げでOK", "全自動", "承認するだけ"):          # words that read as "no work of yours" stay off the page
             self.assertNotIn(forbidden, page)
 
     def test_the_year_end_page_has_the_table_the_schedule_the_boundaries_and_no_editing_mark_or_forbidden_claim(self):
@@ -216,7 +217,7 @@ class MoneyinfoBuildTest(unittest.TestCase):
         tags = re.findall(r'<a href="' + re.escape(href) + r'"[^>]*>', page)
         self.assertEqual(len(tags), 1)
         self.assertIn('rel="nofollow sponsored noopener"', tags[0])
-        self.assertEqual(page.count("PR（広告）"), 3)
+        self.assertEqual(page.count("PR（広告）"), 2)
         others = [p.name for p in self.rel.rglob("*.html") if p.name not in ("case-year-end-expenses.html", "case-hobby-side-income.html", "case-side-job-tax-return.html", "case-side-job-employer-notice.html") and "a8mat=" in p.read_text(encoding="utf-8")]
         self.assertEqual(others, [])
 
