@@ -414,3 +414,22 @@ class CheckDayInBuiltPages(unittest.TestCase):
         self.assertEqual(self.shown_days("<span>確認日：2026-11-13</span>"), {"2026-11-13"})
         self.assertEqual(self.shown_days("2026年11月3日確認"), {"2026-11-03"})
         self.assertEqual(self.shown_days("<span>確認日：2026年11月15日</span>"), {"2026-11-15"})
+
+
+class AnswerFirst(unittest.TestCase):
+    """A page searched for a date shows its own tables before the general preparation blocks."""
+
+    @staticmethod
+    def article_comes_first(html: str) -> bool:
+        a, b = html.find('<section id="s0"'), html.find('<section id="preparation"')
+        return 0 <= a < b
+
+    def test_year_end_page_answers_before_the_general_blocks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            newsite.main_build(SITE, ["--out", str(out), "--release", "--strict-seo"])
+            self.assertTrue(self.article_comes_first((out / "nenmatsu-nenshi" / "index.html").read_text(encoding="utf-8")))
+
+    def test_negative_the_old_order_is_detected(self):
+        self.assertFalse(self.article_comes_first('<section id="preparation"></section><section id="s0"></section>'))
+        self.assertFalse(self.article_comes_first('<section id="preparation"></section>'))

@@ -393,6 +393,10 @@ CRUMB = {"/month/": "月別のやること", "/life/": "人生の節目の手続
          "/month/1/": "1月", "/month/2/": "2月", "/month/3/": "3月", "/month/11/": "11月", "/month/12/": "12月"}
 
 
+# pages searched for a date or a table: the article comes first, the general preparation blocks after it
+ANSWER_FIRST = {"/nenmatsu-nenshi/"}
+
+
 def render_page(p: dict, ctx) -> tuple[str, str]:
     """(the <main> content, extra head markup) of a content page"""
     g = ctx.page_guide.get(p["path"])
@@ -424,13 +428,18 @@ def render_page(p: dict, ctx) -> tuple[str, str]:
                     + deadline_cards(ev, bundle, ctx) + "</section>")
     toc = [("preparation", "用意しておきたいもの"), ("steps", "準備と手続きの進め方")] if g else []
     legacy = [(f"s{n}", s["h2"]) for n, s in enumerate(p["sections"]) if s.get("h2")]
-    anchors = toc + legacy
+    answer_first = path in ANSWER_FIRST
+    anchors = legacy + toc if answer_first else toc + legacy
     if g:
         anchors += [("article-faq", "よくある質問")]
     elif ctx.official.get(path):
         anchors += [("official", "公式の確認先")]
+    overview = []
+    if answer_first:
+        overview, main = main, []
     if len(anchors) >= 3:
         main.append('<nav class="article-toc" aria-label="目次"><h2>このページでわかること</h2><ol>' + "".join(f'<li><a href="#{a}">{e(short(t))}</a></li>' for a, t in anchors) + "</ol></nav>")
+    start = len(main)
     if g:
         docs = "".join(f'<label class="document-item"><input type="checkbox" data-check="{g["id"]}:{d["id"]}"><span>{e(d["text"])}</span></label>' for d in g["documents"])
         main.append('<section id="preparation" class="article-section"><header class="article-section-heading"><p class="eyebrow">手元にそろえるもの</p><h2><span class="heading-phrase">まずは、</span>'
@@ -442,8 +451,10 @@ def render_page(p: dict, ctx) -> tuple[str, str]:
                           for s in g.get("sections", []))
         main.append('<section id="steps" class="article-section"><header class="article-section-heading"><p class="eyebrow">進め方</p><h2>ひとつずつ、<span class="heading-phrase">進めて</span>'
                     f'<span class="heading-phrase">いきましょう。</span></h2></header><ol class="article-steps">{steps}</ol>{details}</section>')
-    for n, s in enumerate(p["sections"]):
-        main.append(section_block(n, s, ctx.table_html, len(p["sections"])))
+    guide_blocks = main[start:]
+    del main[start:]
+    articles = [section_block(n, s, ctx.table_html, len(p["sections"])) for n, s in enumerate(p["sections"])]
+    main += articles + overview + guide_blocks if answer_first else guide_blocks + articles
     kids = [c for c in ctx.content if c.get("parent") == path and not p.get("hide_children")]
     if kids:
         main.append('<section class="article-section"><header class="article-section-heading"><h2>' + e(p.get("children_h2") or "この先のページ") + '</h2></header><ul class="links child-links">'
