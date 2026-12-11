@@ -206,7 +206,7 @@ export function legacyMain({slug,data,registry,today,prefix,legacy}){
  const related=(c.related||[]).length?relatedSection(registry,c.related):'';
  const nav=`<section class="ed-section"><h2>あわせて読みたい</h2><p><a href="/guides/decided/">受ける試験の日程を探す</a>　<a href="/guides/compare/">試験の予定を比べる</a>　<a href="/yomimono/">特集の一覧</a>　<a href="/schedule/">掲載している試験の一覧</a>　<a href="/deadlines/">申込の締切が近い試験</a>　<a href="/results/">合格発表の日</a>　<a href="/nyushi/">入試カレンダー</a></p></section>`;
  const peers=relatedPairs(legacy).get(slug)||[];
- const peerLinks=peers.length?`<section class="ed-section"><h2>関連するページ</h2><ul class="ed-link-list">${peers.map(p=>`<li><a href="/${p}/">${esc(legacy[p].h1)}</a></li>`).join('')}</ul></section>`:'';
+ const peerLinks=peers.length?`<section class="ed-section"><h2>関連するページ</h2><ul class="links">${peers.map(p=>`<li><a href="/${p}/">${esc(legacy[p].h1)}</a></li>`).join('')}</ul></section>`:'';
  const crumbData=crumbs.map(([t,h])=>({name:t,url:h}));crumbData.push({name:data.h1,url:`/${slug}/`});
  return {html:`<article class="exam-detail legacy-page" data-theme="cream"><nav class="ed-breadcrumb" aria-label="現在のページ">${bc}</nav><header class="ed-hero"><div><span class="ed-eyebrow">${c.parent==='/yomimono/'?'受験の前の読みもの':'試験の日程と準備'}</span><h1 id="legacy-title">${esc(data.h1)}</h1><p class="ed-intro">${esc(data.answer||data.description)}</p></div><figure><img src="${prefix}/assets/guide-${c.art}.webp" width="1536" height="1024" alt="" decoding="async"></figure></header>${live}${sections}${list}${articles}${at<0?pr:''}${related}${peerLinks}${nav}</article>`,crumbs:crumbData};
 }
