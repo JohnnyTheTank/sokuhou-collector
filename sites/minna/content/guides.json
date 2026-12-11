@@ -265,6 +265,10 @@
             [
               "はがきのサイズ一覧(規格とpx換算)",
               "/guide/hagaki-size-ichiran/"
+            ],
+            [
+              "年賀状作りのねらいと進め方(保育園・学童)",
+              "/guide/nenga-seisaku-nerai/"
             ]
           ],
           "partner": true
@@ -300,7 +304,7 @@
         }
       ],
       "date": "2026-10-07",
-      "modified": "2026-10-28"
+      "modified": "2026-12-11"
     },
     {
       "slug": "nenga-bunrei",
@@ -4337,6 +4341,10 @@
             [
               "年賀状をつくる(はがきサイズの文面ツール)",
               "/tool/nenga/"
+            ],
+            [
+              "年賀状作りのねらいと進め方(保育園・学童)",
+              "/guide/nenga-seisaku-nerai/"
             ]
           ]
         }
@@ -4369,7 +4377,8 @@
           "url": "https://www.post.japanpost.jp/service/send/domestic/mail/postcard/"
         }
       ],
-      "date": "2026-12-09"
+      "date": "2026-12-09",
+      "modified": "2026-12-11"
     },
     {
       "slug": "nenga-seisaku-nerai",
