@@ -777,6 +777,7 @@ GUIDE_PR = {
     "nanakusa-gayu-shogatsu-gyoji": ("七草がゆの準備に", [("七草がゆのセット", "七草がゆ セット"), ("一人用の土鍋", "土鍋 一人用")]),
     "omisoka-toshikoshi-soba-annai": ("年末の案内づくりに", [("A4の印刷用紙", "A4 コピー用紙 白"), ("ラミネートフィルム", "ラミネートフィルム A4")]),
     "setsubun-2027-annai": ("節分の準備に", [("豆まき用の豆", "節分 豆 福豆"), ("鬼のお面", "節分 鬼 お面")]),
+    "nenga-seisaku-nerai": ("年賀状の製作で使うもの", [("干支のスタンプ", "年賀状 スタンプ 干支"), ("幼児向けのクレヨン", "クレヨン 幼児 安全"), ("はがきサイズの用紙", "はがき 用紙 インクジェット")]),
     "eto-ichiran": ("干支のグッズ", [("干支の置物", "干支 置物 2027 未"), ("来年の手帳", "手帳 2027")]),
 }
 # Sets that readers print (cards, wall displays): the box sits on the set page and on each of its picture pages, right after how to use them.
